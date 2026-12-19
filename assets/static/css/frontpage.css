@@ -1,0 +1,354 @@
+/* Grid rows keep the slide height stable. Foundation columns align the panel. */
+.features {
+    --panel-padding: clamp(1.5rem, 2.35vw, 2.125rem);
+    display: grid;
+    grid-template-rows: minmax(1.5rem, 1fr) auto auto;
+}
+
+.feature-slides,
+.feature {
+    display: grid;
+    grid-area: 1 / 1 / -1;
+    grid-template-rows: subgrid;
+}
+
+.feature[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.feature img {
+    grid-area: 1 / 1 / -1;
+    align-self: start;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Retain enough height for the aircraft on wide displays. */
+    max-height: max(24vw, clamp(20.5rem, 28vw, 25rem));
+    object-fit: cover;
+    object-position: center 25%;
+    /* Leave room for the bottom of the panel below the photo. */
+    margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.feature[aria-hidden="true"] img {
+    display: none;
+}
+
+.feature-row {
+    grid-area: 2 / 1;
+    display: grid;
+    width: 100%;
+}
+
+.features > .feature-row {
+    grid-row: 3;
+}
+
+.feature-caption,
+.feature-controls:not([hidden]) {
+    background: #004b87;
+    color: white;
+    padding: var(--panel-padding);
+}
+
+.feature-caption {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+}
+
+.feature h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    margin: 0;
+}
+
+.feature h2 span,
+.section-intro h1 span {
+    display: block;
+    font-weight: 300;
+}
+
+.feature p {
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.45;
+    hyphens: manual;
+    margin-bottom: .85rem;
+}
+
+.feature a {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--sky);
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.feature a::after {
+    content: "→";
+    font-size: 1.5em;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.feature a:hover {
+    color: white;
+}
+
+.feature-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding-top: 0;
+    font-variant-numeric: tabular-nums;
+    font-size: .875rem;
+}
+
+.feature-controls button {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: white;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .65);
+}
+
+.feature-controls svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.feature-controls button:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+}
+
+.feature-index {
+    margin-left: auto;
+}
+
+.feature-track {
+    width: 4rem;
+    height: 2px;
+    background: rgba(255, 255, 255, .35);
+}
+
+.feature-track::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--sky);
+    transform-origin: left;
+    transform: scaleX(var(--progress));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .feature-track::before {
+        transition: transform .25s ease;
+    }
+
+    .feature[aria-hidden="false"] h2,
+    .feature[aria-hidden="false"] p,
+    .feature[aria-hidden="false"] a {
+        animation: feature-in .3s ease;
+    }
+
+    @keyframes feature-in {
+        from { opacity: 0; }
+    }
+}
+
+@media screen and (max-width: 60em) {
+    .features {
+        --panel-padding: 1.25rem;
+    }
+
+    .feature-caption {
+        gap: .75rem;
+    }
+
+    .feature h2 {
+        font-size: clamp(1.4rem, 3.125vw, 1.6rem);
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    .features {
+        grid-template-rows: auto auto auto;
+    }
+
+    .feature img {
+        grid-area: 1 / 1;
+        margin-bottom: 0;
+    }
+
+    .feature > .feature-row {
+        margin-top: -5vw;
+    }
+
+    .feature h2 {
+        font-size: clamp(1.4rem, 6.25vw, 2rem);
+    }
+}
+
+/* Homepage sections */
+.section-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    padding: clamp(3.5rem, 6vw, 5.75rem) 0 3rem;
+}
+
+.section-intro.about {
+    padding-top: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.section-intro .section-label {
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 1.1rem;
+}
+
+.section-label span {
+    color: var(--blue);
+    margin-right: .9rem;
+}
+
+.section-intro h1,
+.section-intro h2 {
+    font-size: clamp(2rem, 3.5vw, 3.15rem);
+    line-height: 1.09;
+    letter-spacing: -.04em;
+    margin: 0;
+}
+
+.section-intro h1 {
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+}
+
+.section-intro h1 span {
+    color: var(--blue);
+}
+
+.section-intro > div + div {
+    padding-top: 2.35rem;
+    color: #3f526a;
+    hyphens: manual;
+}
+
+.section-intro p:last-child {
+    margin: 0;
+}
+
+.section-intro a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+#solutions .card {
+    padding: 2.5rem clamp(1rem, 3vw, 3rem);
+    text-align: center;
+}
+
+#solutions .cell > a {
+    display: flex;
+    height: 100%;
+}
+
+#solutions .card img {
+    height: 3rem;
+    object-fit: contain;
+}
+
+#solutions .card-section {
+    margin-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+    padding: 1.5rem 0 0;
+}
+
+#solutions h5 {
+    margin-bottom: 0;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+#healthdata .card {
+    background: #004b87 url('../img/health-data.png') center / cover;
+}
+
+#admindigital .card {
+    background: #004b87 url('../img/admin-digital.png') center / cover;
+}
+
+#mycontrol .card {
+    background: #004b87 url('../img/mycontrol.png') center / cover;
+}
+
+#solutions .listing {
+    margin-bottom: 0;
+}
+
+#customers {
+    background: var(--mist);
+    margin-top: 4rem;
+    padding-bottom: 3.5rem;
+}
+
+#customers .card {
+    height: 7.5rem;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    padding: 1rem;
+}
+
+#customers img {
+    max-height: 4.25rem;
+    max-width: 100%;
+    width: 11rem;
+    object-fit: contain;
+}
+
+#award {
+    padding-top: 0;
+}
+
+@media screen and (max-width: 55em) {
+    .section-intro {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .section-intro > div + div {
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 45em) {
+    .section-intro {
+        padding-block: 3rem 2rem;
+    }
+
+    .section-intro h1 {
+        font-size: clamp(2rem, 11vw, 3rem);
+    }
+
+    .section-intro h2 {
+        font-size: min(9vw, 2rem);
+    }
+
+    #customers .card {
+        height: 6rem;
+    }
+}

@@ -1,65 +1,97 @@
 {% extends "layout.html" %}
-{% from "macros/team.html" import render_team %}
-{% block content %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ '/static/css/frontpage.css'|asseturl }}">
+{% endblock %}
 
-    <div id="hero">
-        <div class="grid-container">
-            <div id="splash" class="storybox-1" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Daten werden komplexer. Unsere Lösungen bleiben einfach.</h3>
-                            <p>Für die medizinische Forschung nutzen wir Deep Learning zum Scoring von Röntgenbildern.</p>
-                            <p><a href="{{ '/success-stories/deep-learning-xray'|url }}">&rarr; Projekt DeepXray</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="splash" class="storybox-2" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Ein digitaler Konfigurator für die Pilatus Flugzeugwerke</h3>
-                            <p>Im Auftrag der Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
-                            <p><a href="{{ '/success-stories/aircraft-configurator-pilatus'|url }}">&rarr; Erfolgsgeschichte Pilatus Aircraft</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="splash" class="storybox-3" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Wir entwickeln Software im Herzen der Schweiz</h3>
-                            <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzeptioniern und realisieren wir einen Prototype um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                            <p><a href="{{ '/startup'|url }}">&rarr; Agile Softwareentwicklung</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="splash" class="storybox-4" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Cloud für die öffentliche Verwaltung 🇨🇭</h3>
-                            <p>Alle reden von Digitalisierung. admin.digital ist die sichere und vertrauenswürdige Open Source Cloud Plattform für Schweizer Kantone und Gemeinden.</p>
-                            <p><a href="https://www.admin.digital">&rarr; admin.digital</a></p>
-                        </div>
-                    </div>
-                </div>
+{% macro feature_column() %}
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                {{ caller() }}
             </div>
         </div>
     </div>
+{% endmacro %}
+
+{% block content %}
+
+    <section class="features" aria-label="Projekte im Fokus" aria-roledescription="Karussell">
+        <div class="feature-slides" aria-live="polite" aria-atomic="true">
+            <article class="feature" aria-hidden="false">
+                <img src="{{ '/static/img/pc24.jpg'|url }}" width="1440" height="520" alt="" fetchpriority="high">
+                {% call feature_column() %}
+                    <div class="feature-caption">
+                        <h2>Ein digitaler Konfigurator <span>für die Pilatus Flugzeugwerke.</span></h2>
+                        <div>
+                            <p>Im Auftrag von Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
+                            <a href="{{ '/success-stories/aircraft-configurator-pilatus'|url }}">Erfolgsgeschichte Pilatus Aircraft</a>
+                        </div>
+                    </div>
+                {% endcall %}
+            </article>
+            <article class="feature" aria-hidden="true">
+                <img src="{{ '/static/img/brain.jpg'|url }}" width="1440" height="520" alt="" fetchpriority="low">
+                {% call feature_column() %}
+                    <div class="feature-caption">
+                        <h2>Daten werden komplexer. <span>Unsere Lösungen bleiben einfach.</span></h2>
+                        <div>
+                            <p>Für die medizinische Forschung nutzen wir Deep Learning zum Scoring von Röntgenbildern.</p>
+                            <a href="{{ '/success-stories/deep-learning-xray'|url }}">Projekt DeepXray</a>
+                        </div>
+                    </div>
+                {% endcall %}
+            </article>
+            <article class="feature" aria-hidden="true">
+                <img src="{{ '/static/img/lucerne.jpg'|url }}" width="5867" height="2119" alt="" loading="lazy" fetchpriority="low">
+                {% call feature_column() %}
+                    <div class="feature-caption">
+                        <h2>Wir entwickeln Software <span>im Herzen der Schweiz.</span></h2>
+                        <div>
+                            <p>Du planst ein digitales Startup? Gemeinsam entwickeln wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
+                            <a href="{{ '/startup'|url }}">Agile Softwareentwicklung</a>
+                        </div>
+                    </div>
+                {% endcall %}
+            </article>
+            <article class="feature" aria-hidden="true">
+                <img src="{{ '/static/img/coding.jpg'|url }}" width="1440" height="520" alt="" loading="lazy" fetchpriority="low">
+                {% call feature_column() %}
+                    <div class="feature-caption">
+                        <h2>Cloud für die <span>öffentliche Verwaltung.</span></h2>
+                        <div>
+                            <p>admin.digital ist die sichere und vertrauenswürdige Open Source Cloud-Plattform für Schweizer Kantone und Gemeinden.</p>
+                            <a href="https://www.admin.digital">admin.digital</a>
+                        </div>
+                    </div>
+                {% endcall %}
+            </article>
+        </div>
+        {% call feature_column() %}
+            <div class="feature-controls" hidden>
+                <button type="button" aria-label="Vorheriges Projekt" data-step="-1">
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+                </button>
+                <button type="button" aria-label="Nächstes Projekt" data-step="1">
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+                </button>
+                <span class="feature-index"></span>
+                <span class="feature-track" aria-hidden="true"></span>
+                <span class="feature-count"></span>
+            </div>
+        {% endcall %}
+    </section>
 
     <div class="main-content">
         <div class="grid-container">
-            <div class="grid-x grid-margin-x">
-                <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                    <div class="intro">
-                        <h1>Data Driven Web Applications</h1>
-                        <p>Wir entwickeln Webapplikationen für die <a href="http://www.healthdata.ai">medizinische Forschung</a>, <a href="https://www.admin.digital">die öffentliche Verwaltung</a> sowie für die <a href="http://www.mycontrol.aero">Aviatik</a>.</p>
-                        <p>Bei unseren Projekten geht es um die Verarbeitung und Aufbereitung komplexer Daten. Wir sorgen für die einfache und korrekte Erfassung der Daten, deren statistische Auswertung und Visualisierung.</p>
-                    </div>
+            <div class="section-intro about">
+                <div>
+                    <p class="section-label"><span>01</span> Über uns</p>
+                    <h1 lang="en">Data Driven <span>Web Applications</span></h1>
+                </div>
+                <div>
+                    <p>Wir entwickeln Webapplikationen für die <a href="http://www.healthdata.ai">medizinische Forschung</a>, <a href="https://www.admin.digital">die öffentliche Verwaltung</a> sowie für die <a href="http://www.mycontrol.aero">Aviatik</a>.</p>
+                    <p>Bei unseren Projekten geht es um die Verarbeitung und Aufbereitung komplexer Daten. Wir sorgen für die einfache und korrekte Erfassung der Daten, deren statistische Auswertung und Visualisierung.</p>
                 </div>
             </div>
         </div>
@@ -67,10 +99,10 @@
         <div id="solutions">
             <div class="listing team products" data-aos="fade-up">
                 <div class="grid-container">
-                    <div class="grid-x grid-padding-x" data-equalizer data-equalize-on="small">
+                    <div class="grid-x grid-padding-x">
                         <div class="large-4 medium-4 cell" id="healthdata">
                             <a href="http://www.healthdata.ai">
-                                <div class="card" data-equalizer-watch>
+                                <div class="card">
                                     <img src="{{ '/static/img/healthdata.svg'|url }}" alt="HealthData.ai">
                                     <div class="card-section">
                                         <h5>Medical Research in Practice</h5>
@@ -80,7 +112,7 @@
                         </div>
                         <div class="large-4 medium-4 cell" id="admindigital">
                             <a href="https://www.admin.digital">
-                                <div class="card" data-equalizer-watch>
+                                <div class="card">
                                     <img src="{{ '/static/img/admin-digital.svg'|url }}" alt="admin.digital">
                                     <div class="card-section">
                                         <h5>Smart Government Platform</h5>
@@ -90,7 +122,7 @@
                         </div>
                         <div class="large-4 medium-4 cell" id="mycontrol">
                             <a href="http://www.mycontrol.aero">
-                                <div class="card" data-equalizer-watch>
+                                <div class="card">
                                     <img src="{{ '/static/img/mycontrol.svg'|url }}" alt="myControl.aero">
                                     <div class="card-section">
                                         <h5>Pilot Logbook in the Cloud</h5>
@@ -106,17 +138,15 @@
         <div id="platform">
             <div class="grid-container">
 
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <h4><small>Agile Mindset - Open Source Toolset</small></h4>
-                        <h3>Softwareentwicklung mit hohem Qualitätsanspruch nach Agiler Methodik</h3>
+                <div class="section-intro">
+                    <div>
+                        <p class="section-label"><span>02</span> Agile Mindset – Open Source Toolset</p>
+                        <h2>Softwareentwicklung mit hohem Qualitätsanspruch nach Agiler Methodik</h2>
                     </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
+                    <div>
                         <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                        <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzeptioniern und realisieren wir einen Prototype um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                        <p><a href="{{ '/startup'|url }}">&rarr; mehr erfahren</a></p>
+                        <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzipieren und realisieren wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
+                        <a href="{{ '/startup'|url }}">Mehr erfahren &rarr;</a>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">
@@ -131,17 +161,16 @@
 
         <div id="customers">
             <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <div class="intro">
-                            <h4><small>Gemeinsam zum Erfolg</small></h4>
-                            <h3>Überzeugende Lösungen &ndash; erfolgreiche Kunden</h3>
-                            <p>Der Kunde steht immer im Zentrum. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
-                            <p><a href="{{ '/portrait'|url }}">&rarr; mehr erfahren</a></p>
-                        </div>
+                <div class="section-intro">
+                    <div>
+                        <p class="section-label"><span>03</span> Gemeinsam zum Erfolg</p>
+                        <h2>Überzeugende Lösungen &ndash; erfolgreiche Kunden</h2>
+                    </div>
+                    <div>
+                        <p>Der Kunde steht immer im Zentrum. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
+                        <a href="{{ '/portrait'|url }}">Mehr erfahren &rarr;</a>
                     </div>
                 </div>
-
                 <div class="grid-x grid-padding-x">
                     <div class="large-3 small-6 medium-3 cell">
                         <div class="card">
@@ -323,20 +352,20 @@
 
         <div class="listing">
             <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-5 large-offset-1 medium-10 medium-offset-1 cell">
-                        <div class="intro">
-                            <h4><small>Lösungen, die einfach funktionieren</small></h4>
-                            <h3>Erfolgsgeschichten</h3>
-                            <p>Gemeinsam mit unseren Kunden schreiben wir seit mehr als zehn Jahren Erfolgsgeschichten mit Software.</p>
-                            <p><a href="{{ '/success-stories'|url }}">&rarr; mehr erfahren</a></p>
-                        </div>
+                <div class="section-intro">
+                    <div>
+                        <p class="section-label"><span>04</span> Lösungen, die einfach funktionieren</p>
+                        <h2>Erfolgsgeschichten</h2>
+                    </div>
+                    <div>
+                        <p>Gemeinsam mit unseren Kunden schreiben wir seit mehr als zehn Jahren Erfolgsgeschichten mit Software.</p>
+                        <a href="{{ '/success-stories'|url }}">Mehr erfahren &rarr;</a>
                     </div>
                 </div>
-                <div class="grid-x grid-padding-x" data-equalizer data-equalize-on="medium">
+                <div class="grid-x grid-padding-x">
                     {% for child in site.get('/success-stories').children.filter(F.frontpage==True).order_by('-pub_date') %}
                         <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
+                            <div class="card">
                                 {% set image = child.attachments.images.first() %}
                                 {% if image %}
                                 <div class="card-head {{ 'padded'  if image.path.endswith('.png') else '' }}">
@@ -348,7 +377,7 @@
                                 <div class="card-section">
                                     <h4>{{ child.title }}</h4>
                                     <p>{{ child.description }}</p>
-                                    <a href="{{ child|url }}">&rarr; mehr erfahren</a>
+                                    <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -359,16 +388,14 @@
 
         <div id="award">
             <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <h4><small>Preisgekrönte Plattformen</small></h4>
-                        <h3>Auszeichnungen</h3>
+                <div class="section-intro">
+                    <div>
+                        <p class="section-label"><span>05</span> Preisgekrönte Plattformen</p>
+                        <h2>Auszeichnungen</h2>
                     </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <p>Für die von uns entwickelten Lösungen durften wir zahlreiche Preise und Auszeichnungen entgegennehmen. Aber wir sammeln keine Awards, sondern das positive Feedback der User unserer Plattformen sowie unserer Kunden. </p>
-                        <p><a href="{{ '/portrait/awards'|url }}">&rarr; mehr erfahren</a></p>
+                    <div>
+                        <p>Für die von uns entwickelten Lösungen durften wir zahlreiche Preise und Auszeichnungen entgegennehmen. Aber wir sammeln keine Awards, sondern das positive Feedback der User unserer Plattformen sowie unserer Kunden.</p>
+                        <a href="{{ '/portrait/awards'|url }}">Mehr erfahren &rarr;</a>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">

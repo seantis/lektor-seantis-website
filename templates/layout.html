@@ -26,12 +26,12 @@
     <div class="off-canvas position-left" id="offCanvas" data-off-canvas>
 
         <!-- Close button -->
-        <button class="close-button" aria-label="Close menu" type="button" data-close>
+        <button class="close-button" aria-label="Menü schliessen" type="button" data-close>
             <span aria-hidden="true">&times;</span>
         </button>
 
         <!-- Menu -->
-        <ul class="menu" data-dropdown-menu>
+        <ul class="vertical menu">
             {% set menu = [
             ['/portrait', 'Über uns', ''],
             ['/softwareentwicklung', 'Softwareentwicklung', ''],
@@ -61,56 +61,41 @@
         <!-- <div class="announcement"><a href="{{ '/blog/publikationsportal-wahlen-open-source'|url }}"> Unser Praxisbeispiel in der Open Source Studie Schweiz 2021 🗳</a></div> -->
         <!-- <div class="announcement"><a href="{{ '/blog/cybersecurity-resilienz-resignation/'|url }}">🧀 Schweizer Käse statt Burgmauern für bessere Informationssicherheit 🏰</a></div> -->
         <!-- <div class="announcement"><a href="{{ '/news/onegov-award-meggen/'|url }}">Webportal Gemeinde Meggen gewinnt OneGov Award 2023</a></div>-->
-        <div class="announcement"><a href="{{ '/news/swisscom-seantis-partnerschaft/'|url }}">Swisscom Trust Services und seantis besiegeln Partnerschaft</a></div>
-
-        <div data-sticky-container>
-            <div class="sticky" data-sticky data-sticky-on="small" data-margin-top="0">
-                <div class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="medium"
-                    style="display:none">
-                    <button type="button" class="menu-icon" data-toggle="offCanvas"></button>
-                    <div class="title-bar-title"> <a href="{{ '/'|url }}">Home</a></div>
-                    <div class="title-bar-right contact"><a href="{{ '/contact'|url }}">Kontakt</a></div>
-                </div>
-
-                <div class="top" id="responsive-menu" style="display:none">
-                    <div class="grid-container">
-                        <div class="top-bar">
-                            <div class="top-bar-left">
-                                <ul class="menu hide-for-small-only">
-                                    <li><a href="{{ '/'|url }}">Home</a></li>
-                                </ul>
-                            </div>
-                            <div class="top-bar-right">
-                                <ul class="menu" data-dropdown-menu>
-                                    {% for href, title, class_ in menu %}
-                                    <li class="{{ ' '.join([class_, 'active' if this.is_child_of(href) else '']) }}"><a
-                                            href="{{ href|url }}">{{ title }}</a></li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="announcement">
+            <a href="{{ '/news/swisscom-seantis-partnerschaft/'|url }}">
+                <span>News</span> Swisscom Trust Services und seantis besiegeln Partnerschaft
+                <span aria-hidden="true">→</span>
+            </a>
         </div>
-
-        <div class="grid-container">
-            <div class="header">
-                <div class="top-bar">
-                    <div class="top-bar-left">
-                        <a href="{{ '/'|url }}"><img id="logo" src="{{ '/static/img/logo.svg'|url }}"
-                                alt="Zur Startseite" /></a>
-                    </div>
-                    <div class="top-bar-right">
-                        <form action="{{ '/search'|url }}">
-                            <div class="input-group show-for-medium">
-                                <input class="input-group-field" type="search" name="q" id="tipue_search_input">
-                                <div class="input-group-button">
-                                    <input type="submit" class="button" value="Suche">
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+        <header class="site-header">
+            <nav class="grid-container site-nav" aria-label="Hauptnavigation">
+                <a class="nav-home" href="{{ '/'|url }}" {% if this.path == '/' %}aria-current="page"{% endif %}>Home</a>
+                {% for href, title, class_ in menu %}
+                <a class="nav-link {{ class_ }}" href="{{ href|url }}"
+                    {% if this.is_child_of(href) %}aria-current="true"{% endif %}>{{ title }}</a>
+                {% endfor %}
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Menü öffnen"></button>
+            </nav>
+        </header>
+        <div class="brand">
+            <div class="grid-container">
+                <a href="{{ '/'|url }}">
+                    <img src="{{ '/static/img/logo.svg'|asseturl }}" alt="Seantis – Startseite" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Suche" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                            <circle cx="10.5" cy="10.5" r="7.5"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
+                    </button>
+                    <form id="search-form" action="{{ '/search'|url }}" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff" placeholder="Website durchsuchen">
+                        <button type="submit" class="button">Suchen</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -168,7 +153,7 @@
 
     <script src="{{ '/static/js/aos.js'|asseturl }}"></script>
     <script>
-        AOS.init();
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
     </script>
 
     <script src="{{ '/static/js/what-input.min.js'|asseturl }}"></script>
@@ -178,12 +163,6 @@
     <script src="{{ '/static/js/app.js'|asseturl }}"></script>
 
     <script>
-        $(document).foundation();
-
-        $(function () {
-            $(".storybox-" + (new Date().getTime() % 4 + 1)).css("display", "block");
-        });
-
         {% block scripts %} {% endblock %}
     </script>
 

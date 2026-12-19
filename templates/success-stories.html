@@ -7,7 +7,7 @@
         <div class="head">
             <div class="grid-container">
                 <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
+                    <div class="large-7 medium-10 cell">
                         <h1>{{ this.title }}</h1>
                         <p class="lead">{{ this.description }}</p>
                     </div>
@@ -17,15 +17,15 @@
 
         <div class="listing">
             <div class="grid-container">
-                <div class="grid-x grid-padding-x" data-equalizer data-equalize-on="medium">
+                <div class="grid-x grid-padding-x">
                     {% for child in this.pagination.items %}
                         <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
+                            <div class="card">
                                 {% set image = child.attachments.images.first() %}
                                 {% if image %}
                                 <div class="card-head {{ 'padded'  if image.path.endswith('.png') else '' }}">
                                     <a href="{{ child|url }}">
-                                        <img src="{{ image.thumbnail(800)|url }}" alt="">
+                                        <img src="{{ image.thumbnail(800)|url }}" alt="{{ child.title }}">
                                     </a>
                                 </div>
                                 {% endif %}
@@ -33,7 +33,7 @@
                                     <h5 class="subheader"><small>{{ child.pub_date|dateformat }}</small></h5>
                                     <h4>{{ child.title }}</h4>
                                     <p>{{ child.description }}</p>
-                                    <a href="{{ child|url }}">&rarr; mehr erfahren</a>
+                                    <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren &rarr;</a>
                                 </div>
                             </div>
                         </div>
