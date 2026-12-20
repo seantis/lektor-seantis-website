@@ -15,7 +15,7 @@
 {% macro render_topics(panel, title) %}
     <aside class="side-panel topic-panel" aria-label="Themen und Kontakt">
         <nav aria-labelledby="topics-title">
-            <h2 id="topics-title">Auf dieser Seite</h2>
+            <h2 id="topics-title">Direkt zu</h2>
             {% for anchor, label in panel.topics.items() %}
                 <a href="#{{ anchor }}"><span>{{ label }}</span>{{ icon('arrow-right') }}</a>
             {% endfor %}
