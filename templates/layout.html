@@ -1,3 +1,4 @@
+{% from "macros/icons.html" import icon -%}
 <!doctype html>
 <html class="no-js" lang="de" dir="ltr" prefix="og: http://ogp.me/ns#">
 
@@ -47,7 +48,7 @@
 
         <!-- Close button -->
         <button class="close-button" aria-label="Menü schliessen" type="button" data-close>
-            <span aria-hidden="true">&times;</span>
+            {{ icon('x', 24) }}
         </button>
 
         <!-- Menu -->
@@ -69,7 +70,9 @@
                     {{ nav_links(extra_menu) }}
                 </div>
                 <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
-                    aria-label="Menü öffnen"></button>
+                    aria-label="Menü öffnen">
+                    {{ icon('menu', 26) }}
+                </button>
             </nav>
         </header>
         <div class="brand">
@@ -80,15 +83,11 @@
                 <div class="site-search">
                     <button type="button" class="search-toggle" aria-label="Suche" aria-controls="search-form"
                         aria-expanded="false">
-                        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-                            <circle cx="10.5" cy="10.5" r="7.5"/>
-                            <path d="m16 16 5 5"/>
-                        </svg>
+                        {{ icon('search', 22) }}
                     </button>
                     <form id="search-form" action="{{ '/search'|url }}" role="search">
                         <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff" placeholder="Website durchsuchen">
-                        <button type="submit" class="button">Suchen</button>
+                        <button type="submit" class="button">{{ icon('search', 17) }} Suchen</button>
                     </form>
                 </div>
             </div>

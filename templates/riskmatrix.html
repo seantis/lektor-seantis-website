@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
 {% from "macros/team.html" import render_team %}
 {% block content %}
 
@@ -11,7 +12,7 @@
                             <h3>Risikomanagement</h3>
                             <p>
                                 Risikomanagement zielt darauf ab, den Umgang mit Unsicherheiten proaktiv zu steuern und den Einfluss negativer Ereignisse auf die Geschäftsziele zu minimieren.</p>
-                            <p><a href="#solutions step">&rarr; Zum Vorgehen</a></p>
+                            <p><a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a></p>
                         </div>
                     </div>
                 </div>

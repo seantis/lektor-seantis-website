@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
 {% from "macros/team.html" import render_team %}
 {% block content %}
 
@@ -10,7 +11,7 @@
                         <div id="square">
                             <h3>Lean Startup</h3>
                             <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzeptioniern und realisieren wir einen Prototype um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                            <p><a href="#solutions step">&rarr; Zum Vorgehen</a></p>
+                            <p><a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a></p>
                         </div>
                     </div>
                 </div>
@@ -129,7 +130,7 @@
                 <div class="grid-x grid-padding-x">
                     <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
                         <p>Zusammen mit unserer Partnerfirma <a href="http://www.netcetera.ch">Netcetera</a> haben wir im Auftrag der <a href="http://www.projuventute.ch">Stiftung Pro Juventute</a> die Plattform <a href="http://feriennet.projuventute.ch">Feriennet</a> entwickelt. Ferienaktivitäten für Kinder können mit der Plattform einfach geplant, koordiniert, und abgewickelt werden. Das bedeutet viel Freude für die Kinder und weniger Stress für deren Eltern während den Schulferien. Auch die Jury des <a href="http://www.bestofswissweb.ch">Best of Swiss Web</a> Award hat diese clevere Planungs- und Buchungsplattform im April 2019 honoriert: Feriennet gewinnt Silber in der Kategorie Public Affairs.</p>
-                        <p><a href="{{ '/news/pro-juventute-feriennet-best-of-swiss-web/'|url }}">&rarr; mehr erfahren</a></p>
+                        <p><a href="{{ '/news/pro-juventute-feriennet-best-of-swiss-web/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">

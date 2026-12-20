@@ -89,13 +89,6 @@
     font-weight: 500;
 }
 
-.feature a::after {
-    content: "→";
-    font-size: 1.5em;
-    font-weight: 400;
-    line-height: 1;
-}
-
 .feature a:hover {
     color: white;
 }
@@ -122,13 +115,6 @@
 .feature-controls button {
     color: white;
     border: 1px solid rgba(255, 255, 255, .65);
-}
-
-.feature-controls svg,
-.customer-tools svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
 }
 
 .feature-controls button:hover {
@@ -535,12 +521,6 @@
     font-size: 1.05rem;
     font-weight: 500;
     line-height: 1.4;
-}
-
-.story-link::after {
-    content: "→";
-    font-size: 1.35em;
-    line-height: 1;
 }
 
 .story:hover .story-link {

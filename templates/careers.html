@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
 {% block content %}
 
         <div id="hero" data-aos="fade-up">
@@ -9,7 +10,7 @@
                             <div id="square">
                                 <h3>Softwareentwicklung ist unser Handwerk</h3>
                                 <p>Wir suchen Menschen mit vielfältigen Talenten zur Verstärkung unseres Teams.</p>
-                                <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">&rarr; Unsere Methodik</a></p>
+                                <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} Unsere Methodik</a></p>
                             </div>
                         </div>
                     </div>
@@ -27,7 +28,7 @@
                             <p>Gerne kannst du deine Spontanbewerbung an <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a> senden.</p>
                             <h3>Agiles Mindset - Open Source Toolset</h3>
                             <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                            <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">&rarr; mehr erfahren</a></p>
+                            <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
                         </div>
                         <div id="open-positions">
                           {% for item in site.query('/news').filter(F.tags.contains('job')).include_hidden(false).all() %}
@@ -38,7 +39,7 @@
                                             <h5 class="subheader"><small>{{ item.pub_date|dateformat }}</small></h5>
                                             <h4>{{ item.title }}</h4>
                                             <p>{{ item.description }}</p>
-                                            <a href="{{ item|url }}">&rarr; mehr erfahren</a>
+                                            <a href="{{ item|url }}">{{ icon('arrow-right') }} mehr erfahren</a>
                                         </div>
                                     </div>
                                 </div>

@@ -51,6 +51,12 @@ a {
     color: var(--blue);
 }
 
+.lucide {
+    flex: none;
+    vertical-align: -.16em;
+    pointer-events: none;
+}
+
 a[href^="mailto:"] {
     hyphens: none;
     overflow-wrap: anywhere;
@@ -145,6 +151,11 @@ p img {
     border-color: currentColor;
 }
 
+/* Lucide replaces Foundation's three bars. */
+.site-nav .menu-icon::after {
+    content: none;
+}
+
 .search-toggle {
     display: none;
 }
@@ -175,8 +186,11 @@ p img {
 }
 
 .site-search .button {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
     flex: none;
-    padding-inline: 1.25rem;
+    padding-inline: .875rem 1rem;
     border-radius: 0 1.5rem 1.5rem 0;
     background: var(--blue);
     font-weight: 500;
@@ -195,6 +209,15 @@ p img {
 #offCanvas a,
 #offCanvas .close-button {
     color: white;
+}
+
+#offCanvas .close-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    right: .375rem;
+    top: .25rem;
 }
 
 #offCanvas .menu a {
@@ -218,13 +241,12 @@ p img {
     }
 
     .site-nav .menu-icon {
-        margin-left: .5rem;
-    }
-
-    .site-nav .menu-icon::before {
-        content: "";
-        position: absolute;
-        inset: -.75rem;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-inline: -.25rem -.75rem;
+        color: white;
     }
 }
 
@@ -265,6 +287,10 @@ p img {
     .site-search form {
         grid-column: 1 / -1;
         width: 100%;
+    }
+
+    .site-search .button .lucide {
+        display: none;
     }
 
     .site-search input,

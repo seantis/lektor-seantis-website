@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
 {% from "macros/pagination.html" import render_pagination %}
 {% block content %}
 
@@ -33,7 +34,7 @@
                                     <h5 class="subheader"><small>{{ child.pub_date|dateformat }}</small></h5>
                                     <h4>{{ child.title }}</h4>
                                     <p>{{ child.description }}</p>
-                                    <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren &rarr;</a>
+                                    <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren {{ icon('arrow-right') }}</a>
                                 </div>
                             </div>
                         </div>

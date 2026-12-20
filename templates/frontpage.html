@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
 {% block head %}
     {{ super() }}
     <link rel="stylesheet" href="{{ '/static/css/frontpage.css'|asseturl }}">
@@ -37,7 +38,7 @@
             {{ story.frontpage_title or story.title }}
         </h3>
         <p class="story-summary">{{ story.frontpage_description or story.description }}</p>
-        <span class="story-link">{{ story.frontpage_cta or 'Zur Erfolgsgeschichte' }}</span>
+        <span class="story-link">{{ story.frontpage_cta or 'Zur Erfolgsgeschichte' }} {{ icon('arrow-right', 20) }}</span>
     </a>
 {% endmacro %}
 
@@ -52,7 +53,7 @@
                         <h2>Ein digitaler Konfigurator <span>für die Pilatus Flugzeugwerke.</span></h2>
                         <div>
                             <p>Im Auftrag von Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
-                            <a href="{{ '/success-stories/aircraft-configurator-pilatus'|url }}">Erfolgsgeschichte Pilatus Aircraft</a>
+                            <a href="{{ '/success-stories/aircraft-configurator-pilatus'|url }}">Erfolgsgeschichte Pilatus Aircraft {{ icon('arrow-right', 21) }}</a>
                         </div>
                     </div>
                 {% endcall %}
@@ -64,7 +65,7 @@
                         <h2>Daten werden komplexer. <span>Unsere Lösungen bleiben einfach.</span></h2>
                         <div>
                             <p>Für die medizinische Forschung nutzen wir Deep Learning zum Scoring von Röntgenbildern.</p>
-                            <a href="{{ '/success-stories/deep-learning-xray'|url }}">Projekt DeepXray</a>
+                            <a href="{{ '/success-stories/deep-learning-xray'|url }}">Projekt DeepXray {{ icon('arrow-right', 21) }}</a>
                         </div>
                     </div>
                 {% endcall %}
@@ -76,7 +77,7 @@
                         <h2>Wir entwickeln Software <span>im Herzen der Schweiz.</span></h2>
                         <div>
                             <p>Du planst ein digitales Startup? Gemeinsam entwickeln wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                            <a href="{{ '/startup'|url }}">Agile Softwareentwicklung</a>
+                            <a href="{{ '/startup'|url }}">Agile Softwareentwicklung {{ icon('arrow-right', 21) }}</a>
                         </div>
                     </div>
                 {% endcall %}
@@ -88,7 +89,7 @@
                         <h2>Cloud für die <span>öffentliche Verwaltung.</span></h2>
                         <div>
                             <p>admin.digital ist die sichere und vertrauenswürdige Open Source Cloud-Plattform für Schweizer Kantone und Gemeinden.</p>
-                            <a href="https://www.admin.digital">admin.digital</a>
+                            <a href="https://www.admin.digital">admin.digital {{ icon('arrow-right', 21) }}</a>
                         </div>
                     </div>
                 {% endcall %}
@@ -97,10 +98,10 @@
         {% call feature_column() %}
             <div class="feature-controls" hidden>
                 <button type="button" aria-label="Vorheriges Projekt" data-step="-1">
-                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+                    {{ icon('arrow-left', 22) }}
                 </button>
                 <button type="button" aria-label="Nächstes Projekt" data-step="1">
-                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+                    {{ icon('arrow-right', 22) }}
                 </button>
                 <span class="feature-index"></span>
                 <span class="feature-track" aria-hidden="true"></span>
@@ -173,7 +174,7 @@
                     <div>
                         <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
                         <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzipieren und realisieren wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                        <a href="{{ '/startup'|url }}">Mehr erfahren &rarr;</a>
+                        <a href="{{ '/startup'|url }}">Mehr erfahren {{ icon('arrow-right') }}</a>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">
@@ -195,7 +196,7 @@
                     </div>
                     <div>
                         <p>Der Kunde steht immer im Zentrum. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
-                        <a href="{{ '/portrait'|url }}">Mehr erfahren &rarr;</a>
+                        <a href="{{ '/portrait'|url }}">Mehr erfahren {{ icon('arrow-right') }}</a>
                     </div>
                 </div>
                 <section class="customer-gallery" aria-label="Kundenlogos">
@@ -235,10 +236,10 @@
                     </div>
                     <div class="customer-tools" hidden>
                         <button type="button" aria-label="Vorherige Kundenlogos" aria-controls="customer-logos" data-step="-1">
-                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+                            {{ icon('arrow-left', 22) }}
                         </button>
                         <button type="button" aria-label="Nächste Kundenlogos" aria-controls="customer-logos" data-step="1">
-                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+                            {{ icon('arrow-right', 22) }}
                         </button>
                         <span class="customer-position" aria-hidden="true">
                             <span class="current"></span>
@@ -261,7 +262,7 @@
                     <p class="section-label"><span>04</span> Aus der Praxis</p>
                     <h2 id="stories-heading">Erfolgsgeschichten</h2>
                 </div>
-                <a class="story-link" href="{{ '/success-stories'|url }}">Alle Erfolgsgeschichten</a>
+                <a class="story-link" href="{{ '/success-stories'|url }}">Alle Erfolgsgeschichten {{ icon('arrow-right', 20) }}</a>
             </div>
             {% if stories %}
                 <div class="grid-x grid-padding-x">
@@ -286,7 +287,7 @@
                     </div>
                     <div>
                         <p>Für die von uns entwickelten Lösungen durften wir zahlreiche Preise und Auszeichnungen entgegennehmen. Aber wir sammeln keine Awards, sondern das positive Feedback der User unserer Plattformen sowie unserer Kunden.</p>
-                        <a href="{{ '/portrait/awards'|url }}">Mehr erfahren &rarr;</a>
+                        <a href="{{ '/portrait/awards'|url }}">Mehr erfahren {{ icon('arrow-right') }}</a>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">
