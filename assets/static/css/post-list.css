@@ -42,7 +42,6 @@
 .post-entry p {
     margin: .65rem 0 0;
     color: var(--copy);
-    font-size: clamp(1rem, 1.35vw, 1.09rem);
     line-height: 1.5;
     text-wrap: pretty;
 }

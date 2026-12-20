@@ -124,13 +124,15 @@ a[href^="mailto:"] {
     overflow-wrap: anywhere;
 }
 
-p {font-size: 1.1rem;}
+p,
+.main-content ul,
+.main-content ol {
+    font-size: 1.125rem;
+}
 
 p img {
     margin-top: 20px;
 }
-
-.main-content ul, .main-content ol  {font-size: 1.1rem;}
 
 .main-content ul {
   list-style: none; /* Remove default bullets */
@@ -478,7 +480,7 @@ h4 small {
     max-width: var(--page-text-width);
     font-size: clamp(2.1rem, 3.75vw, 3.125rem);
     letter-spacing: -.04em;
-    line-height: 1.08;
+    line-height: 1.15;
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 26 8 6;
@@ -646,6 +648,7 @@ h4 small {
 .subnavigation ul {
     margin: 0;
     border-bottom: 1px solid var(--line);
+    font-size: 1.1rem;
 }
 
 .subnavigation li {
@@ -1042,8 +1045,13 @@ article .h2,
 }
 
 @media screen and (max-width: 39.9375em) {
-    p {font-size: inherit;}
-    .main-content ul, .main-content ol {font-size: inherit;}
+    p,
+    .main-content ul,
+    .main-content ol {
+        font-size: 1.0625rem;
+    }
+
+    .subnavigation ul {font-size: inherit;}
     h1 {font-size: min(9.3vw, 2.3rem)}
     h2 {font-size: 1.75rem}
     h3 {font-size: 1.5rem}
