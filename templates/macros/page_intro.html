@@ -2,14 +2,15 @@
 
 {% macro share_actions(page, heading, language, post) -%}
     {% set en = language == 'en' -%}
+    {% set share_label = 'Share' if en else 'Teilen' -%}
     {% set url = page|url(external=true) -%}
     <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
         <p class="page-label" id="share-title">
             {% if post %}{{ 'Share this post' if en else 'Beitrag teilen' }}
-            {% else %}{{ 'Share this page' if en else 'Seite teilen' }}{% endif %}
+            {% else %}{{ share_label }}{% endif %}
         </p>
         <button type="button" class="share-toggle" hidden aria-controls="share-options">
-            {{ icon('share-2', 19) }} {{ 'Share' if en else 'Teilen' }}
+            {{ icon('share-2', 19) }} {{ share_label }}
         </button>
         <div id="share-options">
             <button type="button" hidden data-url="{{ url }}"
