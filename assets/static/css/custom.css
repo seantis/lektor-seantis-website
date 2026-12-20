@@ -259,9 +259,12 @@ p img {
     transition: color .2s;
 }
 
+.site-search {
+    flex-basis: 19rem;
+}
+
 .site-search form {
     display: flex;
-    width: 19rem;
 }
 
 .nav-extra {
@@ -279,6 +282,7 @@ p img {
 
 .brand-logo {
     position: relative;
+    justify-self: start;
 }
 
 .brand-logo img {
@@ -531,11 +535,15 @@ h4 small {
 }
 
 @media screen and (min-width: 70em) {
+    .brand .grid-container,
     .sidebar-layout {
         display: grid;
         grid-template-columns: var(--page-text-width) minmax(0, 1fr);
-        grid-template-rows: auto 1fr;
         column-gap: clamp(2.5rem, 20vw - 11.5rem, 3.5rem);
+    }
+
+    .sidebar-layout {
+        grid-template-rows: auto 1fr;
         align-items: start;
     }
 }
