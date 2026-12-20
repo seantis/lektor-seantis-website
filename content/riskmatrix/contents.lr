@@ -1,7 +1,15 @@
-_model: RiskMatrix
+_model: riskmatrix
 ---
 title: RiskMatrix
 ---
 headline: Risiken erkennen, bewerten und steuern.
 ---
 description: Mit RiskMatrix erfassen Sie Risiken, beurteilen deren Auswirkungen und planen passende Massnahmen.
+---
+body:
+
+## Lean Risk Management
+
+Da Cyber-Risiken den Fortbestand des Unternehmens gefährden können, sind die Geschäftsleitung und der Verwaltungsrat gesetzlich verpflichtet, sich mit dem Thema zu beschäftigen.
+
+Welche Risiken sollten Sie zuerst angehen? RiskMatrix stellt die Eintrittswahrscheinlichkeit und das mögliche Schadensausmass in einer farbigen Matrix dar. So können Sie die Risiken vergleichen und gemeinsam entscheiden, welche Massnahmen Vorrang haben.

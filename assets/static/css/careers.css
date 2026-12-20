@@ -17,19 +17,6 @@
     color: white;
 }
 
-.person-panel {
-    container-type: inline-size;
-}
-
-.person-panel address {
-    gap: .25rem;
-    font-size: clamp(.9375rem, 5.35cqi, 1.125rem);
-}
-
-.person-panel address a {
-    min-height: 2rem;
-}
-
 .career-links {
     margin-top: 1.5rem;
     border-bottom: 1px solid var(--line);

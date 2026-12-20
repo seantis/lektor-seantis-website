@@ -16,7 +16,10 @@
 {% block content %}
     <main class="grid-container main-content page-sections">
         <div class="sidebar-layout">
-            {{ render_figure('/static/img/meeting.jpg', alt='Zwei Teammitglieder bei einer Besprechung') }}
+            {% set team = this.attachments.images.get('team.jpg') %}
+            {% if team %}
+                {{ render_figure(team, alt='Zwei Teammitglieder von Seantis bei einer Besprechung', size=(team.width, team.height)) }}
+            {% endif %}
             <section class="page-text">
                 <h2 id="open-positions" tabindex="-1">Offene Stellen</h2>
                 {% if positions %}
@@ -49,9 +52,9 @@
             </section>
         {% endif %}
 
-        {% set image = this.attachments.images.first() %}
-        {% if image and image.path.endswith('mood.jpg') %}
-            {{ render_figure(image, alt='Büro von Seantis in Luzern') }}
+        {% set office = this.attachments.images.get('mood.jpg') %}
+        {% if office %}
+            {{ render_figure(office, alt='Büro von Seantis in Luzern', size=(office.width, office.height)) }}
         {% endif %}
     </main>
 {% endblock %}

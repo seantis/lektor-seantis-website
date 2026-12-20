@@ -2,41 +2,45 @@
 {% from "macros/icons.html" import icon %}
 {% from "macros/page_content.html" import render_figure %}
 {% from "macros/sidebar.html" import render_contact %}
+
 {% block intro_action %}
-    <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
+    <a href="#vorgehen">{{ icon('arrow-right') }} Zum Vorgehen</a>
 {% endblock %}
+
 {% block content %}
-    <main class="main-content">
-        <div class="grid-container page-sections">
-            <div id="hero" data-aos="fade-up">
-                <img src="{{ '/static/img/riskmatrix.jpg'|asseturl }}" width="1440" height="520" alt="">
-            </div>
-
-            <div class="sidebar-layout">
-                <div class="page-text">
-                    <h2>Lean Risk Management</h2>
-                    <p>Cyber-Risiken sind zu einem der primären operativen Risiken mit potenziell existenzbedrohenden Schäden geworden. Da Cyber-Risiken den Fortbestand des Unternehmens gefährden können, sind die Geschäftsleitung und der Verwaltungsrat gesetzlich verpflichtet, sich mit dem Thema zu beschäftigen.</p>
-                    <p><strong>RiskMatrix unterstützt die Prozesse der Identifikation, Bewertung und Steuerung von Risiken mit einem intuitiven digitalen Tool.</strong></p>
-                </div>
-                {{ render_contact('Solution Architect', this.title) }}
-            </div>
-
-            {{ render_figure('/static/img/riskmatrix.png', alt='RiskMatrix', wide=true) }}
-
-            <div id="solutions step" class="team steps" data-aos="fade-up">
-                <div class="card">
-                    <h3>Risikoerkennung 🔦</h3>
-                    <p>Auflistung der Top-10-Risiken für die eigene Unternehmung: Was ist passiert und was kann passieren?</p>
-                </div>
-                <div class="card">
-                    <h3>Risikobewertung 🥇</h3>
-                    <p>Bewertung der Risiken aufgrund des potentiellen Schadensausmasses sowie der Eintrittswahrscheinlichkeit.</p>
-                </div>
-                <div class="card">
-                    <h3>Risikosteuerung 📅</h3>
-                    <p>Überwachung der Risken mit Erinnerungen gemäss den Anforderungen eines Unternehmens.</p>
-                </div>
-            </div>
+    <main class="grid-container main-content page-sections">
+        <div class="sidebar-layout">
+            <section class="page-text">
+                {{ this.body }}
+            </section>
+            {{ render_contact('Solution Architect', this.title, with_icons=true) }}
         </div>
+
+        {% set diagram = '/static/img/riskmatrix.png' %}
+        <a class="figure-link" href="{{ diagram|url }}">
+            {{ render_figure(diagram,
+                alt='Vier Bildschirmansichten zeigen, wie RiskMatrix aus den erfassten Risiken und ihren Bewertungen eine farbige Matrix erstellt.',
+                caption='Abbildung in Originalgrösse öffnen', wide=true, size=(5336, 3832)) }}
+        </a>
+
+        <section aria-labelledby="vorgehen">
+            <div class="page-text">
+                <h2 id="vorgehen" tabindex="-1">Risikomanagement in drei Schritten</h2>
+            </div>
+            <div class="team steps" data-aos="fade-up">
+                <div class="card">
+                    <h3>Risikoerkennung</h3>
+                    <p>Welche Vorfälle gab es bereits? Was könnte künftig passieren? Halten Sie die zehn wichtigsten Risiken für Ihr Unternehmen fest.</p>
+                </div>
+                <div class="card">
+                    <h3>Risikobewertung</h3>
+                    <p>Schätzen Sie für jedes Risiko ein, wie wahrscheinlich ein Vorfall ist und wie gross der Schaden für Ihr Unternehmen wäre.</p>
+                </div>
+                <div class="card">
+                    <h3>Risikosteuerung</h3>
+                    <p>Legen Sie passende Massnahmen fest. RiskMatrix erinnert Sie in den gewünschten Abständen daran, die Risiken zu überprüfen.</p>
+                </div>
+            </div>
+        </section>
     </main>
 {% endblock %}

@@ -315,11 +315,6 @@ p img {
     }
 }
 
-#hero img {
-    display: block;
-    width: 100%;
-}
-
 .subheading {
     color: var(--muted);
 }
@@ -486,6 +481,11 @@ p img {
     padding-block: clamp(1rem, 2vw, 1.5rem);
 }
 
+.page-figure-wide .dotted,
+.page-figure-wide .dotted img {
+    margin-left: 0;
+}
+
 .page-figure img {
     display: block;
 }
@@ -499,8 +499,18 @@ p img {
     font-size: inherit;
 }
 
-.page-sections > .page-figure {
+.page-sections > .page-figure,
+.figure-link .page-figure {
     margin-block: 0;
+}
+
+.figure-link .figcaption {
+    color: var(--blue);
+}
+
+.figure-link:is(:hover, :focus-visible) .figcaption {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
 .subnavigation {
@@ -775,6 +785,7 @@ iframe {
 .steps {
     display: grid;
     gap: 1.875rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
 }
 
 .steps .card {
@@ -782,6 +793,7 @@ iframe {
     gap: 1rem;
     margin: 0;
     padding: clamp(1.25rem, 2.5vw, 2rem);
+    background: var(--panel-blue);
 }
 
 .steps h3,
@@ -789,15 +801,7 @@ iframe {
     margin: 0;
 }
 
-.model-startup .steps {
-    margin-top: clamp(1.5rem, 3vw, 2rem);
-}
-
-.model-startup .steps .card {
-    background: var(--panel-blue);
-}
-
-.model-startup .steps h3 {
+.steps h3 {
     font-size: clamp(1.45rem, 2vw, 1.65rem);
 }
 
@@ -847,12 +851,12 @@ iframe {
 
 /* Inset portraits overlapping the blue card */
 .team-grid .card,
-:is(.model-startup, .model-careers) .person-panel {
+.side-panel.person-panel {
     background: transparent;
 }
 
 .team-grid .card > img,
-:is(.model-startup, .model-careers) .person-panel > img {
+.person-panel > img {
     width: 80%;
     height: auto;
     margin-inline: auto;
@@ -861,7 +865,7 @@ iframe {
 }
 
 .team-grid .card .card-section,
-:is(.model-startup, .model-careers) .person-panel > div {
+.person-panel > div {
     --overlap: clamp(2rem, 4vw, 3rem);
     margin-top: calc(-1 * var(--overlap));
     padding: calc(1.25rem + var(--overlap)) 10% clamp(1.5rem, 3.5vw, 2.5rem);

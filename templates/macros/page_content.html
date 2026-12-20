@@ -1,9 +1,9 @@
 {% from "macros/sidebar.html" import render_related %}
 
-{% macro render_figure(src, alt='', caption=none, wide=false) %}
-    <figure class="page-figure{% if not wide %} page-text{% endif %}" data-aos="fade-up">
+{% macro render_figure(src, alt='', caption=none, wide=false, size=none) %}
+    <figure class="page-figure {{ 'page-figure-wide' if wide else 'page-text' }}" data-aos="fade-up">
         <div class="dotted">
-            <img src="{{ src|url }}" alt="{{ alt }}">
+            <img src="{{ src|url }}" alt="{{ alt }}"{% if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %}>
         </div>
         {% if caption %}
             <figcaption class="figcaption">{{ caption }}</figcaption>
