@@ -5,7 +5,7 @@
         <div class="grid-container">
             {% set image = this.attachments.images.first() %}
             {% if image and image.path.endswith('mood.jpg') %}
-                {{ render_figure('mood.jpg', alt='seantis', wide=true) }}
+                {{ render_figure('mood.jpg', alt='seantis') }}
             {% endif %}
             <div class="page-text">
                 {{ this.body }}
