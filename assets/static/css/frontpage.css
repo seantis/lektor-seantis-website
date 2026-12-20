@@ -256,7 +256,17 @@
     text-underline-offset: .2em;
 }
 
+#solutions {
+    background-color: var(--mist);
+    padding-block: 1.875rem;
+}
+
+#solutions .grid-x {
+    row-gap: 1.875rem;
+}
+
 #solutions .card {
+    margin-bottom: 0;
     padding: 2.5rem clamp(1rem, 3vw, 3rem);
     text-align: center;
 }
@@ -318,6 +328,141 @@
     max-width: 100%;
     width: 11rem;
     object-fit: contain;
+}
+
+/* Selected success stories */
+#erfolgsgeschichten {
+    padding-block: clamp(2.5rem, 4.3vw, 4rem) clamp(3rem, 5vw, 4.75rem);
+}
+
+#erfolgsgeschichten .section-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 0 clamp(1.6rem, 3vw, 2.5rem);
+}
+
+#erfolgsgeschichten .section-label {
+    margin-bottom: .8rem;
+}
+
+#erfolgsgeschichten .grid-x {
+    row-gap: 2rem;
+}
+
+.story {
+    display: block;
+    color: var(--ink);
+}
+
+.story img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.65rem;
+}
+
+.story-label {
+    margin: 0 0 .65rem;
+    font-size: .825rem;
+    line-height: 1.45;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.story-label span,
+.story h3 span {
+    color: var(--blue);
+}
+
+.story h3 {
+    font-size: clamp(1.6rem, 2.25vw, 2.1rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: pretty;
+    margin: 0 0 .8rem;
+}
+
+.story h3 span {
+    display: block;
+}
+
+.story-summary {
+    color: #3f526a;
+    font-size: 1.08rem;
+    line-height: 1.5;
+    max-width: 56ch;
+    margin: 0 0 .85rem;
+}
+
+.story-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--blue);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.story-link::after {
+    content: "→";
+    font-size: 1.35em;
+    line-height: 1;
+}
+
+.story:hover .story-link {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.more-stories {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+}
+
+.more-stories .story {
+    border-top: 1px solid var(--line);
+    padding-top: 1.6rem;
+}
+
+@media screen and (min-width: 64em) {
+    .grid-padding-x > .more-stories {
+        padding-left: clamp(2rem, 3.5vw, 4rem);
+    }
+}
+
+@media screen and (min-width: 40em) and (max-width: 63.9375em) {
+    .more-stories {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.875rem;
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    #erfolgsgeschichten .section-intro {
+        padding-bottom: 1.5rem;
+    }
+
+    #erfolgsgeschichten h2 {
+        font-size: clamp(1.55rem, 8.4vw, 2.25rem);
+    }
+
+    .story img {
+        margin-bottom: 1.25rem;
+    }
+
+    .story-label {
+        letter-spacing: .05em;
+        font-size: .76rem;
+    }
 }
 
 #award {

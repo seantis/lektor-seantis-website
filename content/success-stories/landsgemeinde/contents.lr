@@ -36,3 +36,17 @@ links:
 
 ---
 frontpage: yes
+---
+frontpage_priority: 2
+---
+frontpage_sector: Direkte Demokratie
+---
+frontpage_client: Kanton Glarus
+---
+frontpage_highlight: Die Landsgemeinde
+---
+frontpage_title: im Liveticker verfolgen
+---
+frontpage_description: Videos zeigen die Versammlung auf dem Zaunplatz in Glarus. Dokumente aus dem Landesarchiv lassen sich im Volltext durchsuchen.
+---
+frontpage_cta: Zum Portal der Landsgemeinde

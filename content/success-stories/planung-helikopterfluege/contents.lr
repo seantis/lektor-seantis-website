@@ -38,3 +38,17 @@ links:
 
 ---
 frontpage: yes
+---
+frontpage_priority: 3
+---
+frontpage_sector: Aviatik
+---
+frontpage_client: Linth Air Service
+---
+frontpage_title: Helikopterflüge auf der Karte planen
+---
+frontpage_description: Wer Start und Ziel auswählt, sieht sofort die Flugzeit und den Preis pro Sitzplatz. Die Karte zeigt auch, wo der Helikopter landen darf.
+---
+frontpage_cta: So funktioniert die Flugplanung
+---
+frontpage_image_alt: Helikopter im Anflug auf einen verschneiten Landeplatz

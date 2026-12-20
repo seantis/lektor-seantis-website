@@ -49,4 +49,16 @@ links:
 - admin.digital: https://www.admin.digital
 
 ---
-frontpage: yes
+frontpage: no
+---
+frontpage_sector: Verwaltung
+---
+frontpage_client: Meggen und Ebikon
+---
+frontpage_highlight: Über 20 Gemeinden
+---
+frontpage_title: legen Baugesuche online auf
+---
+frontpage_description: In Luzerner Gemeinden können Interessierte Baupläne und Beilagen von zu Hause aus einsehen. Den Zugangscode erhalten sie per SMS.
+---
+frontpage_cta: Zur digitalen Planauflage

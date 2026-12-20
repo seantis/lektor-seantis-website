@@ -14,6 +14,32 @@
     </div>
 {% endmacro %}
 
+{% macro story_teaser(story, with_image=false) %}
+    <a class="story" href="{{ story|url }}" aria-labelledby="story-{{ story._id }}">
+        {% if with_image %}
+            {% set image = story.attachments.images.first() %}
+            {% if image %}
+                {% set photo = image.thumbnail(800) %}
+                <img src="{{ photo|url }}" width="{{ photo.width }}" height="{{ photo.height }}"
+                    alt="{{ story.frontpage_image_alt or '' }}" loading="lazy">
+            {% endif %}
+        {% endif %}
+        {% if story.frontpage_sector or story.frontpage_client %}
+            <p class="story-label">
+                <span>{{ story.frontpage_sector }}</span>
+                {% if story.frontpage_sector and story.frontpage_client %}&nbsp;·&nbsp;{% endif %}
+                {{ story.frontpage_client }}
+            </p>
+        {% endif %}
+        <h3 id="story-{{ story._id }}">
+            {% if story.frontpage_highlight %}<span>{{ story.frontpage_highlight }}</span>{% endif %}
+            {{ story.frontpage_title or story.title }}
+        </h3>
+        <p class="story-summary">{{ story.frontpage_description or story.description }}</p>
+        <span class="story-link">{{ story.frontpage_cta or 'Zur Erfolgsgeschichte' }}</span>
+    </a>
+{% endmacro %}
+
 {% block content %}
 
     <section class="features" aria-label="Projekte im Fokus" aria-roledescription="Karussell">
@@ -350,41 +376,31 @@
             </div>
         </div>
 
-        <div class="listing">
-            <div class="grid-container">
-                <div class="section-intro">
-                    <div>
-                        <p class="section-label"><span>04</span> Lösungen, die einfach funktionieren</p>
-                        <h2>Erfolgsgeschichten</h2>
-                    </div>
-                    <div>
-                        <p>Gemeinsam mit unseren Kunden schreiben wir seit mehr als zehn Jahren Erfolgsgeschichten mit Software.</p>
-                        <a href="{{ '/success-stories'|url }}">Mehr erfahren &rarr;</a>
-                    </div>
+        {% set stories = site.get('/success-stories').children
+            .filter(F.frontpage == true)
+            .order_by('-frontpage_priority', '-pub_date')
+            .limit(3).all() %}
+        <section id="erfolgsgeschichten" class="grid-container" aria-labelledby="stories-heading">
+            <div class="section-intro">
+                <div>
+                    <p class="section-label"><span>04</span> Aus der Praxis</p>
+                    <h2 id="stories-heading">Erfolgsgeschichten</h2>
                 </div>
-                <div class="grid-x grid-padding-x">
-                    {% for child in site.get('/success-stories').children.filter(F.frontpage==True).order_by('-pub_date') %}
-                        <div class="large-4 medium-6 cell">
-                            <div class="card">
-                                {% set image = child.attachments.images.first() %}
-                                {% if image %}
-                                <div class="card-head {{ 'padded'  if image.path.endswith('.png') else '' }}">
-                                    <a href="{{ child|url }}">
-                                        <img src="{{ image.thumbnail(600)|url }}" alt="{{ child.title }}">
-                                    </a>
-                                </div>
-                                {% endif %}
-                                <div class="card-section">
-                                    <h4>{{ child.title }}</h4>
-                                    <p>{{ child.description }}</p>
-                                    <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
+                <a class="story-link" href="{{ '/success-stories'|url }}">Alle Erfolgsgeschichten</a>
             </div>
-        </div>
+            {% if stories %}
+                <div class="grid-x grid-padding-x">
+                    <div class="cell large-7">
+                        {{ story_teaser(stories[0], with_image=true) }}
+                    </div>
+                    <div class="cell large-5 more-stories">
+                        {% for story in stories[1:] %}
+                            {{ story_teaser(story) }}
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </section>
 
         <div id="award">
             <div class="grid-container">

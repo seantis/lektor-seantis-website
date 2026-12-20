@@ -36,3 +36,17 @@ links:
 
 ---
 frontpage: yes
+---
+frontpage_priority: 1
+---
+frontpage_sector: Verwaltung
+---
+frontpage_client: Kanton Zug
+---
+frontpage_highlight: Ein Reservationssystem
+---
+frontpage_title: für Kanton und Gemeinden
+---
+frontpage_description: Über die Open-Source-Plattform admin.digital können Zuger Gemeinden, Schulen und kantonale Ämter ihre Räume online zur Reservation anbieten.
+---
+frontpage_cta: Zum Zuger Reservationssystem

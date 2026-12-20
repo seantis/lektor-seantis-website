@@ -27,4 +27,16 @@ links:
 -  [Zürcher Hochschule für Angewandte Wissenschaften (ZHAW)](http://www.zhaw.ch)
 
 ---
-frontpage: yes
+frontpage: no
+---
+frontpage_sector: Medizinische Forschung
+---
+frontpage_client: SCQM und ZHAW
+---
+frontpage_highlight: Über 100’000 Gelenke
+---
+frontpage_title: auf Röntgenbildern
+---
+frontpage_description: Mit der ZHAW haben wir ein Modell entwickelt, das Schäden an Fingergelenken bewertet. Die Bilder stammen aus der Schweizer Rheumadatenbank.
+---
+frontpage_cta: Zum Projekt DeepXray
