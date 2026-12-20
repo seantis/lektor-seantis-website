@@ -40,3 +40,9 @@ frontpage_title: auf Röntgenbildern
 frontpage_description: Mit der ZHAW haben wir ein Modell entwickelt, das Schäden an Fingergelenken bewertet. Die Bilder stammen aus der Schweizer Rheumadatenbank.
 ---
 frontpage_cta: Zum Projekt DeepXray
+---
+overview_client: SCQM Foundation und ZHAW
+---
+overview_title: Röntgenbilder mit Deep Learning auswerten
+---
+overview_description: Gemeinsam mit der ZHAW hat Seantis ein Modell entwickelt, das Röntgenbilder mit maschinellem Lernen bewertet.

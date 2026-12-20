@@ -673,22 +673,6 @@ ul.pagination li::before {
     width: 30px;
 }
 
-.card-head {
-    height: 180px;
-    overflow: hidden;
-    background: var(--mist);
-}
-
-.card-head:not(.padded) img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.card-head.padded {
-    padding: 15px;
-}
-
 @media screen and (max-width: 39.9375em) {
     .direct-contact .grid-x {
         display: block;

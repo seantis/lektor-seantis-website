@@ -21,3 +21,5 @@ Die Lösung wurde mit D3.js im Frontend und einem leichtgewichtigen Webframework
 benefit:
 
 Die grossen regionalen Disparitäten lassen sich auf einen Blick erkennen. Für die Karte können dynamische Filter gesetzt werden. Interessant sind gewisse "erklärende Kovariablen" wie Ärzte- oder Spitaldichte. Auch die Entwicklung über Zeit ist sicherlich nicht uninteressant.
+---
+overview_title: Wo sind die Krankenkassenprämien am tiefsten?

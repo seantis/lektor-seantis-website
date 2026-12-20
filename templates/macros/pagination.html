@@ -1,7 +1,7 @@
-{% macro render_pagination(pagination) %}
+{% macro render_pagination(pagination, label='Pagination') %}
     {% if pagination.has_prev or pagination.has_next %}
     <div class="pager">
-        <nav aria-label="Pagination">
+        <nav aria-label="{{ label }}">
             <ul class="pagination">
                 {% if pagination.has_prev %}
                     <li class="pagination-previous"><a href="{{ pagination.prev|url }}">Vorherige</a></li>
@@ -14,7 +14,7 @@
                         {% if page != pagination.page %}
                             <li><a href="{{ pagination.for_page(page)|url }}">{{ page }}</a></li>
                         {% else %}
-                            <li class="current" aria-label="Seite {{ page }}">{{ page }}</li>
+                            <li class="current" aria-current="page" aria-label="Seite {{ page }}">{{ page }}</li>
                         {% endif %}
                     {% else %}
                         <li class="ellipsis" aria-hidden="true"></li>

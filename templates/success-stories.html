@@ -1,36 +1,38 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
 {% from "macros/pagination.html" import render_pagination %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ '/static/css/success-stories.css'|asseturl }}">
+{% endblock %}
+
 {% block content %}
-
-    <div class="main-content">
-
-        <div class="listing">
-            <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    {% for child in this.pagination.items %}
-                        <div class="large-4 medium-6 cell">
-                            <div class="card">
-                                {% set image = child.attachments.images.first() %}
-                                {% if image %}
-                                <div class="card-head {{ 'padded'  if image.path.endswith('.png') else '' }}">
-                                    <a href="{{ child|url }}">
-                                        <img src="{{ image.thumbnail(800)|url }}" alt="{{ child.title }}">
-                                    </a>
-                                </div>
-                                {% endif %}
-                                <div class="card-section">
-                                    <h5 class="subheader"><small>{{ child.pub_date|dateformat }}</small></h5>
-                                    <h4>{{ child.title }}</h4>
-                                    <p>{{ child.description }}</p>
-                                    <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren {{ icon('arrow-right') }}</a>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                    {{ render_pagination(this.pagination) }}
+    <main class="grid-container story-list">
+        {% for story in this.pagination.items %}
+            {% set image = story.attachments.images.first() %}
+            {% set client = story.overview_client or story.customer|striptags|trim %}
+            {% set summary = story.overview_description or story.description %}
+            <a class="story-item" href="{{ story|url }}" aria-labelledby="story-{{ story._id }}">
+                {% if image %}
+                    {% set thumbnail = image.thumbnail(800, upscale=true) %}
+                    <div class="story-visual{% if image.path.endswith('.png') %} screenshot{% endif %}">
+                        <img src="{{ thumbnail|url }}" width="{{ thumbnail.width }}" height="{{ thumbnail.height }}" alt="">
+                    </div>
+                {% endif %}
+                <div class="story-copy">
+                    {% if client or story.pub_date %}
+                        <p class="story-client">
+                            {% if client %}<span>{{ client }}</span>{% endif %}
+                            {% if story.pub_date %}<time datetime="{{ story.pub_date.year }}">{{ story.pub_date.year }}</time>{% endif %}
+                        </p>
+                    {% endif %}
+                    <h2 id="story-{{ story._id }}">{{ story.overview_title or story.title }}</h2>
+                    {% if summary %}<p class="story-summary">{{ summary }}</p>{% endif %}
+                    <span class="story-link">Zur Erfolgsgeschichte {{ icon('arrow-right', 20) }}</span>
                 </div>
-            </div>
-        </div>
-    </div>
+            </a>
+        {% endfor %}
+    </main>
+    {{ render_pagination(this.pagination, 'Weitere Erfolgsgeschichten') }}
 {% endblock %}
