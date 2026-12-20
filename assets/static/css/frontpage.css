@@ -468,7 +468,6 @@
 
 .story {
     display: block;
-    color: var(--ink);
 }
 
 .story img {
@@ -488,12 +487,12 @@
     font-weight: 500;
 }
 
-.story-label span,
-.story h3 span {
+.story-label span {
     color: var(--blue);
 }
 
 .story h3 {
+    color: var(--ink);
     font-size: clamp(1.6rem, 2.25vw, 2.1rem);
     line-height: 1.12;
     letter-spacing: -.035em;
