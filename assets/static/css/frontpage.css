@@ -249,11 +249,6 @@
     margin: 0;
 }
 
-.section-intro a:hover {
-    text-decoration: underline;
-    text-underline-offset: .2em;
-}
-
 #solutions {
     background-color: var(--mist);
     padding-block: 1.875rem;

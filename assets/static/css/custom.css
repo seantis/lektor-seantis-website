@@ -64,6 +64,11 @@ a {
     color: var(--blue);
 }
 
+:where(.section-intro, .page-intro, .page-text) a:not(.button, .application-link, .post-entry, nav a):is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 .lucide {
     flex: none;
     vertical-align: -.16em;
@@ -404,11 +409,6 @@ h4 small {
     font-weight: 500;
 }
 
-.page-intro .cell > a:hover {
-    text-decoration: underline;
-    text-underline-offset: .2em;
-}
-
 @media screen and (min-width: 64em) {
     .page-intro:has(.lead) {
         padding-block: clamp(2rem, 2.6vw, 2.25rem);
@@ -636,11 +636,6 @@ h4 small {
 
 .directions svg {
     transform: rotate(-45deg);
-}
-
-.location a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-    text-underline-offset: .2em;
 }
 
 .location iframe {
