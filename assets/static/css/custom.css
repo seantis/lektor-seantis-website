@@ -549,7 +549,7 @@ p img {
 footer {
     padding: 4rem 0 2rem;
     margin-top: 70px;
-    background: var(--night);
+    background: var(--panel-blue);
     color: #c1cfe0;
 }
 
@@ -578,7 +578,7 @@ footer ul {
 
 footer .button {
     margin-top: 20px;
-    border: 1px solid #73889f;
+    border: 1px solid rgba(255, 255, 255, .65);
     border-radius: 2rem;
     background: transparent;
     padding: .75rem 1.4rem;
@@ -587,7 +587,7 @@ footer .button {
 
 #copyright {
     margin-top: 2rem;
-    border-top: 1px solid #34465c;
+    border-top: 1px solid rgba(255, 255, 255, .3);
     padding-top: 1.5rem;
     font-size: .9rem;
 }
