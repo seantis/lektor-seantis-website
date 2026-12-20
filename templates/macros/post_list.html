@@ -1,0 +1,17 @@
+{% from "macros/icons.html" import icon %}
+
+{% macro render_post_entries(posts, nested=false) %}
+    {% set heading = 'h3' if nested else 'h2' %}
+    {% for post in posts %}
+        <a class="post-entry" href="{{ post|url }}" aria-labelledby="post-{{ loop.index }}">
+            {% if post.pub_date %}
+                <time datetime="{{ post.pub_date.isoformat() }}">{{ post.pub_date|dateformat('d. MMMM yyyy') }}</time>
+            {% endif %}
+            <div class="post-copy">
+                <{{ heading }} id="post-{{ loop.index }}">{{ post.title or 'Zum Beitrag' }}</{{ heading }}>
+                {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+            </div>
+            {{ icon('arrow-right', 23) }}
+        </a>
+    {% endfor %}
+{% endmacro %}

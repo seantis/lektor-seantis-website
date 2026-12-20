@@ -1,5 +1,5 @@
 {% extends "layout.html" %}
-{% from "macros/icons.html" import icon %}
+{% from "macros/post_list.html" import render_post_entries %}
 {% from "macros/pagination.html" import render_pagination %}
 
 {% block head %}
@@ -9,18 +9,7 @@
 
 {% block content %}
     <main class="grid-container main-content paginated post-list">
-        {% for post in this.pagination.items %}
-            <a class="post-entry" href="{{ post|url }}" aria-labelledby="post-{{ loop.index }}">
-                {% if post.pub_date %}
-                    <time datetime="{{ post.pub_date.isoformat() }}">{{ post.pub_date|dateformat('d. MMMM yyyy') }}</time>
-                {% endif %}
-                <div class="post-copy">
-                    <h2 id="post-{{ loop.index }}">{{ post.title or 'Zum Beitrag' }}</h2>
-                    {% if post.description %}<p>{{ post.description }}</p>{% endif %}
-                </div>
-                {{ icon('arrow-right', 23) }}
-            </a>
-        {% endfor %}
+        {{ render_post_entries(this.pagination.items) }}
         {{ render_pagination(pagination_label, this.pagination) }}
     </main>
 {% endblock %}

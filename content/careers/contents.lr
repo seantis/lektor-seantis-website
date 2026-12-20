@@ -1,8 +1,15 @@
 _model: careers
 ---
-title: Offene Stellen
+title: Jobs
 ---
-headline: Wir suchen Verstärkung.
+headline: Arbeiten bei Seantis.
 ---
 description: In Luzern entwickelst du mit uns Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung und die Aviatik.
 ---
+body:
+
+## So arbeiten wir
+
+[Unser Team](../portrait/#team) entwickelt Software mit Open-Source-Technologien wie Python und PostgreSQL. Wir arbeiten in kurzen Zyklen und entscheiden gemeinsam mit unseren Kunden, welche Funktionen wir als Nächstes umsetzen.
+
+[Mehr über unsere agile Arbeitsweise](../portrait/agile-softwareentwicklung/)

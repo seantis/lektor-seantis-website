@@ -29,7 +29,7 @@
     max-width: 46rem;
 }
 
-.post-entry h2 {
+.post-entry :is(h2, h3) {
     margin: 0;
     color: var(--ink);
     font-size: clamp(1.4rem, 2.08vw, 1.875rem);
@@ -53,7 +53,7 @@
     justify-self: end;
 }
 
-.post-entry:is(:hover, :focus-visible) h2 {
+.post-entry:is(:hover, :focus-visible) :is(h2, h3) {
     color: var(--blue);
     text-decoration: underline;
     text-underline-offset: .14em;
@@ -86,7 +86,7 @@
         margin-right: 1.5rem;
     }
 
-    .post-entry h2 {
+    .post-entry :is(h2, h3) {
         hyphenate-limit-chars: 26 7 7;
     }
 

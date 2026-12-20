@@ -328,16 +328,6 @@ p img {
     color: var(--muted);
 }
 
-.card .subheader {
-    margin: 0 0 .75rem;
-}
-
-.subheader small {
-    color: var(--blue);
-    letter-spacing: .05em;
-    font-size: .8rem;
-}
-
 .tipue_search_content_url small, h4 small {
     color: var(--muted);
     font-size: .875rem;

@@ -1,51 +1,50 @@
 {% extends "sidebar-layout.html" %}
 {% from "macros/icons.html" import icon %}
 {% from "macros/page_content.html" import render_figure %}
+{% from "macros/post_list.html" import render_post_entries %}
 {% from "macros/sidebar.html" import render_contact %}
-{% block intro_action %}
-    <a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} Unsere Methodik</a>
+{% set positions = site.query('/news').filter(F.tags.contains('job')).include_hidden(false).all() %}
+
+{% block head %}
+    {{ super() }}
+    {% if positions %}
+        <link rel="stylesheet" href="{{ '/static/css/post-list.css'|asseturl }}">
+    {% endif %}
 {% endblock %}
+
 {% block content %}
-    <main class="main-content">
-        <div class="grid-container page-sections">
-            <div id="hero" data-aos="fade-up">
-                <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
-            </div>
-
-            <div class="sidebar-layout">
-                <div class="page-text" id="open-positions">
-                    <h2>Spontanbewerbung</h2>
-                    <p>Gerne kannst du deine Spontanbewerbung an <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a> senden.</p>
-                    <h2>Agiles Mindset - Open Source Toolset</h2>
-                    <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                    <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
-                </div>
-                {{ render_contact('Managing Partner', this.title, informal=true) }}
-            </div>
-
-            {% set positions = site.query('/news').filter(F.tags.contains('job')).include_hidden(false).all() %}
-            {% if positions %}
-                <div class="page-text">
-                    {% for item in positions %}
-                        <div class="card">
-                            <div class="card-section">
-                                <h5 class="subheader"><small>{{ item.pub_date|dateformat }}</small></h5>
-                                <h4>{{ item.title }}</h4>
-                                <p>{{ item.description }}</p>
-                                <a href="{{ item|url }}">{{ icon('arrow-right') }} mehr erfahren</a>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-            <div class="page-text">
-                <p><i>Wir arbeiten nicht mit Personalvermittlern zusammen. Unerbetene Angebote und Zusendungen von Personalvermittlern werden ungelesen gelöscht.</i></p>
-            </div>
-
-            {% set image = this.attachments.images.first() %}
-            {% if image and image.path.endswith('mood.jpg') %}
-                {{ render_figure('mood.jpg', alt='Office Luzern', wide=true) }}
-            {% endif %}
+    <main class="grid-container main-content page-sections">
+        <div class="sidebar-layout">
+            {{ render_figure('/static/img/meeting.jpg', alt='Zwei Teammitglieder bei einer Besprechung') }}
+            <section class="page-text">
+                <h2 id="open-positions" tabindex="-1">Offene Stellen</h2>
+                {% if positions %}
+                    <div class="paginated post-list">
+                        {{ render_post_entries(positions, nested=true) }}
+                    </div>
+                    <h2>Keine passende Stelle dabei?</h2>
+                {% else %}
+                    <p>Zurzeit haben wir keine Stelle ausgeschrieben. Wir freuen uns trotzdem, von dir zu hören.</p>
+                {% endif %}
+                <p>
+                    <a href="mailto:fabian.reinhard@seantis.ch?subject=Spontanbewerbung">
+                        {{ icon('mail') }} Spontanbewerbung senden
+                    </a>
+                </p>
+                <p class="discreet"><small>Wir arbeiten nicht mit Personalvermittlern zusammen. Unerbetene Angebote und Zusendungen von Personalvermittlern werden ungelesen gelöscht.</small></p>
+            </section>
+            {{ render_contact('Managing Partner', this.title, informal=true) }}
         </div>
+
+        {% if this.body %}
+            <section class="page-text">
+                {{ this.body }}
+            </section>
+        {% endif %}
+
+        {% set image = this.attachments.images.first() %}
+        {% if image and image.path.endswith('mood.jpg') %}
+            {{ render_figure(image, alt='Büro von Seantis in Luzern') }}
+        {% endif %}
     </main>
 {% endblock %}
