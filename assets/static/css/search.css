@@ -1,11 +1,3 @@
-.model-search .search-toggle {
-    display: none;
-}
-
-.model-search .site-search #search-form {
-    display: flex;
-}
-
 .model-search .page-intro h1,
 .model-search .post-entry {
     overflow-wrap: anywhere;

@@ -2,10 +2,24 @@ $(document).foundation();
 
 const search = document.querySelector('.site-search');
 const searchToggle = search.querySelector('.search-toggle');
+const compactNav = matchMedia('screen and (max-width: 63.9375em)');
+
+// Move the same form so a pending query survives a change of layout.
+function positionSearch() {
+    searchToggle.setAttribute('aria-expanded', 'false');
+    if (compactNav.matches) {
+        document.querySelector('.theme-toggle').after(search);
+    } else {
+        document.querySelector('.brand-logo').after(search);
+    }
+}
+compactNav.addEventListener('change', positionSearch);
+if (compactNav.matches) positionSearch();
+
 searchToggle.addEventListener('click', () => {
     const opening = searchToggle.getAttribute('aria-expanded') === 'false';
     searchToggle.setAttribute('aria-expanded', opening);
-    if (opening) search.querySelector('input').focus();
+    if (opening) search.querySelector('input').focus({ preventScroll: true });
 });
 
 function closeOutsideSearch(event) {
