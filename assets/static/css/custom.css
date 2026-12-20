@@ -606,10 +606,6 @@ footer .button {
     color: #fff;
 }
 
-.model-portrait .team .card {
-    background-color: var(--panel-blue);
-}
-
 .team i {
     margin-right: 8px;
 }

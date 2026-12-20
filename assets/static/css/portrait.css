@@ -26,7 +26,19 @@
 
 .team-grid {
     max-width: 29rem;
-    row-gap: 1.875rem;
+    row-gap: clamp(2.6rem, 4vw, 3.5rem);
+}
+
+.team-grid .card {
+    background: transparent;
+}
+
+.team-grid .card > img {
+    width: 80%;
+    height: auto;
+    margin-inline: auto;
+    z-index: 1;
+    transform: none;
 }
 
 .team-grid h3 {
@@ -34,10 +46,14 @@
     font-size: clamp(1.35rem, 2vw, 1.6rem);
 }
 
-.team-grid .card-section {
+.team-grid .card .card-section {
+    --overlap: clamp(2rem, 4vw, 3rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1rem;
+    margin-top: calc(-1 * var(--overlap));
+    padding: calc(1.25rem + var(--overlap)) 10% clamp(1.5rem, 3.5vw, 2.5rem);
+    background: var(--panel-blue);
 }
 
 .team-grid .card-section > p {
@@ -84,6 +100,7 @@
 
 .team-contacts a[href^="mailto:"] {
     flex-basis: 100%;
+    font-size: clamp(.875rem, 4.4vw, 1em);
 }
 
 .team-contacts i {
