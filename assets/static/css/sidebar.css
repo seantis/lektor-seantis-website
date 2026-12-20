@@ -99,7 +99,7 @@
     font-size: 1.45rem;
 }
 
-.topic-contact address a {
+.side-panel address a:has(.lucide) {
     display: flex;
     align-items: center;
     gap: .6rem;
@@ -108,6 +108,12 @@
 /* Personal contact */
 .person-panel {
     padding: 0;
+}
+
+:is(.model-startup, .model-careers) .person-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 29rem;
 }
 
 .person-panel img {

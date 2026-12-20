@@ -1,0 +1,49 @@
+.application-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
+    max-width: 100%;
+    padding: .8rem 1.25rem;
+    border-radius: 2rem;
+    background: var(--blue);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.application-link:is(:hover, :focus-visible) {
+    background: var(--panel-blue);
+    color: white;
+}
+
+.person-panel {
+    container-type: inline-size;
+}
+
+.person-panel address {
+    gap: .25rem;
+    font-size: clamp(.9375rem, 5.35cqi, 1.125rem);
+}
+
+.person-panel address a {
+    min-height: 2rem;
+}
+
+.career-links {
+    margin-top: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.career-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.career-links a:is(:hover, :focus-visible) {
+    color: var(--panel-blue);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}

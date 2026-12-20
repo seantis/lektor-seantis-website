@@ -2,74 +2,47 @@
 {% from "macros/icons.html" import icon %}
 {% from "macros/page_content.html" import render_figure %}
 {% from "macros/sidebar.html" import render_contact %}
+
 {% block intro_action %}
-    <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
+    <a href="#vorgehen">{{ icon('arrow-right') }} Vorgehen und Kosten</a>
 {% endblock %}
+
 {% block content %}
-    <main class="main-content">
-        <div class="grid-container page-sections">
-            <div id="hero" data-aos="fade-up">
-                <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
-            </div>
+    <main class="grid-container main-content page-sections">
+        <div class="sidebar-layout">
+            {{ render_figure('/static/img/meeting.jpg', alt='Zwei Teammitglieder bei einer Besprechung') }}
+            <section class="page-text">
+                {{ this.body }}
+            </section>
+            {{ render_contact('Solution Architect', this.title, informal=true) }}
+        </div>
 
-            <div class="sidebar-layout">
-                <div class="page-text">
-                    <h2>Geschäftsidee als Hypothese</h2>
-                    <p>Alles beginnt mit einer Idee. Die Idee für dein Startup ist eine Hypothese. Du vermutest, dass die Welt auf genau deine Geschäftsidee gewartet hat. Das ist - ganz ehrlich -  eine gewagte Behauptung. Ist deine Hypothese richtig oder falsch? Dies kannst du erst beurteilen, wenn du deine Idee getestet hast.</p>
-                    <h2>Experimentieren in iterativen Zyklen</h2>
-                    <p>Mit der Methode des «Lean Startup» kannst du testen, wie gut deine Geschäftsidee wirklich ist. Es braucht dazu keine jahrelange Planung. Stattdessen werden so früh wie nur möglich kundenseitiges Feedbacks abgeholt. Die gewonnenen Erkenntnisse fliessen in den nächsten iterativen Zyklus ein. So wird dein Geschäftsmodell stetig verbessert und validiert. Gemeinsam finden wir es heraus.</p>
-                </div>
-                {{ render_contact('Solution Architect', this.title, informal=true) }}
-            </div>
+        {{ render_figure('/static/img/sketches.png',
+            alt='Skizzen von Patienten am Empfang, im Wartezimmer und im Gespräch mit dem Arzt',
+            caption='Die Skizzen zeigen, wer die Anwendung in der Arztpraxis wann nutzt.') }}
 
-            {{ render_figure('/static/img/sketches.png', alt='Gartner Lean Agile', wide=true) }}
-
-            <div id="solutions step" class="team steps" data-aos="fade-up">
-                <div class="card">
-                    <h3>Ideation Workshop 💡</h3>
-                    <p>Ausgehend von deiner Geschäftsidee erarbeiten wir im ersten Workshop gemeinsam ein Konzept für einen Prototyp. Dazu werden die Use Cases (User Stories) strukturiert dokumentiert sowie Mockups skizziert; alles so konkret wie nur möglich.</p>
-                    <p class="costs">
-                        <i class="fas fa-users"></i> 5 Personentage<br />
-                        <i class="far fa-money-bill-alt"></i> CHF 7'500
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Rapid Prototyping 🏃🏻‍♂️</h3>
-                    <p>Im ersten Sprint wird der Prototyp realisiert. Auch wenn ein Prototyp keineswegs voll funktionsfähig sein muss, sieht dieser doch real genug aus, so dass potenzielle Nutzer mit ihm interagieren und Feedback geben können.</p>
-                    <p class="costs">
-                        <i class="fas fa-users"></i> 10 Personentage<br />
-                        <i class="far fa-money-bill-alt"></i> CHF 15'000
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Minimum Viable Product 👨🏻‍💻</h3>
-                    <p>Im zweiten Sprint wird aus dem Prototyp ein Minimum Viable Product. Das Minimum Viable Product (MVP) - wörtlich «minimal überlebensfähiges Produkt» - ist die erste minimal funktionsfähige Version. Das MVP kann mit realen Kunden getestet werden.</p>
-                    <p class="costs">
-                        <i class="fas fa-users"></i> 10 Personentage<br />
-                        <i class="far fa-money-bill-alt"></i> CHF 15'000
-                    </p>
-                </div>
-            </div>
-
+        <section aria-labelledby="vorgehen">
             <div class="page-text">
-                <h2>Zeit und Kosten</h2>
-                <ul>
-                    <li>Zeitbedarf: 6-8 Wochen</li>
-                    <li>Kosten: CHF 37'500</li>
-                </ul>
+                <h2 id="vorgehen" tabindex="-1">Vorgehen und Kosten</h2>
+                <p>Von der ersten Idee bis zum Minimum Viable Product (MVP) planen wir <strong>6–8 Wochen</strong> ein. Die drei Schritte kosten zusammen <strong>CHF&nbsp;37'500</strong>.</p>
             </div>
-        </div>
-
-        <div id="award">
-            <div class="grid-container page-sections">
-                <div class="page-text">
-                    <p class="section-label">Preisgekrönte Plattform</p>
-                    <h2>Best of Swiss Web</h2>
-                    <p>Zusammen mit unserer Partnerfirma <a href="http://www.netcetera.ch">Netcetera</a> haben wir im Auftrag der <a href="http://www.projuventute.ch">Stiftung Pro Juventute</a> die Plattform <a href="http://feriennet.projuventute.ch">Feriennet</a> entwickelt. Ferienaktivitäten für Kinder können mit der Plattform einfach geplant, koordiniert, und abgewickelt werden. Das bedeutet viel Freude für die Kinder und weniger Stress für deren Eltern während den Schulferien. Auch die Jury des <a href="http://www.bestofswissweb.ch">Best of Swiss Web</a> Award hat diese clevere Planungs- und Buchungsplattform im April 2019 honoriert: Feriennet gewinnt Silber in der Kategorie Public Affairs.</p>
-                    <p><a href="{{ '/news/pro-juventute-feriennet-best-of-swiss-web/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
+            <div class="team steps" data-aos="fade-up">
+                <div class="card">
+                    <h3>Ideation Workshop</h3>
+                    <p>Gemeinsam entwerfen wir das Konzept für deinen Prototyp. Wir beschreiben die wichtigsten Anwendungsfälle als User Stories und skizzieren die Benutzeroberfläche.</p>
+                    <p class="costs"><span>5 Personentage</span> <span>CHF 7'500</span></p>
                 </div>
-                {{ render_figure('/static/img/bosw.jpg', alt='Best of Swiss Web 2019', wide=true) }}
+                <div class="card">
+                    <h3>Rapid Prototyping</h3>
+                    <p>Im ersten Sprint bauen wir einen interaktiven Prototyp. Damit können deine künftigen Nutzerinnen und Nutzer die Abläufe ausprobieren und dir Rückmeldung geben.</p>
+                    <p class="costs"><span>10 Personentage</span> <span>CHF 15'000</span></p>
+                </div>
+                <div class="card">
+                    <h3>Minimum Viable Product</h3>
+                    <p>Im zweiten Sprint entwickeln wir aus dem Prototyp eine erste Version mit den nötigen Grundfunktionen. Jetzt kannst du dein Produkt mit Kunden im Alltag testen.</p>
+                    <p class="costs"><span>10 Personentage</span> <span>CHF 15'000</span></p>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 {% endblock %}

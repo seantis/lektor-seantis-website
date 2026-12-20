@@ -7,6 +7,7 @@
 
 {% block head %}
     {{ super() }}
+    <link rel="stylesheet" href="{{ '/static/css/careers.css'|asseturl }}">
     {% if positions %}
         <link rel="stylesheet" href="{{ '/static/css/post-list.css'|asseturl }}">
     {% endif %}
@@ -27,18 +28,24 @@
                     <p>Zurzeit haben wir keine Stelle ausgeschrieben. Wir freuen uns trotzdem, von dir zu hören.</p>
                 {% endif %}
                 <p>
-                    <a href="mailto:fabian.reinhard@seantis.ch?subject=Spontanbewerbung">
-                        {{ icon('mail') }} Spontanbewerbung senden
+                    <a class="application-link" href="mailto:fabian.reinhard@seantis.ch?subject=Spontanbewerbung">
+                        {{ icon('mail', 20) }} Spontanbewerbung senden
                     </a>
                 </p>
                 <p class="discreet"><small>Wir arbeiten nicht mit Personalvermittlern zusammen. Unerbetene Angebote und Zusendungen von Personalvermittlern werden ungelesen gelöscht.</small></p>
             </section>
-            {{ render_contact('Managing Partner', this.title, informal=true) }}
+            {{ render_contact('Managing Partner', this.title, informal=true, with_icons=true) }}
         </div>
 
         {% if this.body %}
             <section class="page-text">
                 {{ this.body }}
+                <nav class="subnavigation career-links" aria-label="Mehr über die Arbeit bei Seantis">
+                    <ul>
+                        <li><a href="{{ '/portrait'|url }}#team">Unser Team {{ icon('arrow-right', 20) }}</a></li>
+                        <li><a href="{{ '/portrait/agile-softwareentwicklung'|url }}">Unsere agile Arbeitsweise {{ icon('arrow-right', 20) }}</a></li>
+                    </ul>
+                </nav>
             </section>
         {% endif %}
 

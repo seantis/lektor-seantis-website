@@ -26,14 +26,14 @@
     </aside>
 {% endmacro %}
 
-{% macro render_contact(role, title, informal=false) %}
+{% macro render_contact(role, title, informal=false, with_icons=false) %}
     <aside class="side-panel person-panel" aria-labelledby="contact-title">
         <img src="{{ '/static/img/team/Fabian-Reinhard.jpg'|url }}" alt="" width="720" height="405">
         <div>
             <h2 id="contact-title">{{ 'Dein' if informal else 'Ihr' }} Ansprechpartner</h2>
             <h3>Fabian Reinhard</h3>
             <p>{{ role }}</p>
-            {{ contact_details('fabian.reinhard@seantis.ch', title) }}
+            {{ contact_details('fabian.reinhard@seantis.ch', title, with_icons=with_icons) }}
         </div>
     </aside>
 {% endmacro %}
