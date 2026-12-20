@@ -16,6 +16,17 @@
     </div>
 {% endmacro %}
 
+{% macro section_label(text) %}
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        {{ text }}
+    </p>
+{% endmacro %}
+
 {% macro story_teaser(story, with_image=false) %}
     <a class="story" href="{{ story|url }}" aria-labelledby="story-{{ story._id }}">
         {% if with_image %}
@@ -114,7 +125,7 @@
         <div class="grid-container">
             <div class="section-intro about">
                 <div>
-                    <p class="section-label">Über uns</p>
+                    {{ section_label('Über uns') }}
                     <h1 lang="en">Data Driven <span>Web Applications</span></h1>
                 </div>
                 <div>
@@ -168,7 +179,7 @@
 
                 <div class="section-intro">
                     <div>
-                        <p class="section-label">Agile Mindset – Open&nbsp;Source&nbsp;Toolset</p>
+                        {{ section_label('Agile Mindset – Open Source Toolset') }}
                         <h2>Softwareentwicklung mit hohem Qualitätsanspruch nach Agiler Methodik</h2>
                     </div>
                     <div>
@@ -191,7 +202,7 @@
             <div class="grid-container">
                 <div class="section-intro">
                     <div>
-                        <p class="section-label">Gemeinsam zum Erfolg</p>
+                        {{ section_label('Gemeinsam zum Erfolg') }}
                         <h2>Überzeugende Lösungen &ndash; erfolgreiche Kunden</h2>
                     </div>
                     <div>
@@ -259,7 +270,7 @@
         <section id="erfolgsgeschichten" class="grid-container" aria-labelledby="stories-heading">
             <div class="section-intro">
                 <div>
-                    <p class="section-label">Aus der Praxis</p>
+                    {{ section_label('Aus der Praxis') }}
                     <h2 id="stories-heading">Erfolgsgeschichten</h2>
                 </div>
                 <a class="story-link" href="{{ '/success-stories'|url }}">Alle Erfolgsgeschichten {{ icon('arrow-right', 20) }}</a>
@@ -282,7 +293,7 @@
             <div class="grid-container">
                 <div class="section-intro">
                     <div>
-                        <p class="section-label">Preisgekrönte Plattformen</p>
+                        {{ section_label('Preisgekrönte Plattformen') }}
                         <h2>Auszeichnungen</h2>
                     </div>
                     <div>
