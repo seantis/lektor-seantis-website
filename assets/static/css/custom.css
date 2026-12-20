@@ -97,7 +97,7 @@ p img {
     display: flex;
     position: relative;
     align-items: center;
-    gap: clamp(1rem, 7vw - 3.5rem, 2rem);
+    gap: 2.25rem;
     min-height: 4rem;
 }
 
@@ -106,8 +106,16 @@ p img {
     transition: color .2s;
 }
 
-.nav-home {
-    margin-right: auto;
+.nav-extra,
+.site-search form {
+    display: flex;
+    width: 19rem;
+}
+
+.nav-extra {
+    margin-left: auto;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .brand {
@@ -139,11 +147,6 @@ p img {
 
 .search-toggle {
     display: none;
-}
-
-.site-search form {
-    display: flex;
-    width: 19rem;
 }
 
 .site-search input,
@@ -202,7 +205,12 @@ p img {
 
 @media screen and (max-width: 63.9375em) {
     .site-nav {
+        gap: 1rem;
         min-height: 3.5rem;
+    }
+
+    .nav-extra {
+        width: auto;
     }
 
     .nav-link:not(.contact) {

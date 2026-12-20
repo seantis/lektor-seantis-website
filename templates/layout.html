@@ -23,6 +23,26 @@
 
 <body class="model-{{ this._model }}">
 
+    {% set main_menu = [
+        ['/portrait', 'Über uns', ''],
+        ['/softwareentwicklung', 'Softwareentwicklung', ''],
+        ['/services', 'Services', ''],
+        ['/success-stories', 'Erfolgsgeschichten', '']
+    ] %}
+    {% set extra_menu = [
+        ['/news', 'News', ''],
+        ['/careers', 'Jobs', ''],
+        ['/blog', 'Blog', ''],
+        ['/contact', 'Kontakt', 'contact']
+    ] %}
+
+    {% macro nav_links(items) %}
+        {% for href, title, class_ in items %}
+            <a class="nav-link {{ class_ }}" href="{{ href|url }}"
+                {% if this.is_child_of(href) %}aria-current="true"{% endif %}>{{ title }}</a>
+        {% endfor %}
+    {% endmacro %}
+
     <div class="off-canvas position-left" id="offCanvas" data-off-canvas>
 
         <!-- Close button -->
@@ -32,17 +52,7 @@
 
         <!-- Menu -->
         <ul class="vertical menu">
-            {% set menu = [
-            ['/portrait', 'Über uns', ''],
-            ['/softwareentwicklung', 'Softwareentwicklung', ''],
-            ['/services', 'Services', ''],
-            ['/success-stories', 'Erfolgsgeschichten', ''],
-            ['/news', 'News', ''],
-            ['/careers', 'Jobs', ''],
-            ['/blog', 'Blog', ''],
-            ['/contact', 'Kontakt', 'contact']
-            ] %}
-            {% for href, title, class_ in menu %}
+            {% for href, title, class_ in main_menu + extra_menu %}
             <li class="{{ ' '.join([class_, 'active' if this.is_child_of(href) else '']) }}"><a href="{{ href|url }}">{{
                     title }}</a></li>
             {% endfor %}
@@ -54,10 +64,10 @@
         <header class="site-header">
             <nav class="grid-container site-nav" aria-label="Hauptnavigation">
                 <a class="nav-home" href="{{ '/'|url }}" {% if this.path == '/' %}aria-current="page"{% endif %}>Home</a>
-                {% for href, title, class_ in menu %}
-                <a class="nav-link {{ class_ }}" href="{{ href|url }}"
-                    {% if this.is_child_of(href) %}aria-current="true"{% endif %}>{{ title }}</a>
-                {% endfor %}
+                {{ nav_links(main_menu) }}
+                <div class="nav-extra">
+                    {{ nav_links(extra_menu) }}
+                </div>
                 <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
                     aria-label="Menü öffnen"></button>
             </nav>
