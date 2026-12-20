@@ -40,7 +40,10 @@
     {% macro nav_links(items) %}
         {% for href, title, class_ in items %}
             <a class="nav-link {{ class_ }}" href="{{ href|url }}"
-                {% if this.is_child_of(href) %}aria-current="true"{% endif %}>{{ title }}</a>
+                {% if this.is_child_of(href) %}aria-current="true"{% endif %}>
+                {% if class_ == 'contact' %}{{ icon('user-round') }}{% endif %}
+                {{ title }}
+            </a>
         {% endfor %}
     {% endmacro %}
 
@@ -64,7 +67,9 @@
     <div class="off-canvas-content" data-off-canvas-content>
         <header class="site-header">
             <nav class="grid-container site-nav" aria-label="Hauptnavigation">
-                <a class="nav-home" href="{{ '/'|url }}" {% if this.path == '/' %}aria-current="page"{% endif %}>Home</a>
+                <a class="nav-home" href="{{ '/'|url }}" aria-label="Home" {% if this.path == '/' %}aria-current="page"{% endif %}>
+                    {{ icon('house', 20) }}
+                </a>
                 {{ nav_links(main_menu) }}
                 <div class="nav-extra">
                     {{ nav_links(extra_menu) }}
@@ -86,7 +91,7 @@
                         {{ icon('search', 22) }}
                     </button>
                     <form id="search-form" action="{{ '/search'|url }}" role="search">
-                        <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff" placeholder="Website durchsuchen">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff">
                         <button type="submit" class="button">{{ icon('search', 17) }} Suchen</button>
                     </form>
                 </div>

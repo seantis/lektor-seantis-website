@@ -136,13 +136,22 @@ p img {
     gap: 1.5rem;
 }
 
+.nav-home {
+    display: grid;
+    padding: .75rem;
+    margin-inline: -.75rem;
+}
+
 .nav-link {
     padding: .55rem 0;
     white-space: nowrap;
 }
 
 .nav-link.contact {
-    padding: .4rem 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem 1rem;
     border: 1px solid #73889f;
     border-radius: 2rem;
 }
@@ -179,10 +188,6 @@ p img {
 .site-search input:focus {
     border-color: var(--blue);
     box-shadow: inset 0 0 0 1px var(--blue);
-}
-
-.site-search input::placeholder {
-    color: var(--muted);
 }
 
 .site-search .button {
