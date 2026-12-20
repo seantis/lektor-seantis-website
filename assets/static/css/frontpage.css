@@ -292,15 +292,15 @@
 }
 
 #healthdata .card {
-    background: var(--panel-blue) url('../img/health-data.png') center / cover;
+    background: var(--panel-blue) url('../img/health-data.png') 25% 12.5% / cover;
 }
 
 #admindigital .card {
-    background: var(--panel-blue) url('../img/admin-digital.png') center / cover;
+    background: var(--panel-blue) url('../img/admin-digital.png') 80% center / cover;
 }
 
 #mycontrol .card {
-    background: var(--panel-blue) url('../img/mycontrol.png') center / cover;
+    background: var(--panel-blue) url('../img/mycontrol.png') 15% center / cover;
 }
 
 #solutions .listing {
