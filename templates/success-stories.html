@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/pagination.html" import render_pagination %}
+{% from "macros/pagination.html" import render_slider_pagination %}
 
 {% block head %}
     {{ super() }}
@@ -33,6 +33,6 @@
                 </div>
             </a>
         {% endfor %}
+        {{ render_slider_pagination(this.pagination, 'Weitere Erfolgsgeschichten') }}
     </main>
-    {{ render_pagination(this.pagination, 'Weitere Erfolgsgeschichten') }}
 {% endblock %}

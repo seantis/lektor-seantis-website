@@ -94,22 +94,10 @@
 }
 
 .feature-controls:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
+    --slider-hover-bg: transparent;
     padding-top: 0;
     font-variant-numeric: tabular-nums;
     font-size: .875rem;
-}
-
-.feature-controls button,
-.customer-tools button {
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
 }
 
 .feature-controls button {
@@ -128,26 +116,14 @@
 
 .feature-track {
     width: 4rem;
-    height: 2px;
     background: rgba(255, 255, 255, .35);
 }
 
-.feature-track::before,
-.customer-progress::before {
-    content: "";
-    display: block;
-    height: 100%;
+.feature-track::before {
     background: var(--sky);
-    transform-origin: left;
-    transform: scaleX(var(--progress));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .feature-track::before,
-    .customer-progress::before {
-        transition: transform .25s ease;
-    }
-
     .feature[aria-hidden="false"] h2,
     .feature[aria-hidden="false"] p,
     .feature[aria-hidden="false"] a {
@@ -388,48 +364,8 @@
     object-fit: contain;
 }
 
-.customer-tools:not([hidden]),
-.customer-position {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-}
-
 .customer-tools {
     margin-top: 1.75rem;
-}
-
-.customer-tools button {
-    color: var(--blue);
-    border: 1px solid var(--blue);
-}
-
-.customer-tools button:hover,
-.customer-tools button:focus-visible {
-    background: var(--blue);
-    color: white;
-}
-
-.customer-position {
-    margin-left: auto;
-    font-variant-numeric: tabular-nums;
-    font-size: .9375rem;
-    color: var(--muted);
-}
-
-.customer-position .current {
-    color: var(--blue);
-    font-weight: 500;
-}
-
-.customer-progress {
-    width: 5rem;
-    height: 2px;
-    background: #c8d8e6;
-}
-
-.customer-progress::before {
-    background: var(--blue);
 }
 
 @media screen and (max-width: 63.9375em) {
@@ -461,15 +397,6 @@
 
     .customer-tools {
         margin-top: 1.25rem;
-    }
-
-    .customer-position {
-        gap: .5rem;
-        font-size: .875rem;
-    }
-
-    .customer-progress {
-        width: 3rem;
     }
 }
 

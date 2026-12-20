@@ -642,6 +642,80 @@ article .h2,
     margin-top: 3em;
 }
 
+/* Shared controls for the homepage sliders and paginated project list */
+.slider-controls:not([hidden]),
+.slider-position {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.slider-controls > :is(button, a) {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    cursor: pointer;
+}
+
+.slider-controls > :where(a, button:enabled):is(:hover, :focus-visible) {
+    background: var(--slider-hover-bg, var(--blue));
+    color: white;
+}
+
+.slider-controls button:disabled {
+    color: #9baec2;
+    border-color: #c8d8e6;
+    cursor: default;
+}
+
+.slider-position {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    font-size: .9375rem;
+    color: var(--muted);
+}
+
+.slider-position .current {
+    color: var(--blue);
+    font-weight: 500;
+}
+
+.slider-progress {
+    width: 5rem;
+    height: 2px;
+    background: #c8d8e6;
+}
+
+.slider-progress::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform-origin: left;
+    transform: scaleX(var(--progress));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .slider-progress::before {
+        transition: transform .25s ease;
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    .slider-position {
+        gap: .5rem;
+        font-size: .875rem;
+    }
+
+    .slider-position .slider-progress {
+        width: 3rem;
+    }
+}
+
 .pager {
     display: flex;
     align-items: center;

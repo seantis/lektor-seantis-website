@@ -107,7 +107,7 @@
             </article>
         </div>
         {% call feature_column() %}
-            <div class="feature-controls" hidden>
+            <div class="feature-controls slider-controls" hidden>
                 <button type="button" aria-label="Vorheriges Projekt" data-step="-1">
                     {{ icon('arrow-left', 22) }}
                 </button>
@@ -115,7 +115,7 @@
                     {{ icon('arrow-right', 22) }}
                 </button>
                 <span class="feature-index"></span>
-                <span class="feature-track" aria-hidden="true"></span>
+                <span class="feature-track slider-progress" aria-hidden="true"></span>
                 <span class="feature-count"></span>
             </div>
         {% endcall %}
@@ -245,16 +245,16 @@
                         <a href="http://www.ottenbach.ch"><img src="{{ '/static/img/customers/ottenbach.png'|url }}" alt="Gemeinde Ottenbach"></a>
                         <a href="http://www.neuenkirch.ch"><img src="{{ '/static/img/customers/neuenkirch.svg'|url }}" alt="Gemeinde Neuenkirch"></a>
                     </div>
-                    <div class="customer-tools" hidden>
+                    <div class="customer-tools slider-controls" hidden>
                         <button type="button" aria-label="Vorherige Kundenlogos" aria-controls="customer-logos" data-step="-1">
                             {{ icon('arrow-left', 22) }}
                         </button>
                         <button type="button" aria-label="Nächste Kundenlogos" aria-controls="customer-logos" data-step="1">
                             {{ icon('arrow-right', 22) }}
                         </button>
-                        <span class="customer-position" aria-hidden="true">
+                        <span class="customer-position slider-position" aria-hidden="true">
                             <span class="current"></span>
-                            <span class="customer-progress"></span>
+                            <span class="customer-progress slider-progress"></span>
                             <span class="total"></span>
                         </span>
                         <span class="show-for-sr" role="status" aria-atomic="true"></span>

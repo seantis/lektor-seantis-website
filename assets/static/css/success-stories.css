@@ -124,43 +124,7 @@
     }
 }
 
-.pager {
-    margin: clamp(2.75rem, 5vw, 4.5rem) auto 0;
-}
-
-.pager ul {
-    margin: 0;
-}
-
-.pager li {
-    font-size: 1rem;
-}
-
-.pager a, .pager .current, .pager .disabled {
-    padding: .5rem .87rem;
-}
-
-.pager .current {
-    background-color: var(--blue);
-    border-radius: 50%;
-}
-
-.pager a {
-    color: var(--blue);
-    font-weight: 500;
-}
-
-.pager li a:hover {
-    background: var(--mist);
-}
-
-.pager .disabled {
-    color: var(--muted);
-    opacity: .65;
-}
-
-@media screen and (max-width: 25em) {
-    .pager a, .pager .current, .pager .disabled {
-        padding: .45rem .6rem;
-    }
+.slider-pagination {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
