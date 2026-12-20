@@ -738,7 +738,7 @@ article .h2,
 @media screen and (max-width: 39.9375em) {
     p {font-size: inherit;}
     .main-content ul, .main-content ol {font-size: inherit;}
-    .bosw {
+    .footer-badges {
         margin-bottom: 20px;
     }
     h1 {font-size: min(9.3vw, 2.3rem)}
@@ -751,7 +751,7 @@ article .h2,
     margin-bottom: 30px;
 }
 
-.bosw img {
+.footer-badges img {
     width: 80px;
     margin: -10px 10px 10px 0;
 }
