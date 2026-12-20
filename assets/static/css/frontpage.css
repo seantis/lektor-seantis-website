@@ -62,14 +62,13 @@
 
 .feature h2 {
     font-size: clamp(1.6rem, 2.5vw, 2rem);
-    line-height: 1.12;
+    line-height: 1.2;
     letter-spacing: -.03em;
     margin: 0;
 }
 
 .feature h2 span {
     display: block;
-    font-weight: 300;
 }
 
 .feature p {
