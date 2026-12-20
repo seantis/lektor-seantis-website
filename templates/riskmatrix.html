@@ -1,23 +1,13 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
 {% from "macros/team.html" import render_team %}
+{% block intro_action %}
+    <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
+{% endblock %}
 {% block content %}
 
-    <div id="hero" data-aos="fade-up">
-        <div class="grid-container">
-            <div id="splash">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Risikomanagement</h3>
-                            <p>
-                                Risikomanagement zielt darauf ab, den Umgang mit Unsicherheiten proaktiv zu steuern und den Einfluss negativer Ereignisse auf die Geschäftsziele zu minimieren.</p>
-                            <p><a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="grid-container" id="hero" data-aos="fade-up">
+        <img src="{{ '/static/img/riskmatrix.jpg'|asseturl }}" width="1440" height="520" alt="">
     </div>
 
     <div class="main-content">
@@ -25,7 +15,6 @@
             <div class="grid-x grid-margin-x">
                 <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
                     <div class="intro">
-                        <h1>RiskMatrix</h1>
                         <h3>Lean Risk Management</h3>
                         <p>Cyber-Risiken sind zu einem der primären operativen Risiken mit potenziell existenzbedrohenden Schäden geworden. Da Cyber-Risiken den Fortbestand des Unternehmens gefährden können, sind die Geschäftsleitung und der Verwaltungsrat gesetzlich verpflichtet, sich mit dem Thema zu beschäftigen.</p>
                         <p><strong>RiskMatrix unterstützt die Prozesse der Identifikation, Bewertung und Steuerung von Risiken mit einem intuitiven digitalen Tool.</strong></p>

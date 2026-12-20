@@ -1,5 +1,7 @@
 _model: blog
 ---
-description: Trends und Expertise. Was uns betrifft und wie wir darüber denken.
+headline: Trends und Expertise.
+---
+description: Was uns betrifft und wie wir darüber denken.
 ---
 title: Blog

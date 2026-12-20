@@ -4,4 +4,6 @@ _template: 404.html
 ---
 title: 404
 ---
-description: Not Found
+headline: Page not found.
+---
+description: You may have entered an incorrect URL or the page may have been removed.

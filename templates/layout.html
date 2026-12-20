@@ -1,4 +1,5 @@
 {% from "macros/icons.html" import icon -%}
+{% from "macros/page_intro.html" import render_page_intro -%}
 <!doctype html>
 <html class="no-js" lang="de" dir="ltr" prefix="og: http://ogp.me/ns#">
 
@@ -10,7 +11,7 @@
     <title>{% block title %}Seantis AG{% endblock %}</title>
     <meta name="description"
         content="Seantis AG entwickelt Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung sowie für die Aviatik.">
-    <meta property="og:description" content="{{ this.description }}">
+    <meta property="og:description" content="{% if this.headline %}{{ this.headline }} {% endif %}{{ this.description }}">
     {{ open_graph.render_tags(this) }}
     <link rel="stylesheet" href="{{ '/static/css/foundation.min.css'|asseturl }}">
     <link rel="stylesheet" href="{{ '/static/css/fira.css'|asseturl }}">
@@ -97,6 +98,12 @@
                 </div>
             </div>
         </div>
+
+        {% if this._model != 'frontpage' %}
+            {% call render_page_intro(this) %}
+                {% block intro_action %}{% endblock %}
+            {% endcall %}
+        {% endif %}
 
         {% block content %}{% endblock %}
 

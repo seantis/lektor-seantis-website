@@ -1,5 +1,7 @@
 _model: Portrait
 ---
-title: Portrait
+title: Über uns
 ---
-description:
+headline: Softwareentwicklung ist unser Handwerk.
+---
+description: Wir entwickeln Webapplikationen nach der Methodik der Agilen Softwareentwicklung.

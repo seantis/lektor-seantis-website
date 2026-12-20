@@ -1,22 +1,13 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
 {% from "macros/team.html" import render_team %}
+{% block intro_action %}
+    <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
+{% endblock %}
 {% block content %}
 
-    <div id="hero" data-aos="fade-up">
-        <div class="grid-container">
-            <div id="splash">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Lean Startup</h3>
-                            <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzeptioniern und realisieren wir einen Prototype um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                            <p><a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="grid-container" id="hero" data-aos="fade-up">
+        <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
     </div>
 
     <div class="main-content">
@@ -24,7 +15,6 @@
             <div class="grid-x grid-margin-x">
                 <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
                     <div class="intro">
-                        <h1>Deine digitale Geschäftsidee einfach ausprobieren</h1>
                         <h3>Geschäftsidee als Hypothese</h3>
                         <p>Alles beginnt mit einer Idee. Die Idee für dein Startup ist eine Hypothese. Du vermutest, dass die Welt auf genau deine Geschäftsidee gewartet hat. Das ist - ganz ehrlich -  eine gewagte Behauptung. Ist deine Hypothese richtig oder falsch? Dies kannst du erst beurteilen, wenn du deine Idee getestet hast.</p>
                         <h3>Experimentieren in iterativen Zyklen</h3>

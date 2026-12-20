@@ -1,0 +1,32 @@
+{% macro render_page_intro(page) -%}
+    {% set section = page.parent.title if page.parent and page.parent.path != '/' else 'Seantis AG' -%}
+    {% set label = page.title if page.headline else section -%}
+    {% set heading = page.headline.rstrip('.') if page.headline else (page.title or section) -%}
+    {% set dated = page._model in ('blog-post', 'news-post', 'success-story') and page.pub_date -%}
+    {% set lead = page.description|trim if page.description and page.description|trim != heading else '' -%}
+    {% set action = caller()|trim if caller is defined else '' -%}
+
+    <div class="head page-intro grid-container">
+        <div class="grid-x grid-padding-x">
+            {% if label != heading or dated %}
+                <div class="cell">
+                    <p class="page-label">
+                        {% if label != heading %}{{ label }}{% if dated %} · {% endif %}{% endif %}
+                        {% if dated %}<time datetime="{{ page.pub_date.isoformat() }}">{{ page.pub_date|dateformat }}</time>{% endif %}
+                    </p>
+                </div>
+            {% endif %}
+            <div class="cell {{ 'large-7' if lead or action else 'large-10' }}">
+                <h1>{{ heading }}</h1>
+            </div>
+            {% if lead or action %}
+                <div class="cell large-5 page-intro-aside">
+                    {% if lead %}
+                        <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
+                    {% endif %}
+                    {{ action }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endmacro %}

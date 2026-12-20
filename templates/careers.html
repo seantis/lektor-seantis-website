@@ -1,29 +1,19 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
+{% block intro_action %}
+    <a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} Unsere Methodik</a>
+{% endblock %}
 {% block content %}
 
-        <div id="hero" data-aos="fade-up">
-            <div class="grid-container">
-                <div id="splash">
-                    <div class="grid-x grid-margin-x">
-                        <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                            <div id="square">
-                                <h3>Softwareentwicklung ist unser Handwerk</h3>
-                                <p>Wir suchen Menschen mit vielfältigen Talenten zur Verstärkung unseres Teams.</p>
-                                <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} Unsere Methodik</a></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="grid-container" id="hero" data-aos="fade-up">
+        <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
+    </div>
 
         <div class="main-content">
             <div class="grid-container">
                 <div class="grid-x grid-margin-x">
                     <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
                         <div class="intro">
-                            <h1>Wir suchen Verstärkung</h1>
                             <h3>Spontanbewerbung</h3>
                             <p>Gerne kannst du deine Spontanbewerbung an <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a> senden.</p>
                             <h3>Agiles Mindset - Open Source Toolset</h3>

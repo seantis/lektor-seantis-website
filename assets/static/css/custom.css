@@ -313,14 +313,9 @@ p img {
     }
 }
 
-#splash {
-    margin: 3rem 0;
-    background: url('../img/meeting.jpg') left top / contain no-repeat;
-    padding-top: 5%;
-}
-
-.model-riskmatrix #splash {
-    background-image: url('../img/riskmatrix.jpg');
+#hero img {
+    display: block;
+    width: 100%;
 }
 
 .intro {
@@ -331,28 +326,6 @@ p img {
     margin-bottom: 20px;
 }
 
-#square {
-    background: var(--night);
-    padding: clamp(1.35rem, 3.25vw, 2.5rem);
-    color: #fff;
-    min-height: min(24rem, 32vw);
-}
-
-#square h3 {
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    margin-bottom: 20px;
-    margin-top: 0;
-}
-
-#square p {
-    line-height: 1.6;
-    font-size: 110%;
-}
-
-#square p:last-child {
-    margin-bottom: 0;
-}
-
 .subheading {
     color: var(--muted);
 }
@@ -361,16 +334,7 @@ p img {
     color: var(--muted);
 }
 
-.head {
-    padding-block: clamp(2.75rem, 6vw, 5rem) 2.25rem;
-}
-
-.head h1 {
-    margin-bottom: 1.25rem;
-    line-height: 1.1;
-}
-
-.head .subheader, .card .subheader {
+.card .subheader {
     margin: 0 0 .75rem;
 }
 
@@ -386,15 +350,91 @@ p img {
     letter-spacing: .02em;
 }
 
-.head .lead {
-    margin: 0;
-    line-height: 1.5;
-    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-    hyphens: manual;
+/* Shared introduction for all subpages */
+.page-intro {
+    padding-block: clamp(2rem, 3.7vw, 3.25rem) clamp(1.5rem, 2.4vw, 2rem);
 }
 
-.head .lead:empty {
-    display: none;
+.page-intro .page-label {
+    margin: 0 0 1rem;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.page-intro h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 3.75vw, 3.125rem);
+    letter-spacing: -.04em;
+    line-height: 1.08;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 26 8 6;
+}
+
+.page-intro .lead {
+    margin: 0;
+    max-width: 56ch;
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-weight: 400;
+    line-height: 1.45;
+    text-wrap: pretty;
+    hyphenate-limit-chars: 20 6 5;
+    color: #3f526a;
+}
+
+.page-intro-aside > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 500;
+}
+
+.page-intro-aside .lead + a {
+    margin-top: 1rem;
+}
+
+.page-intro-aside > a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+@media screen and (min-width: 64em) {
+    .page-intro .page-intro-aside > * {
+        margin-left: 1rem;
+    }
+
+    .page-intro .lead-long {
+        font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    }
+}
+
+@media screen and (max-width: 63.9375em) {
+    .page-intro h1 {
+        font-size: clamp(2.05rem, 5.2vw, 3rem);
+    }
+
+    .page-intro .page-label {
+        margin-bottom: .75rem;
+    }
+
+    .page-intro .lead {
+        margin-top: 1rem;
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    .page-intro {
+        padding-block: 1.65rem 1.25rem;
+    }
+
+    .page-intro h1 {
+        font-size: clamp(1.78rem, 8.65vw, 2.4rem);
+        hyphenate-limit-chars: 20 6 5;
+    }
 }
 
 #notebook {
@@ -423,11 +463,11 @@ footer p {
     max-width: 60ch;
 }
 
-footer a, .team a, #square a {
+footer a, .team a {
     color: var(--sky);
 }
 
-footer a:hover, .team a:hover, #square a:hover {
+footer a:hover, .team a:hover {
     color: white;
     text-decoration: underline;
 }
@@ -489,13 +529,6 @@ article .h2,
 
 #tipue_search_foot {
     margin-top: 3em;
-}
-
-.lead {
-    font-size: 150%;
-    font-weight: 400;
-    margin-bottom: 40px;
-    color: var(--muted);
 }
 
 .subnavigation {
@@ -574,11 +607,6 @@ ul.pagination li::before {
         margin-inline: 0;
     }
 
-    #splash {
-        margin: 1.5rem 0 2rem;
-        padding-top: 36%;
-    }
-    .lead {font-size: 125%}
     p {font-size: inherit;}
     .main-content ul, .main-content ol {font-size: inherit;}
     .bosw {
@@ -671,7 +699,7 @@ iframe {
     font-weight: 500;
 }
 
-.card h4, #square h3, .head h1 {
+.card h4 {
     -webkit-hyphens: auto;
     hyphens: auto;
 }
