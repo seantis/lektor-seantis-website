@@ -352,7 +352,9 @@ p img {
 
 /* Shared introduction for all subpages */
 .page-intro {
-    padding-block: clamp(2rem, 3.7vw, 3.25rem) clamp(1.5rem, 2.4vw, 2rem);
+    background: var(--mist);
+    padding-block: clamp(1.65rem, 3vw, 2.5rem);
+    margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
 }
 
 .page-intro .page-label {
@@ -427,10 +429,6 @@ p img {
 }
 
 @media screen and (max-width: 39.9375em) {
-    .page-intro {
-        padding-block: 1.65rem 1.25rem;
-    }
-
     .page-intro h1 {
         font-size: clamp(1.78rem, 8.65vw, 2.4rem);
         hyphenate-limit-chars: 20 6 5;

@@ -205,6 +205,8 @@
 }
 
 .section-intro .section-label {
+    display: flex;
+    gap: .75rem;
     font-size: .8rem;
     font-weight: 500;
     color: var(--muted);
@@ -213,9 +215,14 @@
     margin-bottom: 1.1rem;
 }
 
-.section-label span {
-    color: var(--blue);
-    margin-right: .9rem;
+.section-label::before {
+    content: "";
+    flex: 0 0 31px;
+    height: 1lh;
+    background:
+        radial-gradient(circle at 3px 50%, #004b87 2.5px, transparent 3px),
+        radial-gradient(circle at 13.5px 50%, #0077c8 3.25px, transparent 3.75px),
+        radial-gradient(circle at 26px 50%, #41b6e6 4px, transparent 4.5px);
 }
 
 .section-intro h1,

@@ -6,27 +6,29 @@
     {% set lead = page.description|trim if page.description and page.description|trim != heading else '' -%}
     {% set action = caller()|trim if caller is defined else '' -%}
 
-    <div class="head page-intro grid-container">
-        <div class="grid-x grid-padding-x">
-            {% if label != heading or dated %}
-                <div class="cell">
-                    <p class="page-label">
-                        {% if label != heading %}{{ label }}{% if dated %} · {% endif %}{% endif %}
-                        {% if dated %}<time datetime="{{ page.pub_date.isoformat() }}">{{ page.pub_date|dateformat }}</time>{% endif %}
-                    </p>
+    <div class="head page-intro">
+        <div class="grid-container">
+            <div class="grid-x grid-padding-x">
+                {% if label != heading or dated %}
+                    <div class="cell">
+                        <p class="page-label">
+                            {% if label != heading %}{{ label }}{% if dated %} · {% endif %}{% endif %}
+                            {% if dated %}<time datetime="{{ page.pub_date.isoformat() }}">{{ page.pub_date|dateformat }}</time>{% endif %}
+                        </p>
+                    </div>
+                {% endif %}
+                <div class="cell {{ 'large-7' if lead or action else 'large-10' }}">
+                    <h1>{{ heading }}</h1>
                 </div>
-            {% endif %}
-            <div class="cell {{ 'large-7' if lead or action else 'large-10' }}">
-                <h1>{{ heading }}</h1>
+                {% if lead or action %}
+                    <div class="cell large-5 page-intro-aside">
+                        {% if lead %}
+                            <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
+                        {% endif %}
+                        {{ action }}
+                    </div>
+                {% endif %}
             </div>
-            {% if lead or action %}
-                <div class="cell large-5 page-intro-aside">
-                    {% if lead %}
-                        <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
-                    {% endif %}
-                    {{ action }}
-                </div>
-            {% endif %}
         </div>
     </div>
 {% endmacro %}
