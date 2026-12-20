@@ -7,6 +7,7 @@
     --mist: #f3f7fb;
     --muted: #55677c;
     --line: #dbe4ed;
+    --page-text-width: 46rem;
     scroll-padding-top: 4.75rem;
 }
 
@@ -362,6 +363,7 @@ p img {
 
 .page-intro h1 {
     margin: 0;
+    max-width: var(--page-text-width);
     font-size: clamp(2.1rem, 3.75vw, 3.125rem);
     letter-spacing: -.04em;
     line-height: 1.08;
@@ -371,9 +373,9 @@ p img {
 }
 
 .page-intro .lead {
-    margin: 0;
+    margin: 1rem 0 0;
     max-width: 56ch;
-    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-size: 1.2rem;
     font-weight: 400;
     line-height: 1.45;
     text-wrap: pretty;
@@ -381,29 +383,42 @@ p img {
     color: #3f526a;
 }
 
-.page-intro-aside > a {
+.page-intro .cell > a {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
+    margin-top: 1rem;
     font-weight: 500;
 }
 
-.page-intro-aside .lead + a {
-    margin-top: 1rem;
-}
-
-.page-intro-aside > a:hover {
+.page-intro .cell > a:hover {
     text-decoration: underline;
     text-underline-offset: .2em;
 }
 
 @media screen and (min-width: 64em) {
-    .page-intro .page-intro-aside > * {
-        margin-left: 1rem;
+    .page-intro:has(.lead) {
+        padding-block: clamp(2rem, 2.6vw, 2.25rem);
+    }
+
+    .page-intro:has(.lead) .page-label {
+        margin-bottom: .875rem;
+    }
+
+    .page-intro .lead,
+    .page-intro .cell > a {
+        margin-top: .875rem;
+    }
+
+    .page-intro .lead {
+        max-width: var(--page-text-width);
+        font-size: clamp(1.25rem, 1.55vw, 1.375rem);
+        text-wrap: balance;
     }
 
     .page-intro .lead-long {
-        font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+        font-size: 1.25rem;
+        text-wrap: pretty;
     }
 }
 
@@ -414,10 +429,6 @@ p img {
 
     .page-intro .page-label {
         margin-bottom: .75rem;
-    }
-
-    .page-intro .lead {
-        margin-top: 1rem;
     }
 }
 
@@ -436,7 +447,7 @@ p img {
 }
 
 .page-text {
-    max-width: 46rem;
+    max-width: var(--page-text-width);
 }
 
 .page-text p,
@@ -477,8 +488,7 @@ p img {
     margin: 0;
 }
 
-.page-figure,
-.project {
+.page-figure {
     margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
 }
 
@@ -498,14 +508,6 @@ p img {
 .page-figure .figcaption p {
     margin-bottom: 0;
     font-size: inherit;
-}
-
-.project > div:first-child {
-    font-weight: bold;
-}
-
-.project p {
-    display: inline;
 }
 
 .page-sections > .page-figure,

@@ -1,15 +1,43 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
 {% from "macros/page_content.html" import render_figure %}
-{% block content %}
-    <main class="grid-container main-content">
-        <div class="page-text project">
-            <div>Kunde: {{ this.customer }}</div>
-            <div>Technologie: {{ this.technology }}</div>
-        </div>
 
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ '/static/css/success-story.css'|asseturl }}">
+{% endblock %}
+
+{% block content %}
+    <main id="projekt" class="grid-container main-content project-layout">
         {% set image = this.attachments.images.first() %}
         {% if image %}
             {{ render_figure(image, caption=this.image_caption) }}
+        {% endif %}
+
+        {% set links = project_links(this) %}
+        {% if this.customer or this.technology or links %}
+            <aside class="project-panel" aria-label="Projektinformationen">
+                {% for label, value in [('Kunde', this.customer), ('Technologie', this.technology)] %}
+                    {% if value %}
+                        <section>
+                            <h2>{{ label }}</h2>
+                            {{ value }}
+                        </section>
+                    {% endif %}
+                {% endfor %}
+                {% if links %}
+                    <section>
+                        <h2>Links</h2>
+                        <ul class="project-links">
+                            {% for href, label in links %}
+                                <li>
+                                    <a href="{{ href }}"><span>{{ label }}</span>{{ icon('arrow-right', 19) }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endif %}
+            </aside>
         {% endif %}
 
         <div class="page-text">
@@ -19,10 +47,6 @@
             {{ this.solution }}
             <h2>Kundennutzen</h2>
             {{ this.benefit }}
-            {% if this.links %}
-                <h2>Links</h2>
-                {{ this.links }}
-            {% endif %}
         </div>
     </main>
 {% endblock %}

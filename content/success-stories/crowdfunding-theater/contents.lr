@@ -6,7 +6,7 @@ author: seantis
 ---
 description: Die Website sammelt mittels Crowdfunding für ein neues Theaterhaus in Luzern.
 ---
-customer: [Verein Theater am See]
+customer: Verein Theater am See
 ---
 technology: [Pyramid](https://trypyramid.com/)
 ---

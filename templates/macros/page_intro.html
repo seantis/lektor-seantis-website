@@ -9,25 +9,19 @@
     <div class="head page-intro">
         <div class="grid-container">
             <div class="grid-x grid-padding-x">
-                {% if label != heading or dated %}
-                    <div class="cell">
+                <div class="cell{% if not lead and not action %} large-10{% endif %}">
+                    {% if label != heading or dated %}
                         <p class="page-label">
                             {% if label != heading %}{{ label }}{% if dated %} · {% endif %}{% endif %}
                             {% if dated %}<time datetime="{{ page.pub_date.isoformat() }}">{{ page.pub_date|dateformat }}</time>{% endif %}
                         </p>
-                    </div>
-                {% endif %}
-                <div class="cell {{ 'large-7' if lead or action else 'large-10' }}">
+                    {% endif %}
                     <h1>{{ heading }}</h1>
+                    {% if lead %}
+                        <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
+                    {% endif %}
+                    {{ action }}
                 </div>
-                {% if lead or action %}
-                    <div class="cell large-5 page-intro-aside">
-                        {% if lead %}
-                            <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
-                        {% endif %}
-                        {{ action }}
-                    </div>
-                {% endif %}
             </div>
         </div>
     </div>
