@@ -76,6 +76,18 @@
     scroll-margin-top: 1rem;
 }
 
+.sidebar-layout .page-text :is(h2, h3)[tabindex="-1"]:focus {
+    outline: none;
+    position: relative;
+}
+
+.sidebar-layout .page-text :is(h2, h3)[tabindex="-1"]:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: .1em auto .1em -.65rem;
+    border-left: 3px solid var(--sky);
+}
+
 .topic-contact,
 .related-panel a + a {
     border-top: 1px solid rgba(255, 255, 255, .3);
