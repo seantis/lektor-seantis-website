@@ -110,7 +110,7 @@
 
         <div class="site-content">
             {% if this._model != 'frontpage' %}
-                {% call render_page_intro(this) %}
+                {% call render_page_intro(this, language) %}
                     {% block intro_action %}{% endblock %}
                 {% endcall %}
             {% endif %}

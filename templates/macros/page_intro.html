@@ -1,28 +1,59 @@
-{% macro render_page_intro(page) -%}
+{% from "macros/icons.html" import icon -%}
+
+{% macro share_actions(page, heading, language, post) -%}
+    {% set en = language == 'en' -%}
+    {% set url = page|url(external=true) -%}
+    <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
+        <p class="page-label" id="share-title">
+            {% if post %}{{ 'Share this post' if en else 'Beitrag teilen' }}
+            {% else %}{{ 'Share this page' if en else 'Seite teilen' }}{% endif %}
+        </p>
+        <button type="button" class="share-toggle" hidden aria-controls="share-options">
+            {{ icon('share-2', 19) }} {{ 'Share' if en else 'Teilen' }}
+        </button>
+        <div id="share-options">
+            <button type="button" hidden data-url="{{ url }}"
+                data-copied="{{ 'Link copied' if en else 'Link kopiert' }}"
+                data-prompt="{{ 'Copy this link' if en else 'Diesen Link kopieren' }}">
+                {{ icon('link', 21) }}
+                <span aria-live="polite">{{ 'Copy link' if en else 'Link kopieren' }}</span>
+            </button>
+            <a href="mailto:?subject={{ heading|trim|urlencode }}&amp;body={{ url|urlencode }}">
+                {{ icon('mail', 21) }} {{ 'Send by email' if en else 'Per E-Mail senden' }}
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url|urlencode }}"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                {{ 'Share on LinkedIn' if en else 'Auf LinkedIn teilen' }}
+            </a>
+        </div>
+    </div>
+{%- endmacro %}
+
+{% macro render_page_intro(page, language) -%}
     {% set section = page.parent.title if page.parent and page.parent.path != '/' else 'Seantis AG' -%}
     {% set label = page.title if page.headline else section -%}
     {% set heading = page.headline.rstrip('.') if page.headline else (page.title or section) -%}
-    {% set dated = page._model in ('blog-post', 'news-post', 'success-story') and page.pub_date -%}
+    {% set post = page._model in ('blog-post', 'news-post', 'success-story') -%}
+    {% set dated = post and page.pub_date -%}
     {% set lead = page.description|trim if page.description and page.description|trim != heading else '' -%}
-    {% set action = caller()|trim if caller is defined else '' -%}
 
     <div class="head page-intro" id="inhalt" tabindex="-1">
-        <div class="grid-container">
-            <div class="grid-x grid-padding-x">
-                <div class="cell{% if not lead and not action %} large-10{% endif %}">
-                    {% if label != heading or dated %}
-                        <p class="page-label">
-                            {% if label != heading %}{{ label }}{% if dated %} · {% endif %}{% endif %}
-                            {% if dated %}<time datetime="{{ page.pub_date.isoformat() }}">{{ page.pub_date|dateformat }}</time>{% endif %}
-                        </p>
-                    {% endif %}
-                    <h1>{{ heading }}</h1>
-                    {% if lead %}
-                        <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
-                    {% endif %}
-                    {{ action }}
-                </div>
+        <div class="grid-container sidebar-layout">
+            <div class="cell">
+                {% if label != heading or dated %}
+                    <p class="page-label">
+                        {% if label != heading %}{{ label }}{% if dated %} · {% endif %}{% endif %}
+                        {% if dated %}<time datetime="{{ page.pub_date.isoformat() }}">{{ page.pub_date|dateformat }}</time>{% endif %}
+                    </p>
+                {% endif %}
+                <h1>{{ heading }}</h1>
+                {% if lead %}
+                    <p class="lead{% if lead|length > 220 %} lead-long{% endif %}">{{ lead }}</p>
+                {% endif %}
+                {% if caller is defined %}{{ caller() }}{% endif %}
             </div>
+            {{ share_actions(page, heading, language, post) }}
         </div>
     </div>
 {% endmacro %}

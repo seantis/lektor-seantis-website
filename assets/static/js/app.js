@@ -22,17 +22,77 @@ searchToggle.addEventListener('click', () => {
     if (opening) search.querySelector('input').focus({ preventScroll: true });
 });
 
-function closeOutsideSearch(event) {
-    if (!search.contains(event.target)) searchToggle.setAttribute('aria-expanded', 'false');
-}
-document.addEventListener('click', closeOutsideSearch);
-document.addEventListener('focusin', closeOutsideSearch);
-search.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && searchToggle.getAttribute('aria-expanded') === 'true') {
-        searchToggle.setAttribute('aria-expanded', 'false');
-        searchToggle.focus();
+function dismissDisclosure(container, toggle) {
+    function closeOutside(event) {
+        if (toggle.getAttribute('aria-expanded') === 'true' && !container.contains(event.target)) {
+            toggle.setAttribute('aria-expanded', 'false');
+        }
     }
-});
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    container.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+        }
+    });
+}
+dismissDisclosure(search, searchToggle);
+
+const shareActions = document.querySelector('.share-actions');
+if (shareActions) {
+    const copyLink = shareActions.querySelector('[data-url]');
+    const url = new URL(copyLink.dataset.url);
+
+    // Share the search term or the missing path without unrelated URL parameters.
+    if (document.body.classList.contains('model-search')) {
+        const query = new URLSearchParams(location.search).get('q')?.trim();
+        if (query) url.searchParams.set('q', query);
+    } else if (url.pathname === '/404.html') {
+        url.pathname = location.pathname;
+    }
+
+    if (url.href !== copyLink.dataset.url) {
+        for (const link of shareActions.querySelectorAll('a')) {
+            const target = new URL(link.href);
+            target.searchParams.set(target.protocol === 'mailto:' ? 'body' : 'url', url.href);
+            link.href = target.href.replaceAll('+', '%20');
+        }
+    }
+
+    const toggle = shareActions.querySelector('.share-toggle');
+    if (!navigator.share) toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', async () => {
+        if (!toggle.hasAttribute('aria-expanded')) {
+            try {
+                const title = document.querySelector('.page-intro h1').textContent.trim();
+                await navigator.share({ title, url: url.href });
+                return;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+            }
+        }
+        toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    dismissDisclosure(shareActions, toggle);
+    toggle.hidden = false;
+
+    const label = copyLink.querySelector('span');
+    const original = label.textContent;
+    let reset;
+    copyLink.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(url.href);
+        } catch {
+            window.prompt(copyLink.dataset.prompt, url.href);
+            return;
+        }
+        label.textContent = copyLink.dataset.copied;
+        clearTimeout(reset);
+        reset = setTimeout(() => { label.textContent = original; }, 2000);
+    });
+    copyLink.hidden = false;
+}
 
 const controls = document.querySelector('.feature-controls');
 if (controls) {

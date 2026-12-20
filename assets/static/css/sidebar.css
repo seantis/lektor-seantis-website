@@ -220,14 +220,6 @@
 }
 
 @media screen and (min-width: 70em) {
-    .sidebar-layout {
-        display: grid;
-        grid-template-columns: var(--page-text-width) minmax(0, 1fr);
-        grid-template-rows: auto 1fr;
-        column-gap: clamp(2.5rem, 20vw - 11.5rem, 3.5rem);
-        align-items: start;
-    }
-
     .sidebar-layout > .page-text {
         grid-column: 1;
     }

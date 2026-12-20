@@ -530,6 +530,16 @@ h4 small {
     letter-spacing: .02em;
 }
 
+@media screen and (min-width: 70em) {
+    .sidebar-layout {
+        display: grid;
+        grid-template-columns: var(--page-text-width) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: clamp(2.5rem, 20vw - 11.5rem, 3.5rem);
+        align-items: start;
+    }
+}
+
 /* Shared introduction for all subpages */
 .page-intro {
     background: var(--mist);
@@ -609,6 +619,88 @@ h4 small {
     .page-intro h1 {
         font-size: clamp(1.78rem, 8.65vw, 2.4rem);
         hyphenate-limit-chars: 20 6 5;
+    }
+}
+
+/* Sharing in the title bar */
+.share-actions {
+    align-self: end;
+}
+
+#share-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.share-actions :where(a, button:not([hidden])) {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 2.625rem;
+    color: var(--blue);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.share-actions .fa-linkedin {
+    width: 21px;
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+.share-actions :is(a, button):is(:hover, :focus-visible) {
+    color: var(--link-hover);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.share-actions .share-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 69.999em) {
+    .share-actions {
+        margin-top: 1.25rem;
+    }
+
+    .share-actions .page-label {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 40em) and (max-width: 69.999em) {
+    #share-options {
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    .share-actions .share-toggle:not([hidden]) {
+        display: inline-flex;
+        gap: .5rem;
+        min-height: 2.75rem;
+        padding-inline: 1rem;
+        border: 1px solid var(--field-border);
+        border-radius: 2rem;
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    .share-actions .share-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+        border-color: currentColor;
+    }
+
+    .share-toggle:not([hidden], [aria-expanded="true"]) + #share-options {
+        display: none;
+    }
+
+    .share-toggle[aria-expanded="true"] + #share-options {
+        margin-top: .5rem;
     }
 }
 
