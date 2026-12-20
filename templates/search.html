@@ -1,16 +1,43 @@
 {% extends "layout.html" %}
+{% from "macros/pagination.html" import render_pagination %}
+
 {% block content %}
-    <main class="grid-container">
-        <div id="search_content" class="page-text">
+    <main class="grid-container paginated">
+        <div id="search_content" class="page-text" role="region" aria-label="Suchresultate">
             <div id="tipue_search_content"></div>
         </div>
+        {{ render_pagination('Weitere Suchresultate') }}
     </main>
 {% endblock %}
+
 {% block scripts %}
     $(document).ready(function() {
+        const pager = document.querySelector('.slider-pagination');
+        const results = document.getElementById('search_content');
+        const number = value => String(value).padStart(2, '0');
+
         $('#tipue_search_input').tipuesearch({
-          'mode': 'json',
-          'contentLocation': "{{ tipue_search_content()|url }}"
+            mode: 'json',
+            contentLocation: "{{ tipue_search_content()|url }}",
+            onPageChange(page, pages, move) {
+                pager.hidden = pages < 2;
+                if (pager.hidden) return;
+
+                pager.querySelector('.current').textContent = number(page);
+                pager.querySelector('.total').textContent = number(pages);
+                pager.querySelector('.slider-progress').style.setProperty('--progress', page / pages);
+                pager.querySelector('[aria-current]').textContent = `Seite ${page} von ${pages}`;
+
+                for (const button of pager.querySelectorAll('[data-step]')) {
+                    const step = Number(button.dataset.step);
+                    button.disabled = page + step < 1 || page + step > pages;
+                    button.onclick = () => {
+                        move(step);
+                        results.querySelector('.tipue_search_content_title a')?.focus({ preventScroll: true });
+                        results.scrollIntoView({ block: 'start' });
+                    };
+                }
+            }
         });
     });
 {% endblock %}

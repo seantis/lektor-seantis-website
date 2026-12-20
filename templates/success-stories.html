@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/pagination.html" import render_slider_pagination %}
+{% from "macros/pagination.html" import render_pagination %}
 
 {% block head %}
     {{ super() }}
@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block content %}
-    <main class="grid-container story-list">
+    <main class="grid-container story-list paginated">
         {% for story in this.pagination.items %}
             {% set image = story.attachments.images.first() %}
             {% set client = story.overview_client or story.customer|striptags|trim %}
@@ -33,6 +33,6 @@
                 </div>
             </a>
         {% endfor %}
-        {{ render_slider_pagination(this.pagination, 'Weitere Erfolgsgeschichten') }}
+        {{ render_pagination('Weitere Erfolgsgeschichten', this.pagination) }}
     </main>
 {% endblock %}

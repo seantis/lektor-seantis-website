@@ -1,56 +1,26 @@
 {% from "macros/icons.html" import icon %}
 
-{% macro render_pagination(pagination, label='Pagination') %}
-    {% if pagination.has_prev or pagination.has_next %}
-    <div class="pager">
-        <nav aria-label="{{ label }}">
-            <ul class="pagination">
-                {% if pagination.has_prev %}
-                    <li class="pagination-previous"><a href="{{ pagination.prev|url }}">Vorherige</a></li>
-                {% else %}
-                    <li class="pagination-previous disabled">Vorherige</li>
-                {% endif %}
-
-                {%- for page in pagination.iter_pages(left_edge=1, left_current=1, right_current=2, right_edge=1) %}
-                    {% if page %}
-                        {% if page != pagination.page %}
-                            <li><a href="{{ pagination.for_page(page)|url }}">{{ page }}</a></li>
-                        {% else %}
-                            <li class="current" aria-current="page" aria-label="Seite {{ page }}">{{ page }}</li>
-                        {% endif %}
-                    {% else %}
-                        <li class="ellipsis" aria-hidden="true"></li>
-                    {% endif %}
-                {%- endfor %}
-
-                {% if pagination.has_next %}
-                    <li class="pagination-next"><a href="{{ pagination.next|url }}">Nächste</a></li>
-                {% else %}
-                    <li class="pagination-next disabled">Nächste</li>
-                {% endif %}
-            </ul>
-        </nav>
-    </div>
-    {% endif %}
-{% endmacro %}
-
-{% macro render_slider_pagination(pagination, label) %}
-    {% if pagination.pages > 1 %}
-        <nav class="slider-pagination slider-controls" aria-label="{{ label }}">
+{# Search supplies page counts and button actions when its results are ready. #}
+{% macro render_pagination(label, pagination=none) %}
+    {% if pagination is none or pagination.pages > 1 %}
+        {% set page = pagination.page if pagination else 1 %}
+        {% set pages = pagination.pages if pagination else 1 %}
+        <nav class="slider-pagination slider-controls" aria-label="{{ label }}"{% if not pagination %} hidden{% endif %}>
             <span class="slider-position" aria-hidden="true">
-                <span class="current">{{ '%02d'|format(pagination.page) }}</span>
-                <span class="slider-progress" style="--progress: {{ pagination.page / pagination.pages }}"></span>
-                <span>{{ '%02d'|format(pagination.pages) }}</span>
+                <span class="current">{{ '%02d'|format(page) }}</span>
+                <span class="slider-progress" style="--progress: {{ page / pages }}"></span>
+                <span class="total">{{ '%02d'|format(pages) }}</span>
             </span>
-            <span class="show-for-sr" aria-current="page">Seite {{ pagination.page }} von {{ pagination.pages }}</span>
-            {% for target, rel, direction, name in [
-                (pagination.prev, 'prev', 'arrow-left', 'Vorherige Seite'),
-                (pagination.next, 'next', 'arrow-right', 'Nächste Seite')
+            <span class="show-for-sr" aria-current="page">Seite {{ page }} von {{ pages }}</span>
+            {% for rel, direction, name in [
+                ('prev', 'arrow-left', 'Vorherige Seite'),
+                ('next', 'arrow-right', 'Nächste Seite')
             ] %}
+                {% set target = pagination[rel] if pagination else none %}
                 {% if target %}
                     <a href="{{ target|url }}" rel="{{ rel }}" aria-label="{{ name }}">{{ icon(direction, 22) }}</a>
                 {% else %}
-                    <button type="button" disabled aria-label="{{ name }}">{{ icon(direction, 22) }}</button>
+                    <button type="button" data-step="{{ -1 if rel == 'prev' else 1 }}" disabled aria-label="{{ name }}">{{ icon(direction, 22) }}</button>
                 {% endif %}
             {% endfor %}
         </nav>

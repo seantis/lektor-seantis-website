@@ -638,11 +638,7 @@ article .h2,
     margin-bottom: 0;
 }
 
-#tipue_search_foot {
-    margin-top: 3em;
-}
-
-/* Shared controls for the homepage sliders and paginated project list */
+/* Shared controls for the homepage sliders and pagination */
 .slider-controls:not([hidden]),
 .slider-position {
     display: flex;
@@ -716,21 +712,30 @@ article .h2,
     }
 }
 
-.pager {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+.paginated {
+    --page-gap: 2.6rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--page-gap);
 }
 
-ul.pagination li::before {
-    content: none;
+@media screen and (min-width: 48em) {
+    .paginated {
+        --page-gap: clamp(1.75rem, 3vw, 2.75rem);
+    }
 }
 
-.pagination li {font-size: 110%;}
+.slider-pagination {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
 
-.listing .card {
-    margin-bottom: 30px;
+.listing.paginated .grid-x {
+    row-gap: 1.875rem;
+}
+
+.listing.paginated .card {
+    margin-bottom: 0;
 }
 
 .image-band {
