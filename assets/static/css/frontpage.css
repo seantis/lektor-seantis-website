@@ -62,8 +62,6 @@
 
 .feature h2 {
     font-size: clamp(1.6rem, 2.5vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -.03em;
     margin: 0;
 }
 
@@ -72,18 +70,12 @@
 }
 
 .feature p {
-    line-height: 1.45;
     hyphens: manual;
     margin-bottom: .85rem;
 }
 
 .feature a {
-    display: inline-flex;
-    align-items: center;
-    gap: .75rem;
     color: var(--sky);
-    font-size: 1.05rem;
-    font-weight: 500;
 }
 
 .feature a:hover {
@@ -181,11 +173,6 @@
 .section-intro .section-label {
     display: flex;
     gap: .75rem;
-    font-size: .8rem;
-    font-weight: 500;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .1em;
     margin-bottom: 1.1rem;
 }
 
@@ -227,16 +214,15 @@
     }
 }
 
-.section-intro h1,
-.section-intro h2 {
-    font-size: clamp(2rem, 3.5vw, 3.15rem);
+.section-intro h1 {
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
     line-height: 1.09;
     letter-spacing: -.04em;
     margin: 0;
 }
 
-.section-intro h1 {
-    font-size: clamp(2.5rem, 4.6vw, 4rem);
+.section-intro h2 {
+    font-size: clamp(2rem, 3.5vw, 3.15rem);
 }
 
 .section-intro h1 span {
@@ -245,8 +231,6 @@
 
 .section-intro > div + div {
     padding-top: 2.35rem;
-    color: var(--copy);
-    hyphens: manual;
 }
 
 .section-intro p:last-child {
@@ -285,10 +269,8 @@
 }
 
 #solutions .h5 {
-    letter-spacing: -.025em;
     margin-bottom: 0;
-    font-size: 1.125rem;
-    font-weight: 400;
+    font-size: var(--body-size);
 }
 
 #healthdata .card {
@@ -458,25 +440,6 @@
 
 .story-label {
     margin: 0 0 .65rem;
-    font-size: .825rem;
-    line-height: 1.45;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 500;
-}
-
-.story-label span {
-    color: var(--blue);
-}
-
-.story h3 {
-    color: var(--ink);
-    font-size: clamp(1.6rem, 2.25vw, 2.1rem);
-    line-height: 1.12;
-    letter-spacing: -.035em;
-    text-wrap: pretty;
-    margin: 0 0 .8rem;
 }
 
 .story h3 span {
@@ -484,25 +447,8 @@
 }
 
 .story-summary {
-    color: var(--copy);
-    line-height: 1.5;
     max-width: 56ch;
     margin: 0 0 .85rem;
-}
-
-.story-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    color: var(--blue);
-    font-size: 1.05rem;
-    font-weight: 500;
-    line-height: 1.4;
-}
-
-.story:hover .story-link {
-    text-decoration: underline;
-    text-underline-offset: .22em;
 }
 
 .more-stories {
@@ -542,11 +488,6 @@
 
     .story img {
         margin-bottom: 1.25rem;
-    }
-
-    .story-label {
-        letter-spacing: .05em;
-        font-size: .76rem;
     }
 }
 

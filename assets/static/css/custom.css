@@ -5,7 +5,6 @@
     --night: #0a182e;
     --ink: #102946;
     --text: var(--ink);
-    --copy: #3f526a;
     --panel-blue: #004b87;
     --blue: #006eb4;
     --link-hover: #1468a0;
@@ -19,7 +18,14 @@
     --track: #c8d8e6;
     --disabled: #9baec2;
     --page-text-width: 46rem;
+    --body-size: 1.125rem;
     scroll-padding-top: 4.75rem;
+}
+
+@media screen and (max-width: 39.9375em) {
+    :root {
+        --body-size: 1.0625rem;
+    }
 }
 
 /* Keep printed pages on the light palette. */
@@ -31,7 +37,6 @@
         --night: #081322;
         --ink: #eff6ff;
         --text: #d8e4f1;
-        --copy: #c0cfe0;
         --panel-blue: #103f69;
         --blue: #6ecaff;
         --link-hover: #b2e6ff;
@@ -78,7 +83,7 @@ body {
 }
 
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
-    font-family: 'Fira Sans', sans-serif;
+    font-family: inherit;
     font-weight: 500;
     -ms-hyphens: manual;
     -webkit-hyphens: manual;
@@ -127,7 +132,67 @@ a[href^="mailto:"] {
 p,
 .main-content ul,
 .main-content ol {
-    font-size: 1.125rem;
+    font-size: var(--body-size);
+    line-height: 1.6;
+}
+
+.page-text p,
+.page-text li,
+.section-intro p,
+.page-intro .lead,
+.story-summary,
+.post-entry p {
+    text-wrap: pretty;
+}
+
+/* Summaries inside linked cards use the same colour as ordinary paragraphs. */
+.story-summary,
+.post-entry p {
+    color: var(--text);
+}
+
+.page-label,
+.section-label,
+.story-label,
+.story-client,
+.post-entry time,
+.search-section,
+.side-panel h2 {
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.page-label,
+.section-label,
+.story-label,
+.story-client,
+.post-entry time,
+.search-section {
+    color: var(--muted);
+}
+
+.page-intro .cell > a,
+.section-intro > div > a,
+.feature a,
+.story-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: var(--body-size);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.story-link {
+    color: var(--blue);
+}
+
+:is(.story, .story-item):hover .story-link {
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
 p img {
@@ -474,20 +539,18 @@ h4 small {
 
 .page-intro .page-label {
     margin: 0 0 1rem;
-    font-size: .8rem;
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--blue);
+}
+
+.page-intro h1,
+.section-intro h2 {
+    margin: 0;
+    letter-spacing: -.04em;
+    line-height: 1.15;
 }
 
 .page-intro h1 {
-    margin: 0;
     max-width: var(--page-text-width);
     font-size: clamp(2.1rem, 3.75vw, 3.125rem);
-    letter-spacing: -.04em;
-    line-height: 1.15;
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 26 8 6;
@@ -498,18 +561,12 @@ h4 small {
     max-width: 56ch;
     font-size: 1.2rem;
     font-weight: 400;
-    line-height: 1.45;
-    text-wrap: pretty;
+    line-height: 1.6;
     hyphenate-limit-chars: 20 6 5;
-    color: var(--copy);
 }
 
 .page-intro .cell > a {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
     margin-top: 1rem;
-    font-weight: 500;
 }
 
 @media screen and (min-width: 64em) {
@@ -566,13 +623,14 @@ h4 small {
     max-width: var(--page-text-width);
 }
 
-.page-text :is(h2, h3, h4), .page-intro h1, .section-intro :is(h1, h2), .team > h2 {
+.page-text :is(h2, h3, h4),
+.page-intro h1,
+.section-intro :is(h1, h2),
+.team > h2,
+.story h3,
+.story-item h2,
+.post-entry :is(h2, h3) {
     color: var(--ink);
-}
-
-.page-text p,
-.page-text li {
-    text-wrap: pretty;
 }
 
 .page-text > :last-child {
@@ -585,9 +643,21 @@ h4 small {
     margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
 }
 
+.page-text > h3,
+.story h3,
+.story-item h2,
+.post-entry :is(h2, h3) {
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
+
 .page-text > h3 {
     margin: 0 0 1rem;
-    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
+
+.story h3,
+.story-item h2 {
+    margin: 0 0 .8rem;
+    text-wrap: pretty;
 }
 
 .page-text > :not(.section-label) + :is(h2, h3) {
@@ -596,11 +666,6 @@ h4 small {
 
 .page-sections .section-label {
     margin-bottom: .5rem;
-    font-size: .8rem;
-    font-weight: 500;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
 }
 
 .page-text .flex-video iframe {
@@ -1052,12 +1117,6 @@ article .h2,
 }
 
 @media screen and (max-width: 39.9375em) {
-    p,
-    .main-content ul,
-    .main-content ol {
-        font-size: 1.0625rem;
-    }
-
     .subnavigation ul {font-size: inherit;}
     h1 {font-size: min(9.3vw, 2.3rem)}
     h2 {font-size: 1.75rem}

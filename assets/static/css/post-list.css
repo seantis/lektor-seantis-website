@@ -16,12 +16,9 @@
     border-top: 1px solid var(--line);
 }
 
-.post-entry time {
+.post-entry time,
+.search-section {
     grid-area: date;
-    color: var(--blue);
-    font-size: .95rem;
-    line-height: 1.45;
-    font-weight: 500;
 }
 
 .post-copy {
@@ -31,19 +28,12 @@
 
 .post-entry :is(h2, h3) {
     margin: 0;
-    color: var(--ink);
-    font-size: clamp(1.4rem, 2.08vw, 1.875rem);
-    line-height: 1.17;
-    text-wrap: balance;
     hyphens: auto;
     hyphenate-limit-chars: 18 6 6;
 }
 
 .post-entry p {
     margin: .65rem 0 0;
-    color: var(--copy);
-    line-height: 1.5;
-    text-wrap: pretty;
 }
 
 .post-entry svg {
@@ -76,9 +66,9 @@
         column-gap: 0;
     }
 
-    .post-entry time {
+    .post-entry time,
+    .search-section {
         padding-top: clamp(.12rem, .44vw, .375rem);
-        font-size: 1rem;
     }
 
     .post-copy {

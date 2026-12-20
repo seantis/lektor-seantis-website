@@ -9,11 +9,6 @@
 
 .side-panel h2 {
     margin: 0 0 1rem;
-    font-size: .81rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: .095em;
-    text-transform: uppercase;
 }
 
 .side-panel a {
@@ -30,8 +25,6 @@
 .side-panel h3 {
     margin: 0;
     font-size: clamp(1.48rem, 2vw, 1.7rem);
-    line-height: 1.15;
-    letter-spacing: -.025em;
 }
 
 .side-panel address {
@@ -120,8 +113,6 @@
 
 .person-panel p {
     margin: .25rem 0 0;
-    font-size: 1.05rem;
-    line-height: 1.42;
 }
 
 .person-panel address {
@@ -152,8 +143,6 @@
 
 .project-panel p {
     margin: 0;
-    font-size: 1.15rem;
-    line-height: 1.42;
 }
 
 .project-links {
