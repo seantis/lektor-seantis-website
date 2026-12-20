@@ -1,3 +1,4 @@
+{% from "macros/icons.html" import icon %}
 {% from "macros/images.html" import responsive_image %}
 {% from "macros/sidebar.html" import render_related %}
 
@@ -22,7 +23,7 @@
         <nav class="grid-container subnavigation" aria-label="{{ label }}">
             <ul class="page-text">
                 {% for child in page.children if not child.hidden %}
-                    <li><a href="{{ child|url }}">{{ child.title }}</a></li>
+                    <li><a href="{{ child|url }}">{{ child.title }} {{ icon('arrow-right', 20) }}</a></li>
                 {% endfor %}
             </ul>
         </nav>

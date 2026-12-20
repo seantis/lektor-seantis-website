@@ -542,11 +542,12 @@ h4 small {
 }
 
 .subnavigation {
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
 }
 
 .subnavigation ul {
     margin: 0;
+    border-bottom: 1px solid var(--line);
 }
 
 .subnavigation li {
@@ -559,8 +560,17 @@ h4 small {
 }
 
 .subnavigation a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     padding-block: .875rem;
+}
+
+.subnavigation a:is(:hover, :focus-visible) {
+    color: var(--panel-blue);
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
 .page-search {
@@ -570,13 +580,6 @@ h4 small {
 
 .page-recovery {
     margin-top: 0;
-}
-
-.page-recovery a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
 }
 
 #notebook {

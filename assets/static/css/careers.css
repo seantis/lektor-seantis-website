@@ -16,21 +16,3 @@
     background: var(--panel-blue);
     color: white;
 }
-
-.career-links {
-    margin-top: 1.5rem;
-    border-bottom: 1px solid var(--line);
-}
-
-.career-links a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.career-links a:is(:hover, :focus-visible) {
-    color: var(--panel-blue);
-    text-decoration: underline;
-    text-underline-offset: .2em;
-}
