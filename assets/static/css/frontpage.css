@@ -46,7 +46,7 @@
 
 .feature-caption,
 .feature-controls:not([hidden]) {
-    background: #004b87;
+    background: var(--panel-blue);
     color: white;
     padding: var(--panel-padding);
 }
@@ -294,15 +294,15 @@
 }
 
 #healthdata .card {
-    background: #004b87 url('../img/health-data.png') center / cover;
+    background: var(--panel-blue) url('../img/health-data.png') center / cover;
 }
 
 #admindigital .card {
-    background: #004b87 url('../img/admin-digital.png') center / cover;
+    background: var(--panel-blue) url('../img/admin-digital.png') center / cover;
 }
 
 #mycontrol .card {
-    background: #004b87 url('../img/mycontrol.png') center / cover;
+    background: var(--panel-blue) url('../img/mycontrol.png') center / cover;
 }
 
 #solutions .listing {

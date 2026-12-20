@@ -1,6 +1,7 @@
 :root {
     --night: #0a182e;
     --ink: #102946;
+    --panel-blue: #004b87;
     --blue: #006eb4;
     --sky: #6dd2ff;
     --mist: #f3f7fb;
@@ -504,6 +505,10 @@ footer .button {
     background: #123962;
     border: none;
     color: #fff;
+}
+
+.model-portrait .team .card {
+    background-color: var(--panel-blue);
 }
 
 .team i {
