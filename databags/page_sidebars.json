@@ -1,4 +1,11 @@
 {
+  "/portrait": {
+    "topics": {
+      "team": "Unser Team",
+      "publications": "Publikationen und Artikel",
+      "standort": "Unser Standort"
+    }
+  },
   "/services": {
     "topics": {
       "server-management": "Server und Monitoring",

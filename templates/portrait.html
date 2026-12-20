@@ -1,52 +1,59 @@
-{% extends "layout.html" %}
+{% extends "sidebar-layout.html" %}
 {% from "macros/team.html" import render_team %}
 {% from "macros/page_content.html" import render_subnavigation %}
+{% from "macros/sidebar.html" import render_topics %}
 {% block head %}
     {{ super() }}
     <link rel="stylesheet" href="{{ '/static/css/portrait.css'|asseturl }}">
 {% endblock %}
 
 {% block content %}
+    {% set panel = bag('page_sidebars').get(this.path) %}
     <main class="main-content">
         <div class="grid-container page-sections portrait">
-            <div class="page-text">
-                <p>
-                    Offen für neue Herausforderungen suchen wir in enger
-                    Zusammenarbeit mit unseren Kunden neue Wege. Möglich
-                    macht dies ein vielseitiges Team mit breitem Know-how
-                    und mehr als zehn Jahren Erfahrung in der Entwicklung
-                    von Webapplikationen und Internetservices. Für unsere
-                    Webapplikationen durften wir
-                    <a href="{{ '/portrait/awards'|url }}">Preise und Auszeichnungen</a>
-                    entgegennehmen.
-                </p>
-                <p>
-                    Agile ist für uns ein Mindset.
-                    <a href="{{ '/portrait/agile-softwareentwicklung'|url }}">Agile als Grundeinstellung</a>
-                    prägt unser Denken und Handeln. Hypothesen für neue
-                    Geschäftsideen und neuste Technologien testen wir mit
-                    unseren <a href="{{ '/portrait/ventures'|url }}">Ventures</a>.
-                </p>
-                <p>
-                    Ein direkter Draht zur Universität Zürich eröffnet uns
-                    den Zugang zu einem grossen Pool an Know-how. Unser
-                    Antrieb sind interessante Projekte, welche unsere
-                    Kunden und uns selbst weiterbringen. Mit unseren
-                    langjährigen Kunden pflegen wir offene und
-                    vertrauensvolle Beziehungen.
-                </p>
-                <p>
-                    Wir entwickeln Webapplikationen mit den besten
-                    <a href="{{ '/portrait/open-mind-open-source'|url }}">Open Source (Web-)Technologien</a>.
-                    Unseren Mitarbeitenden («Hackers») bieten wir ein
-                    optimales Arbeitsumfeld: «<a href="{{ '/blog/we-support-the-hacker-pledge'|url }}">We support the Hacker Pledge</a>»
-                </p>
+            <div class="sidebar-layout">
+                {% if panel and panel.topics %}
+                    {{ render_topics(panel, this.title) }}
+                {% endif %}
+                <div class="page-text">
+                    <p>
+                        Offen für neue Herausforderungen suchen wir in enger
+                        Zusammenarbeit mit unseren Kunden neue Wege. Möglich
+                        macht dies ein vielseitiges Team mit breitem Know-how
+                        und mehr als zehn Jahren Erfahrung in der Entwicklung
+                        von Webapplikationen und Internetservices. Für unsere
+                        Webapplikationen durften wir
+                        <a href="{{ '/portrait/awards'|url }}">Preise und Auszeichnungen</a>
+                        entgegennehmen.
+                    </p>
+                    <p>
+                        Agile ist für uns ein Mindset.
+                        <a href="{{ '/portrait/agile-softwareentwicklung'|url }}">Agile als Grundeinstellung</a>
+                        prägt unser Denken und Handeln. Hypothesen für neue
+                        Geschäftsideen und neuste Technologien testen wir mit
+                        unseren <a href="{{ '/portrait/ventures'|url }}">Ventures</a>.
+                    </p>
+                    <p>
+                        Ein direkter Draht zur Universität Zürich eröffnet uns
+                        den Zugang zu einem grossen Pool an Know-how. Unser
+                        Antrieb sind interessante Projekte, welche unsere
+                        Kunden und uns selbst weiterbringen. Mit unseren
+                        langjährigen Kunden pflegen wir offene und
+                        vertrauensvolle Beziehungen.
+                    </p>
+                    <p>
+                        Wir entwickeln Webapplikationen mit den besten
+                        <a href="{{ '/portrait/open-mind-open-source'|url }}">Open Source (Web-)Technologien</a>.
+                        Unseren Mitarbeitenden («Hackers») bieten wir ein
+                        optimales Arbeitsumfeld: «<a href="{{ '/blog/we-support-the-hacker-pledge'|url }}">We support the Hacker Pledge</a>»
+                    </p>
+                </div>
             </div>
 
             {{ render_team() }}
 
             <section class="page-text">
-                <h2 id="publications">Publikationen und Artikel</h2>
+                <h2 id="publications" tabindex="-1">Publikationen und Artikel</h2>
                 <ul class="publications">
                     <li>Reinhard Fabian: <a href="https://www.weka.ch/management/unternehmensfuehrung/newsletter-verwaltungsrat.html">Strategien im Umgang mit Cyber-Risiken</a>, Newsletter Verwaltungsrat 2024/5</li>
                     <li>Reinhard Fabian: <a href="https://oss-studie.ch/assets/pdfs/OSS-Studie2021.pdf">Offenes Publikationsportal für Wahl- und Abstimmungsdaten</a>, Praxisbeispiel Source Studie Schweiz 2021</li>
@@ -60,7 +67,7 @@
             </section>
 
             <section class="page-text">
-                <h2>Unser Standort</h2>
+                <h2 id="standort" tabindex="-1">Unser Standort</h2>
                 <p>Wir entwickeln Software mitten in der Schweiz in der Stadt Luzern.</p>
                 <p>Seantis AG<br />
                    Pilatusstrasse 3<br />
