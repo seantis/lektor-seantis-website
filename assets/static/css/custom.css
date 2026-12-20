@@ -730,14 +730,6 @@ article .h2,
     padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
-.listing.paginated .grid-x {
-    row-gap: 1.875rem;
-}
-
-.listing.paginated .card {
-    margin-bottom: 0;
-}
-
 .image-band {
     background: var(--mist);
     margin: 40px 0;
@@ -853,22 +845,6 @@ iframe {
     overflow: hidden;
     border-color: var(--line);
     color: var(--ink);
-}
-
-.listing:not(.team) .cell {
-    display: flex;
-}
-
-.listing:not(.team) .card-section {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.125rem, 2vw, 1.5rem);
-}
-
-.listing:not(.team) .card-section > a {
-    margin-top: auto;
-    align-self: flex-start;
-    font-weight: 500;
 }
 
 .card h4 {

@@ -1,23 +1,2 @@
-{% extends "layout.html" %}
-{% from "macros/icons.html" import icon %}
-{% from "macros/pagination.html" import render_pagination %}
-
-{% block content %}
-    <main class="grid-container main-content listing paginated">
-        <div class="grid-x grid-padding-x">
-            {% for child in this.pagination.items %}
-                <div class="large-4 medium-6 cell">
-                    <div class="card">
-                        <div class="card-section">
-                            <h5 class="subheader"><small>{{ child.pub_date|dateformat }}</small></h5>
-                            <h4>{{ child.title }}</h4>
-                            <p>{{ child.description }}</p>
-                            <a href="{{ child|url }}" aria-label="Mehr erfahren über {{ child.title }}">Mehr erfahren {{ icon('arrow-right') }}</a>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-        {{ render_pagination('Weitere News', this.pagination) }}
-    </main>
-{% endblock %}
+{% extends "post-list.html" %}
+{% set pagination_label = "Weitere News" %}
