@@ -1,9 +1,13 @@
 {% from "macros/icons.html" import icon %}
 
-{% macro contact_details(email, title) %}
+{% macro contact_details(email, title, with_icons=false) %}
     <address>
-        <a href="mailto:{{ email }}?subject={{ ('Anfrage – ' ~ title)|urlencode }}">{{ email }}</a>
-        <a href="tel:+41415112250">+41 41 511 22 50</a>
+        <a href="mailto:{{ email }}?subject={{ ('Anfrage – ' ~ title)|urlencode }}">
+            {% if with_icons %}{{ icon('mail') }}{% endif %}{{ email }}
+        </a>
+        <a href="tel:+41415112250">
+            {% if with_icons %}{{ icon('phone') }}{% endif %}+41 41 511 22 50
+        </a>
     </address>
 {% endmacro %}
 
@@ -16,8 +20,8 @@
             {% endfor %}
         </nav>
         <div class="topic-contact">
-            <h3>{{ panel.question }}</h3>
-            {{ contact_details('info@seantis.ch', title) }}
+            <h3>Kontakt</h3>
+            {{ contact_details('info@seantis.ch', title, with_icons=true) }}
         </div>
     </aside>
 {% endmacro %}

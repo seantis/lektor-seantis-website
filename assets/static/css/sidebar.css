@@ -63,15 +63,16 @@
     margin-top: .95rem;
 }
 
-.side-panel .lucide {
+.topic-panel nav .lucide,
+.related-panel .lucide {
     margin-top: .15rem;
 }
 
-.topic-panel .lucide {
+.topic-panel nav .lucide {
     transform: rotate(90deg);
 }
 
-.sidebar-layout h3[id] {
+.sidebar-layout :is(h2, h3)[id] {
     scroll-margin-top: 1rem;
 }
 
@@ -84,6 +85,12 @@
 
 .topic-contact h3 {
     font-size: 1.45rem;
+}
+
+.topic-contact address a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
 }
 
 /* Personal contact */
