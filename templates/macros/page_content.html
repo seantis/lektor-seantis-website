@@ -1,9 +1,15 @@
+{% from "macros/images.html" import responsive_image %}
 {% from "macros/sidebar.html" import render_related %}
 
-{% macro render_figure(src, alt='', caption=none, wide=false, size=none) %}
+{% macro render_figure(src, alt='', caption=none, wide=false, size=none, loading='eager') %}
     <figure class="page-figure {{ 'page-figure-wide' if wide else 'page-text' }}" data-aos="fade-up">
         <div class="dotted">
-            <img src="{{ src|url }}" alt="{{ alt }}"{% if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %}>
+            {% if wide %}
+                {{ responsive_image(src, alt=alt, size=size, loading=loading, widths=(400, 800, 1200, 1920),
+                    sizes='(min-width: 75em) 1160px, calc(100vw - 40px)') }}
+            {% else %}
+                {{ responsive_image(src, alt=alt, size=size, loading=loading) }}
+            {% endif %}
         </div>
         {% if caption %}
             <figcaption class="figcaption">{{ caption }}</figcaption>
@@ -16,7 +22,7 @@
         <nav class="grid-container subnavigation" aria-label="{{ label }}">
             <ul class="page-text">
                 {% for child in page.children if not child.hidden %}
-                    <li><a href="{{ child.path }}">{{ child.title }}</a></li>
+                    <li><a href="{{ child|url }}">{{ child.title }}</a></li>
                 {% endfor %}
             </ul>
         </nav>
@@ -28,7 +34,7 @@
     <main class="grid-container main-content{% if related %} sidebar-layout{% endif %}">
         {% set image = post.attachments.images.first() %}
         {% if image %}
-            {{ render_figure(image) }}
+            {{ render_figure(image, alt=post.image_alt or bag('image_descriptions').get(post.path, '')) }}
         {% endif %}
         <div class="page-text">
             {{ post.body }}

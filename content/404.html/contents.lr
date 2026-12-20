@@ -1,9 +1,7 @@
-_model: 404
----
 _template: 404.html
 ---
 title: 404
 ---
-headline: Page not found.
+headline: Seite nicht gefunden.
 ---
-description: You may have entered an incorrect URL or the page may have been removed.
+description: Die gewünschte Seite wurde verschoben oder ist nicht mehr verfügbar.

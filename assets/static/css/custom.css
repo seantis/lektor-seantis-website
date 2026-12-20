@@ -22,6 +22,17 @@ body {
     overflow-wrap: break-word;
 }
 
+.off-canvas-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.site-content {
+    flex-grow: 1;
+}
+
 .grid-container {
     padding-inline: 1.25rem;
 }
@@ -83,6 +94,25 @@ p img {
   display: inline-block;
   width: 1em;
   margin-left: -1em;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 100;
+    top: .75rem;
+    left: .75rem;
+    padding: .65rem 1.25rem;
+    color: var(--blue);
+    background: white;
+    transform: translateY(-160%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+#inhalt:focus {
+    outline: none;
 }
 
 /* Global navigation */
@@ -171,13 +201,12 @@ p img {
     display: none;
 }
 
-.site-search input,
-.site-search .button {
+:is(.site-search, .page-search) :is(input, .button) {
     height: 2.75rem;
     margin: 0;
 }
 
-.site-search input {
+:is(.site-search, .page-search) input {
     min-width: 0;
     padding-inline: 1rem;
     border: 1px solid #adbfce;
@@ -187,12 +216,12 @@ p img {
     color: var(--ink);
 }
 
-.site-search input:focus {
+:is(.site-search, .page-search) input:focus {
     border-color: var(--blue);
     box-shadow: inset 0 0 0 1px var(--blue);
 }
 
-.site-search .button {
+:is(.site-search, .page-search) .button {
     display: inline-flex;
     align-items: center;
     gap: .4rem;
@@ -203,8 +232,7 @@ p img {
     font-weight: 500;
 }
 
-.site-search .button:hover,
-.site-search .button:focus-visible {
+:is(.site-search, .page-search) .button:is(:hover, :focus-visible) {
     background: var(--ink);
 }
 
@@ -323,7 +351,7 @@ p img {
     color: var(--muted);
 }
 
-.tipue_search_content_url small, h4 small {
+h4 small {
     color: var(--muted);
     font-size: .875rem;
     letter-spacing: .02em;
@@ -535,6 +563,22 @@ p img {
     padding-block: .875rem;
 }
 
+.page-search {
+    display: flex;
+    max-width: 32rem;
+}
+
+.page-recovery {
+    margin-top: 0;
+}
+
+.page-recovery a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
 #notebook {
     background: var(--mist);
     margin: 40px 0;
@@ -546,50 +590,178 @@ p img {
     margin-bottom: -70px;
 }
 
+/* Office and directions */
+.location {
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+}
+
+.location .page-text > h2 {
+    margin-bottom: .5rem;
+}
+
+.location .page-text > h3 {
+    border-top: 1px solid var(--line);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    font-size: 1.35rem;
+    margin-bottom: .65rem;
+}
+
+.location address,
+.footer-content address {
+    display: grid;
+    gap: .3rem;
+    font-style: normal;
+}
+
+.location address {
+    font-size: 1.125rem;
+}
+
+.location address a,
+.footer-content address a,
+.directions {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: .65rem;
+    min-height: 1.85rem;
+}
+
+.directions {
+    font-weight: 500;
+}
+
+.directions svg {
+    transform: rotate(-45deg);
+}
+
+.location a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.location iframe {
+    display: block;
+    border: 0;
+    margin: 0;
+    background: var(--mist);
+    height: clamp(19rem, 38vw, 28rem);
+}
+
+@media screen and (min-width: 54em) {
+    .location {
+        grid-template-columns: 4fr 7fr;
+    }
+
+    .location iframe {
+        min-height: 100%;
+    }
+}
+
+/* Footer */
 footer {
-    padding: 4rem 0 2rem;
+    padding: clamp(2rem, 3.5vw, 3rem) 0 1.35rem;
     margin-top: 70px;
     background: var(--panel-blue);
-    color: #c1cfe0;
+    color: white;
 }
 
-footer h4, footer h5 {
-    color: #fff;
+.footer-content {
+    display: grid;
+    gap: 1.75rem;
+    font-size: 1.05rem;
 }
 
-footer p {
-    max-width: 60ch;
+.footer-content h2 {
+    font-size: 1.35rem;
+    margin: 0 0 .8rem;
+}
+
+.footer-content p {
+    font-size: inherit;
+    margin: 0 0 .3rem;
+}
+
+.footer-content nav a {
+    display: block;
+    width: fit-content;
+    line-height: 1.85;
 }
 
 footer a, .team a {
     color: var(--sky);
 }
 
-footer a:hover, .team a:hover {
+footer a:is(:hover, :focus-visible), .team a:hover {
     color: white;
     text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
-footer ul {
-    list-style: none;
-    margin: 0;
-    font-size: 110%;
+.footer-badges {
+    display: flex;
+    align-items: center;
+    gap: clamp(.6rem, 1.5vw, 1.4rem);
 }
 
-footer .button {
-    margin-top: 20px;
-    border: 1px solid rgba(255, 255, 255, .65);
-    border-radius: 2rem;
-    background: transparent;
-    padding: .75rem 1.4rem;
-    font-size: 1rem;
+.footer-badges img {
+    display: block;
+    width: 76px;
+    height: auto;
+}
+
+#swissmadesoftware {
+    width: 160px;
+    background: white;
+    padding: .2rem .55rem;
+    border-radius: .2rem;
 }
 
 #copyright {
-    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.8rem;
     border-top: 1px solid rgba(255, 255, 255, .3);
-    padding-top: 1.5rem;
-    font-size: .9rem;
+    padding-top: 1.25rem;
+    font-size: .92rem;
+    color: #d9e8f5;
+}
+
+#copyright span {
+    flex: 1 0 100%;
+}
+
+#copyright a {
+    color: inherit;
+}
+
+@media screen and (min-width: 36em) {
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-badges {
+        grid-column: 1 / -1;
+    }
+
+    #copyright span {
+        flex: 1 0 auto;
+    }
+}
+
+@media screen and (min-width: 60em) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr auto;
+    }
+
+    .footer-badges {
+        grid-column: auto;
+    }
 }
 
 .listing {
@@ -619,8 +791,7 @@ img.full{
 }
 
 article .h2,
-.listingEntry .h4,
-.tipue_search_content_url {
+.listingEntry .h4 {
     margin-top: 2em;
     margin-bottom: 0;
 }
@@ -734,22 +905,9 @@ article .h2,
 @media screen and (max-width: 39.9375em) {
     p {font-size: inherit;}
     .main-content ul, .main-content ol {font-size: inherit;}
-    .footer-badges {
-        margin-bottom: 20px;
-    }
     h1 {font-size: min(9.3vw, 2.3rem)}
     h2 {font-size: 1.75rem}
     h3 {font-size: 1.5rem}
-}
-
-#swissmadesoftware {
-    width: 180px;
-    margin-bottom: 30px;
-}
-
-.footer-badges img {
-    width: 80px;
-    margin: -10px 10px 10px 0;
 }
 
 iframe {

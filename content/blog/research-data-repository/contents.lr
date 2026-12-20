@@ -93,4 +93,4 @@ method of completing data fields.
 The interactive IPython notebook (<http://ipython.org/notebook.html>) can be
 for exploratory data analysis.
 
-![](datapreprocessing.png)
+![Python code for preprocessing research data before analysis.](datapreprocessing.png)

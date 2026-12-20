@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% from "macros/location.html" import render_location %}
+
+{% block content %}
+    <main class="main-content">
+        {{ render_location(this, 'Seantis AG') }}
+    </main>
+{% endblock %}

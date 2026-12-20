@@ -29,26 +29,26 @@ Um die neue Zuteilung zu verstehen ist es nützlich, das Grundprinzip dahinter z
 
 Stellen wir uns vor, wir haben eine Gruppe unverheirateter Männer und eine gleich grosse Gruppe unverheirateter Frauen:
 
-![](image-1.png)
+![Alfred, Billy und Charles stehen Anna, Bettina und Christina gegenüber.](image-1.png)
 
 Wir möchten nun jeden Mann mit einer Frau verheiraten, so dass am Schluss keine Singles übrig bleiben. Dass dies etwas archaisch ist, ignorieren wir hier einfach - das Stable Marriages Problem wurde schliesslich in den 60ern formuliert.
 
 Dabei möchten wir, dass die so entstandenen Ehen alle stabil sind. Was bedeutet das? Wir betrachten eine Ehe als stabil, wenn kein Mann eine andere Frau finden kann, welche lieber mit ihm als mit ihrem Ehemann zusammen wäre. Wenn sich solch ein Paar finden würde, dann wären die Ehen nämlich instabil, denn es würde ein Nährboden zur Untreue geschaffen.
 
-![](image-2.png)
+![Zwei Menschen aus unterschiedlichen Ehepaaren sind ineinander verliebt.](image-2.png)
 
 ## Darum prüfe Alternativen, wer sich ewig bindet
 
 Das Problem der Stable Marriages löst der Gale und Shapely Algorithmus, indem er alle Männer auffordert alle Frauen nach Präferenz zu ordnen. Alfred möchte beispielsweise am liebsten Anna heiraten. Möchte Anna dies nicht, so möchte er Bettina und wenn nicht Bettina, dann Christina heiraten:
 
-![](image-3.png)
+![Alfreds erste Wahl ist Anna, seine zweite Bettina und seine dritte Christina.](image-3.png)
 
 Mit einer solchen Liste ausgestattet, fragt Alfred zuerst Anna. Anna sagt dabei entweder “vielleicht” oder “nein”. Ist Alfred der Erste, der Anna fragt, so sagt sie “vielleicht”, denn es könnte ja sein, dass ihr kein weiterer Mann je wieder einen Heiratsantrag stellt.
 
 Wenn jetzt Billy ebenfalls am liebsten Anna heiraten möchte, so fragt er Anna, nachdem Alfred bereits gefragt hat - und hier wird es interessant. Nun ist Anna nämlich bereits verlobt, sie kann aber nach ihrer eigenen Präferenz nun beurteilen, ob sie lieber Alfred oder Billy heiraten würde. Bleibt sie bei Alfred, so sagt sie nein zu Billy. Wechselt sie zu Billy, so sagt sie Alfred ab.
 Nehmen wir an, Anna mag Billy lieber, dann ist Alfred nun wieder Single und fragt als nächstes seine zweite Wahl, nämlich Bettina:
 
-![](image-4.png)
+![Anna und Billy haben sich füreinander entschieden. Alfred fragt nun Bettina.](image-4.png)
 
 Die Männer fragen also alle Frauen in der Reihenfolge ihrer Präferenz und die Frauen akzeptieren zuerst den ersten Antrag und entscheiden sich dann jeweils anders, wenn sich jemand besseres findet.
 
@@ -125,7 +125,7 @@ Unabhängig davon haben wir auch Extreme ausprobiert, wie z.B. ein Ferienpass mi
 
 Die Resultate sprechen für sich. Bei 100 Angeboten und 100 Teilnehmern mit jeweils rund 5 Einträgen auf der Wunschliste ist dies das Resultat des gierigen Algorithmus:
 
-![](results-1.png)
+![Beim gierigen Algorithmus streut die Zufriedenheit stark. Die höchsten Balken liegen bei 60 bis 70 und 90 bis 100 %.](results-1.png)
 
 Auf der rechten Seite des Diagramms sehen wir, dass 20 Teilnehmer 90-100% zufrieden sind. 11 Teilnehmer sind 80-90% zufrieden, 9 Teilnehmer sind 70-80% zufrieden und so weiter.
 Auf der linken Seite sehen wir das 12 Teilnehmer nur 0-10% zufrieden sind.
@@ -138,7 +138,7 @@ Zur Erinnerung: Dieser Ansatz maximiert die Durchführbarkeit, ohne Rücksicht a
 
 Das Resultat des gewählten Algorithmus, der auf dem Stable-Marriage-Algorithmus von Gale und Shapely basiert, ist wesentlich besser:
 
-![](results-2.png)
+![Der angepasste Stable-Marriage-Algorithmus erreicht 95,56 % Zufriedenheit. 55 % der Kurse können stattfinden.](results-2.png)
 
 Fast alle Teilnehmer sind sehr zufrieden und wir haben nur eine leicht tiefere Durchführbarkeit. Ein klarer Gewinner.
 

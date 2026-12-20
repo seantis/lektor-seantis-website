@@ -1,8 +1,9 @@
 {% from "macros/icons.html" import icon %}
+{% from "macros/images.html" import responsive_image %}
 
-{% macro contact_details(email, title, with_icons=false) %}
+{% macro contact_details(email, title=none, with_icons=false) %}
     <address>
-        <a href="mailto:{{ email }}?subject={{ ('Anfrage – ' ~ title)|urlencode }}">
+        <a href="mailto:{{ email }}{% if title %}?subject={{ ('Anfrage – ' ~ title)|urlencode }}{% endif %}">
             {% if with_icons %}{{ icon('mail') }}{% endif %}{{ email }}
         </a>
         <a href="tel:+41415112250">
@@ -28,7 +29,7 @@
 
 {% macro render_contact(role, title, informal=false, with_icons=false) %}
     <aside class="side-panel person-panel" aria-labelledby="contact-title">
-        <img src="{{ '/static/img/team/Fabian-Reinhard.jpg'|url }}" alt="" width="720" height="405">
+        {{ responsive_image('/static/img/team/Fabian-Reinhard.jpg', widths=(380, 720), sizes='(max-width: 30em) 75vw, 372px') }}
         <div>
             <h2 id="contact-title">{{ 'Dein' if informal else 'Ihr' }} Ansprechpartner</h2>
             <h3>Fabian Reinhard</h3>

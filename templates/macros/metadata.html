@@ -1,0 +1,21 @@
+{% macro metadata(page, meta, language) -%}
+    {% set title = meta.title or page.title or page.headline or page.parent.title -%}
+    {% set section = page.parent.title if page._model in ('blog-post', 'news-post', 'success-story') else '' -%}
+    {% set number = page.page_num or 1 -%}
+    {% set intro = meta.description or page.description or page.body or page.headline or title -%}
+    {% set description = intro|striptags|trim|truncate(165, false, '…', 0) -%}
+    {% if number > 1 -%}
+        {% set title = title ~ ' – Seite ' ~ number -%}
+        {% set description = description ~ ' Seite ' ~ number ~ '.' -%}
+    {% endif -%}
+    <title>{{ title }}{% if section %} | {{ section }}{% endif %}{% if language == 'en' %} (EN){% endif %} | Seantis AG</title>
+    <meta name="description" content="{{ description }}">
+    <meta property="og:description" content="{{ description }}">
+    {% if page._model == 'frontpage' %}<meta property="og:title" content="{{ title }} | Seantis AG">{% endif %}
+    {% if page.path in ('/404.html', '/search') or not page.is_discoverable %}
+        <meta name="robots" content="noindex">
+    {% else %}
+        <link rel="canonical" href="{{ page|url(external=true) }}">
+    {% endif %}
+    {{ open_graph.render_tags(page) }}
+{%- endmacro %}

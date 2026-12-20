@@ -9,7 +9,7 @@ description: Die Familienanamnese gibt Hinweise auf das genetische Risiko eines 
 ---
 body:
 
-![](FamilienAnamnese.png)  
+![Die Familienanamnese zeigt für jede Erkrankung, welche Angehörigen betroffen sind und wo Angaben fehlen.](FamilienAnamnese.png)<br>
 In der neuen Version von OCQMS wurde die Familienanamnese noch übersichtlicher
 gestaltet.  
   
@@ -23,7 +23,7 @@ Die Anforderungen an ein Formular zur Familienanamnese:
   * Zu jeder Krankheit kann eine Notiz erfasst werden.
   * Es können weitere Erkrankungen, welche nicht auf der definierten Liste sind hinzugefügt werden.
 
-![](EintragFamilie.png)
+![Das Formular erfasst für jede Verwandtengruppe, ob und in welchem Alter eine chronische Darmentzündung auftrat.](EintragFamilie.png)
 
   
   

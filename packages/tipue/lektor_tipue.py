@@ -1,8 +1,9 @@
-from bs4 import BeautifulSoup
+import re
 from json import dumps
+
+from bs4 import BeautifulSoup
 from lektor.build_programs import BuildProgram
 from lektor.context import get_ctx
-from lektor.db import F
 from lektor.pluginsystem import Plugin
 from lektor.sourceobj import VirtualSourceObject
 from lektor.utils import build_url
@@ -16,6 +17,18 @@ def json_url(alt):
     return f'/static/js/tipuesearch_content_{alt}.json'
 
 
+def plain_text(value):
+    if hasattr(value, 'html'):
+        soup = BeautifulSoup(value.html, 'html.parser')
+        for block in soup.select('pre, script, style'):
+            block.decompose()
+        value = soup.get_text(' ', strip=True)
+    text = ' '.join(str(value).split())
+    # Some archived articles contain broken links left as text by Markdown.
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text.replace('**', ''))
+    return re.sub(r' +([.,:;!?])', r'\1', text)
+
+
 class TipueSource(VirtualSourceObject):
 
     def __init__(self, parent, plugin):
@@ -25,6 +38,10 @@ class TipueSource(VirtualSourceObject):
     @property
     def path(self):
         return build_url([self.parent.path, '@tipue', 'tipuesearch'])
+
+    @property
+    def url_path(self):
+        return json_url(self.alt)
 
     def __getattr__(self, item):
         try:
@@ -44,61 +61,67 @@ class TipueBuilderProgram(BuildProgram):
             sources=sources
         )
 
-    def get_children(self, page):
-        results = []
-        for model in split_to_list(self.source.models):
-            children = page.children
-            children.include_undiscoverable(True)
-            children = children.filter(F._model == model)
-            results.extend(children.all())
-        return list(set(results))
-
     def get_all_children(self):
-        pages = [self.source.parent]
-        before = 0
-        while before != len(pages):
-            before = len(pages)
-            pages_ = []
-            for page in pages:
-                pages_.append(page)
-                pages_.extend(self.get_children(page))
-            pages = set(pages_)
+        models = set(split_to_list(self.source.models))
+        excluded = set(split_to_list(self.source.exclude))
 
-        return pages
+        def walk(parent):
+            # Lektor excludes hidden and non-discoverable records here.
+            for child in parent.children:
+                if child['_model'] in models and child.path not in excluded:
+                    yield child
+                    yield from walk(child)
+
+        return walk(self.source.parent)
 
     def join_fields(self, page, fields):
-        result = ''
+        return ' '.join(
+            plain_text(page[field]) for field in split_to_list(fields)
+            if field in page and page[field]
+        )
 
-        for field in split_to_list(fields):
-            try:
-                value = page[field]
-                if isinstance(value, str):
-                    result += ' ' + value
-                elif hasattr(value, 'source'):
-                    result += ' ' + str(value.source)
-                elif hasattr(value, 'html'):
-                    soup = BeautifulSoup(value.html, "html.parser")
-                    result += ' ' + soup.text
-            except KeyError:
-                pass
-
-        return ' '.join(result.split())
+    def entries(self, page):
+        title = self.join_fields(page, self.source.title)
+        if not title:
+            return
+        entry = {
+            'title': title,
+            'text': self.join_fields(page, self.source.text),
+            'tags': self.join_fields(page, self.source.tags),
+            'url': page.url_path,
+            'section': page.parent['title'] if page.parent.path != '/' else 'Seantis',
+            'date': str(page['pub_date']) if 'pub_date' in page else '',
+        }
+        if page['_model'] == 'portrait' or page['_template'] == 'contact.html':
+            # Team, location and publications are defined in shared templates.
+            html = get_ctx().env.render_template(page['_template'], this=page)
+            main = BeautifulSoup(html, 'html.parser').find('main')
+            if page['_template'] == 'contact.html':
+                entry['tags'] = plain_text(main.get_text(' ', strip=True))
+                yield entry
+                return
+            for heading in main.select('section h2[id]'):
+                section = heading.find_parent('section')
+                names = ', '.join(name.get_text(strip=True) for name in section.select('.card h3'))
+                heading.extract()
+                yield {
+                    'title': heading.get_text(strip=True),
+                    'text': names or plain_text(section.get_text(' ', strip=True)),
+                    'tags': plain_text(section.get_text(' ', strip=True)) if names else '',
+                    'section': title,
+                    'url': f"{page.url_path}#{heading['id']}",
+                    'date': '',
+                }
+            intro = main.select_one('.sidebar-layout .page-text')
+            if intro:
+                entry['text'] += ' ' + plain_text(intro.get_text(' ', strip=True))
+        yield entry
 
     def build_artifact(self, artifact):
-
-        data = {'pages': []}
-        for page in self.get_all_children():
-            data['pages'].append({
-                'title': self.join_fields(page, self.source.title),
-                'text': self.join_fields(page, self.source.text),
-                'tags': self.join_fields(page, self.source.tags),
-                'url': page.url_path
-            })
-
-        get_ctx().record_dependency(artifact.artifact_name)
-
+        get_ctx().record_dependency(__file__)
+        pages = [entry for page in self.get_all_children() for entry in self.entries(page)]
         with artifact.open('wb') as f:
-            f.write(dumps(data).encode('utf-8'))
+            f.write(dumps({'pages': pages}, ensure_ascii=False).encode('utf-8'))
 
 
 class TipuePlugin(Plugin):

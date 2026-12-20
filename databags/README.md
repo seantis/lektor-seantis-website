@@ -9,3 +9,20 @@ To suggest related News and Blog articles, add the new article path to a topic
 in `databags/post_topics.json`. Use paths such as `/blog/nachvollziehbarkeit-planauflage`
 without a trailing slash. Topic and article order determine priority. The sidebar
 shows up to three published matches and disappears when there are none.
+
+## Story recommendations
+
+`related_stories.json` maps a success story's directory name to the directory
+name of the story to recommend. Stories without a visible match show the link
+to the full collection only.
+
+## Images and languages
+
+Add the lead image description in the editor's **Image description** field.
+`image_descriptions.json` provides defaults for existing pages by path. Update
+the description when replacing the image.
+
+The default language is German. The site uses English for paths ending in
+`-en`. Use `page_metadata.json` for exceptions by page path. Each entry
+can override `lang`, the browser `title` or the search engine `description`.
+These values leave the visible headline and lead unchanged.

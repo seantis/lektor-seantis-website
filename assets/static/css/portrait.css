@@ -107,8 +107,3 @@
 .image-band {
     padding-block: clamp(2rem, 4vw, 3rem);
 }
-
-.image-band iframe {
-    display: block;
-    margin: 0;
-}

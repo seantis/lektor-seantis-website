@@ -1,1 +1,21 @@
 {% extends "layout.html" %}
+{% from "macros/icons.html" import icon %}
+
+{% block content %}
+    <main class="grid-container main-content page-sections">
+        <section class="page-text">
+            <h2>Was suchen Sie?</h2>
+            <form class="page-search" action="{{ '/search'|url }}" role="search" aria-label="Website durchsuchen">
+                <input type="search" name="q" aria-label="Suchbegriff eingeben" required>
+                <button type="submit" class="button">{{ icon('search') }} Suchen</button>
+            </form>
+        </section>
+        <nav class="page-text subnavigation page-recovery" aria-label="Weiterführende Seiten">
+            <ul>
+                {% for path, label in [('/', 'Zur Startseite'), ('/success-stories', 'Erfolgsgeschichten'), ('/contact', 'Kontakt')] %}
+                    <li><a href="{{ path|url }}">{{ label }} {{ icon('arrow-right', 20) }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </main>
+{% endblock %}

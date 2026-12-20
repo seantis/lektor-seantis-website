@@ -1,5 +1,5 @@
 {% extends "layout.html" %}
-{% from "macros/icons.html" import icon %}
+{% from "macros/story.html" import story_card %}
 {% from "macros/pagination.html" import render_pagination %}
 
 {% block head %}
@@ -10,28 +10,7 @@
 {% block content %}
     <main class="grid-container story-list paginated">
         {% for story in this.pagination.items %}
-            {% set image = story.attachments.images.first() %}
-            {% set client = story.overview_client or story.customer|striptags|trim %}
-            {% set summary = story.overview_description or story.description %}
-            <a class="story-item" href="{{ story|url }}" aria-labelledby="story-{{ story._id }}">
-                {% if image %}
-                    {% set thumbnail = image.thumbnail(800, upscale=true) %}
-                    <div class="story-visual{% if image.path.endswith('.png') %} screenshot{% endif %}">
-                        <img src="{{ thumbnail|url }}" width="{{ thumbnail.width }}" height="{{ thumbnail.height }}" alt="">
-                    </div>
-                {% endif %}
-                <div class="story-copy">
-                    {% if client or story.pub_date %}
-                        <p class="story-client">
-                            {% if client %}<span>{{ client }}</span>{% endif %}
-                            {% if story.pub_date %}<time datetime="{{ story.pub_date.year }}">{{ story.pub_date.year }}</time>{% endif %}
-                        </p>
-                    {% endif %}
-                    <h2 id="story-{{ story._id }}">{{ story.overview_title or story.title }}</h2>
-                    {% if summary %}<p class="story-summary">{{ summary }}</p>{% endif %}
-                    <span class="story-link">Zur Erfolgsgeschichte {{ icon('arrow-right', 20) }}</span>
-                </div>
-            </a>
+            {{ story_card(story, lazy=not loop.first) }}
         {% endfor %}
         {{ render_pagination('Weitere Erfolgsgeschichten', this.pagination) }}
     </main>

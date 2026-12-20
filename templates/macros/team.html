@@ -1,10 +1,15 @@
+{% from "macros/images.html" import responsive_image %}
+{% macro team_photo(filename, alt) %}
+    {{ responsive_image('/static/img/team/' ~ filename, alt=alt, widths=(380, 720), sizes='(max-width: 30em) 75vw, 372px') }}
+{% endmacro %}
+
 {% macro render_team() %}
 <section class="team">
     <p class="section-label">Wir machen es möglich</p>
     <h2 id="team" tabindex="-1">Unser Team</h2>
     <div class="portrait-columns team-grid">
         <div class="card">
-            <img src="{{ '/static/img/team/Fabian-Reinhard.jpg'|url }}" alt="Fabian Reinhard">
+            {{ team_photo('Fabian-Reinhard.jpg', 'Fabian Reinhard') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Fabian Reinhard</h3>
@@ -37,7 +42,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Tobias-Reinhard.jpg'|url }}" alt="Tobias Reinhard">
+            {{ team_photo('Tobias-Reinhard.jpg', 'Tobias Reinhard') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Dr. Tobias Reinhard</h3>
@@ -65,7 +70,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Chantal-Trutmann.jpg'|url }}" alt="Chantal Trutmann">
+            {{ team_photo('Chantal-Trutmann.jpg', 'Chantal Trutmann') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Chantal Trutmann</h3>
@@ -88,7 +93,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Person.jpg'|url }}" alt="Christof Weickhardt">
+            {{ team_photo('Person.jpg', 'Christof Weickhardt') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Christof Weickhardt</h3>
@@ -112,7 +117,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Claudio-Pilotti.jpg'|url }}" alt="Claudio Pilotti">
+            {{ team_photo('Claudio-Pilotti.jpg', 'Claudio Pilotti') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Claudio Pilotti</h3>
@@ -138,7 +143,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Cyrill-Kuettel.jpg'|url }}" alt="Cyrill Küttel">
+            {{ team_photo('Cyrill-Kuettel.jpg', 'Cyrill Küttel') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Cyrill Küttel</h3>
@@ -161,7 +166,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/David-Salvisberg.jpg'|url }}" alt="David Salvisberg">
+            {{ team_photo('David-Salvisberg.jpg', 'David Salvisberg') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">David Salvisberg</h3>
@@ -185,7 +190,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Hermann-Bitzi.jpg'|url }}" alt="Hermann Bitzi">
+            {{ team_photo('Hermann-Bitzi.jpg', 'Hermann Bitzi') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Hermann Bitzi</h3>
@@ -207,7 +212,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Reto-Tschuppert.jpg'|url }}" alt="Reto Tschuppert">
+            {{ team_photo('Reto-Tschuppert.jpg', 'Reto Tschuppert') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Reto Tschuppert</h3>
@@ -232,7 +237,7 @@
             </div>
         </div>
         <div class="card">
-            <img src="{{ '/static/img/team/Haku.png'|url }}" alt="Haku">
+            {{ team_photo('Haku.png', 'Haku') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Haku</h3>

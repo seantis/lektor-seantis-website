@@ -4,7 +4,7 @@ pub_date: 2010-6-18
 ---
 author: seantis
 ---
-description: In Zusammenarbeit mit der AVIONIS GmbH veröffentlichen wir ein Online-Flugbuch.
+description: Together with AVIONIS GmbH, we are launching an online flight logbook for pilots.
 ---
 body:
 
@@ -31,8 +31,6 @@ possibilities:
 
 _Flight Log_ is build with Python web application framework
 **[repoze.bfg](http://bfg.repoze.org/)**.
-
-[](http://www.seantis.ch/engineering/case-studies/flight-log "Flight Log" )
 
 **Try Flight Log: [https://flight-log.ch](https://flight-log.ch/)**
 

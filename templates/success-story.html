@@ -2,11 +2,19 @@
 {% from "macros/icons.html" import icon %}
 {% from "macros/page_content.html" import render_figure %}
 
+{% from "macros/story.html" import story_card %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ '/static/css/success-stories.css'|asseturl }}">
+{% endblock %}
+
 {% block content %}
     <main id="projekt" class="grid-container main-content sidebar-layout">
         {% set image = this.attachments.images.first() %}
         {% if image %}
-            {{ render_figure(image, caption=this.image_caption) }}
+            {{ render_figure(image, alt=this.image_alt or bag('image_descriptions').get(this.path) or this.frontpage_image_alt or '',
+                             caption=this.image_caption) }}
         {% endif %}
 
         {% set links = project_links(this) %}
@@ -44,4 +52,18 @@
             {{ this.benefit }}
         </div>
     </main>
+
+    {% set slug = bag('related_stories').get(this._id) %}
+    {% set related = site.get('/success-stories/' ~ slug) if slug and slug != this._id %}
+    <nav class="grid-container related-story" aria-label="Weitere Erfolgsgeschichten">
+        <div class="story-navigation">
+            {% if related and related.is_discoverable %}
+                <span>Weitere Erfolgsgeschichte</span>
+            {% endif %}
+            <a href="{{ this.parent|url }}" class="story-link">Alle Erfolgsgeschichten {{ icon('arrow-right', 20) }}</a>
+        </div>
+        {% if related and related.is_discoverable %}
+            {{ story_card(related) }}
+        {% endif %}
+    </nav>
 {% endblock %}

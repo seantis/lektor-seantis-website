@@ -54,7 +54,7 @@
 
         {% set office = this.attachments.images.get('mood.jpg') %}
         {% if office %}
-            {{ render_figure(office, alt='Büro von Seantis in Luzern', size=(office.width, office.height)) }}
+            {{ render_figure(office, alt='Büro von Seantis in Luzern', size=(office.width, office.height), loading='lazy') }}
         {% endif %}
     </main>
 {% endblock %}

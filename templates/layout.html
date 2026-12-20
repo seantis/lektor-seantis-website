@@ -1,18 +1,18 @@
 {% from "macros/icons.html" import icon -%}
 {% from "macros/page_intro.html" import render_page_intro -%}
+{% from "macros/footer.html" import render_footer -%}
+{% from "macros/metadata.html" import metadata -%}
+{% set meta = bag('page_metadata').get(this.path, {}) -%}
+{% set language = meta.lang or ('en' if this.path.endswith('-en') else 'de') -%}
 <!doctype html>
-<html class="no-js" lang="de" dir="ltr" prefix="og: http://ogp.me/ns#">
+<html class="no-js" lang="{{ language }}" dir="ltr" prefix="og: http://ogp.me/ns#">
 
 <head>
     {%- block head %}
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Seantis AG{% endblock %}</title>
-    <meta name="description"
-        content="Seantis AG entwickelt Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung sowie für die Aviatik.">
-    <meta property="og:description" content="{% if this.headline %}{{ this.headline }} {% endif %}{{ this.description }}">
-    {{ open_graph.render_tags(this) }}
+    {{ metadata(this, meta, language) }}
     <link rel="stylesheet" href="{{ '/static/css/foundation.min.css'|asseturl }}">
     <link rel="stylesheet" href="{{ '/static/css/fira.css'|asseturl }}">
     <link rel="stylesheet" href="{{ '/static/css/fontawesome.min.css'|asseturl }}">
@@ -48,7 +48,8 @@
         {% endfor %}
     {% endmacro %}
 
-    <div class="off-canvas position-left" id="offCanvas" data-off-canvas>
+    <a href="#inhalt" class="skip-link" lang="de">Zum Inhalt</a>
+    <div lang="de" class="off-canvas position-left" id="offCanvas" data-off-canvas>
 
         <!-- Close button -->
         <button class="close-button" aria-label="Menü schliessen" type="button" data-close>
@@ -66,7 +67,7 @@
     </div>
 
     <div class="off-canvas-content" data-off-canvas-content>
-        <header class="site-header">
+        <header class="site-header" lang="de">
             <nav class="grid-container site-nav" aria-label="Hauptnavigation">
                 <a class="nav-home" href="{{ '/'|url }}" aria-label="Home" {% if this.path == '/' %}aria-current="page"{% endif %}>
                     {{ icon('house', 20) }}
@@ -81,7 +82,7 @@
                 </button>
             </nav>
         </header>
-        <div class="brand">
+        <div class="brand" lang="de">
             <div class="grid-container">
                 <a href="{{ '/'|url }}">
                     <img src="{{ '/static/img/logo.svg'|asseturl }}" alt="Seantis – Startseite" width="226" height="65">
@@ -99,55 +100,17 @@
             </div>
         </div>
 
-        {% if this._model != 'frontpage' %}
-            {% call render_page_intro(this) %}
-                {% block intro_action %}{% endblock %}
-            {% endcall %}
-        {% endif %}
+        <div class="site-content">
+            {% if this._model != 'frontpage' %}
+                {% call render_page_intro(this) %}
+                    {% block intro_action %}{% endblock %}
+                {% endcall %}
+            {% endif %}
 
-        {% block content %}{% endblock %}
+            {% block content %}{% endblock %}
+        </div>
 
-        <footer>
-            <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-8 medium-8 cell">
-                        <h4>Building data-driven web applications with an open-source toolset and an agile mindset</h4>
-                        <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source
-                            Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                        <a href="http://www.swissmadesoftware.org">
-                            <img id="swissmadesoftware" src="{{ '/static/img/swissmadesoftware.png'|url }}"
-                                alt="Swiss made software" />
-                        </a>
-                        <div class="footer-badges">
-                            <a href="https://www.berufsbildungplus.ch">
-                                <img src="{{ '/static/img/vignette-sbfi.png'|url }}" alt="Lehrbetrieb" />
-                            </a>
-                            <a href="{{ '/portrait/informationssicherheit-iso-27001/'|url }}">
-                                <img src="{{ '/static/img/attesta-iso-label-EN-27001-white.png'|url }}"
-                                    alt="ISO/IEC 27001:2022" />
-                            </a>
-                        </div>
-                    </div>
-                    <div class="large-4 medium-4 cell">
-                        <h5>Cloud Platform</h5>
-                        <ul>
-                            <li><a href="http://www.healthdata.ai">HealthData.ai</a></li>
-                            <li><a href="https://admin.digital">OneGov Cloud</a></li>
-                            <li><a href="http://www.mycontrol.aero">myControl.aero</a></li>
-                        </ul>
-                        <a class="button" href="{{ '/contact'|url }}">Kontakt</a>
-                    </div>
-                </div>
-
-                <div class="grid-x grid-padding-x">
-                    <div class="large-12 cell">
-                        <div id="copyright">© 2005 - {{ None|dateformat('yyyy') }} by Seantis AG | Lektor powered &
-                            built with Python | <a href="{{ '/datenschutzerklaerung'|url }}">Datenschutzerklärung</a></div>
-                    </div>
-                </div>
-
-            </div>
-        </footer>
+        {{ render_footer() }}
     </div>
 
     <script src="{{ '/static/js/jquery.min.js'|asseturl }}"></script>
@@ -159,8 +122,6 @@
 
     <script src="{{ '/static/js/what-input.min.js'|asseturl }}"></script>
     <script src="{{ '/static/js/foundation.min.js'|asseturl }}"></script>
-    <script src="{{ '/static/js/tipuesearch_set.js'|asseturl }}"></script>
-    <script src="{{ '/static/js/tipuesearch.min.js'|asseturl }}"></script>
     <script src="{{ '/static/js/app.js'|asseturl }}"></script>
 
     <script>

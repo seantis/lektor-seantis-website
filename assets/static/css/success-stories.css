@@ -112,3 +112,32 @@
         border-top: 1px solid var(--line);
     }
 }
+
+.related-story {
+    margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.story-navigation {
+    display: flex;
+    gap: .75rem 2rem;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+}
+
+.story-navigation span {
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    font-weight: 500;
+    letter-spacing: -.025em;
+}
+
+.story-navigation a:hover {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.related-story .story-item {
+    margin-top: 1.75rem;
+}

@@ -1,5 +1,37 @@
 from bs4 import BeautifulSoup
+from lektor.context import get_ctx
+from lektor.imagetools import Thumbnail, get_image_info, make_image_thumbnail
 from lektor.pluginsystem import Plugin
+
+
+def image_variants(src, widths):
+    """Use Lektor's thumbnail builder for both attachments and static images."""
+    ctx = get_ctx()
+    # The search index also renders templates, but only extracts their text.
+    if ctx.record is None:
+        return []
+    if isinstance(src, str):
+        src = ctx.pad.resolve_url_path(ctx.url_to(src, absolute=True))
+    if src is None:
+        return []
+    filename = getattr(src, "attachment_filename", src.source_filename)
+    ctx.record_dependency(filename)
+    with open(filename, "rb") as image:
+        fmt, width, height = get_image_info(image)
+    if fmt not in ("jpeg", "png") or not width:
+        return []
+
+    # Only generate smaller copies. Reuse the original as the largest
+    # candidate when it is already within the requested range.
+    variants = []
+    for target in widths:
+        if target >= width:
+            variants.append(Thumbnail(src.url_path, width, height))
+            break
+        variants.append(make_image_thumbnail(
+            ctx, filename, src.url_path, width=target, upscale=False
+        ))
+    return variants
 
 
 def anchors(field):
@@ -73,5 +105,6 @@ class ProjectLinksPlugin(Plugin):
     name = "Project links"
 
     def on_setup_env(self, **extra):
+        self.env.jinja_env.globals["image_variants"] = image_variants
         self.env.jinja_env.globals["project_links"] = project_links
         self.env.jinja_env.globals["related_posts"] = related_posts

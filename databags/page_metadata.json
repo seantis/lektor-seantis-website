@@ -1,0 +1,189 @@
+{
+  "/": {
+    "description": "Seantis entwickelt in Luzern Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung und die Aviatik."
+  },
+  "/404.html": {
+    "title": "Seite nicht gefunden (404)"
+  },
+  "/blog/archetypes-annotationstorage-and-image-scaling": {
+    "lang": "en"
+  },
+  "/blog/clinical-activity-stream": {
+    "lang": "en"
+  },
+  "/blog/clinical-data-management-in-ocqms": {
+    "lang": "en"
+  },
+  "/blog/connecting-to-mssql-with-pyodbc": {
+    "lang": "en"
+  },
+  "/blog/data-driven-analysis-in-der-rheumaforschung": {
+    "description": "Wie Clustering in der Rheumaforschung hilft, Muster bei Patientinnen und Patienten mit Psoriasis-Arthritis zu erkennen."
+  },
+  "/blog/designing-a-medication-form": {
+    "lang": "en"
+  },
+  "/blog/fhir-digital-transformation": {
+    "lang": "en"
+  },
+  "/blog/getting-pyramid-to-work-with-uwsgi-in-a-buildout-environment": {
+    "lang": "en"
+  },
+  "/blog/git-for-reproducibility-in-scientific-research": {
+    "lang": "en"
+  },
+  "/blog/health-service-bus": {
+    "lang": "en"
+  },
+  "/blog/how-to-convert-from-subversion-to-git": {
+    "lang": "en"
+  },
+  "/blog/i18ndude-the-swiss-army-knife-for-translators": {
+    "lang": "en"
+  },
+  "/blog/image-upload-panel": {
+    "lang": "en"
+  },
+  "/blog/libres-python-reservation-library": {
+    "lang": "en"
+  },
+  "/blog/medication-timeline": {
+    "lang": "en"
+  },
+  "/blog/microsoft-has-stolen-our-logo": {
+    "lang": "en"
+  },
+  "/blog/ocqms-context-menu-history-of-changes": {
+    "lang": "en"
+  },
+  "/blog/ocqms-medical-reports": {
+    "lang": "en"
+  },
+  "/blog/ocqms-medications-form": {
+    "lang": "en"
+  },
+  "/blog/pdf-view-in-plone-with-z3c-rml-1": {
+    "lang": "en"
+  },
+  "/blog/plone3-buildout": {
+    "lang": "en"
+  },
+  "/blog/realtime-benchmarking-for-medical-data": {
+    "lang": "en"
+  },
+  "/blog/repoze-bfg-language-negotiator": {
+    "lang": "en"
+  },
+  "/blog/research-data-pipeline": {
+    "lang": "en"
+  },
+  "/blog/research-data-repository": {
+    "lang": "en"
+  },
+  "/blog/shared-access-to-medical-records": {
+    "lang": "en"
+  },
+  "/blog/smart-medical-terms-control": {
+    "lang": "en"
+  },
+  "/blog/system-integration-via-apis": {
+    "lang": "en"
+  },
+  "/blog/the-experience-of-learning-puppet": {
+    "lang": "en"
+  },
+  "/blog/we-support-the-hacker-pledge": {
+    "lang": "en"
+  },
+  "/blog/webcronmon-web-monitor": {
+    "lang": "en"
+  },
+  "/datenschutzerklaerung": {
+    "description": "Wie Seantis Personendaten bearbeitet und an wen Sie sich mit Fragen zum Datenschutz wenden können."
+  },
+  "/news/5-years-mycontrol-aero-50-discount-for-all-pilots": {
+    "lang": "en"
+  },
+  "/news/a-python-conference-in-switzerland": {
+    "lang": "en"
+  },
+  "/news/cobal-eportfolio-open-source-schueler-portfolio": {
+    "description": "Das digitale Portfolio cobal.eportfolio für Lernende steht ab sofort unter einer Open-Source-Lizenz zur Verfügung."
+  },
+  "/news/job-full-stack-software-engineer-python": {
+    "lang": "en"
+  },
+  "/news/knowledge-management-portal-der-uno-ilo": {
+    "description": "Seantis unterstützt die Internationale Arbeitsorganisation ILO bei der Weiterentwicklung und beim Betrieb ihres Wissensportals."
+  },
+  "/news/langzeitverlauf-in-der-online-rheumadatenbank": {
+    "description": "Die Rheumadatenbank von SCQM zeigt, wie sich Krankheitsverlauf und Medikation über viele Jahre verändern."
+  },
+  "/news/medical-research-in-practice": {
+    "lang": "en"
+  },
+  "/news/more-reports-for-pilots": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-2708-monthly-flight-summary": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-2708-version-3-6-nvg-and-improved-outside-landings": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-api-for-developers": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-documents-upload": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-release-1-10": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-release-1-12": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-1-11": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-1-13": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-1-8": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-2-1": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-2-3": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-3-1-3": {
+    "lang": "en"
+  },
+  "/news/mycontrol-aero-version-3-4": {
+    "lang": "en"
+  },
+  "/news/nationwide-swiss-research-biobank-scqm": {
+    "lang": "en"
+  },
+  "/news/news": {
+    "title": "Meldung aus dem Archiv"
+  },
+  "/news/ocqms-screencast": {
+    "lang": "en"
+  },
+  "/news/version-1-9-of-mycontrol-aero": {
+    "lang": "en"
+  },
+  "/portrait/pgp-keys": {
+    "description": "Die öffentlichen PGP-Schlüssel von Fabian Reinhard und Tobias Reinhard zum Herunterladen."
+  },
+  "/portrait/seantis-ag": {
+    "description": "Firmenangaben zur Seantis AG in Luzern mit Sitz, Rechtsform, Unternehmenszweck, UID und Link zum Handelsregister.",
+    "title": "Firmenangaben und Handelsregister"
+  },
+  "/security": {
+    "lang": "en"
+  }
+}

@@ -12,8 +12,7 @@ body:
 ![Psaraas Sphinx
 Overview](Bildschirmfoto20110308um13.35.24.png)
 
-Die [SCQM-Rheumadatenbank](https://www.seantis.ch/portfolio/swiss-clinical-
-quality-management-in-rheumatic-diseases) umfasst hunderte von Fragen und
+Die [SCQM-Rheumadatenbank](../../success-stories/scqm/) umfasst hunderte von Fragen und
 damit Datenbankfelder. Um den Überblick über alle Felder sowie deren
 Bezeichnungen, Werte und Enumerationen zu behalten, erstellen wir die
 Dokumentation aller Felder mit Sphinx.

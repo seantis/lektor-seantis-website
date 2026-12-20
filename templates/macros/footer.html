@@ -1,0 +1,39 @@
+{% from "macros/sidebar.html" import contact_details %}
+{% from "macros/location.html" import office_address %}
+{% from "macros/images.html" import responsive_image %}
+
+{% macro render_footer() %}
+    <footer lang="de">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>{{ office_address() }}</p>
+                    {{ contact_details('info@seantis.ch', with_icons=true) }}
+                </div>
+                <nav aria-label="Cloud-Plattformen">
+                    <h2>Cloud-Plattformen</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    <a href="http://www.swissmadesoftware.org">
+                        {{ responsive_image('/static/img/swissmadesoftware.png', alt='Swiss made software', widths=(180, 360, 540), sizes='160px', id='swissmadesoftware') }}
+                    </a>
+                    <a href="https://www.berufsbildungplus.ch">
+                        {{ responsive_image('/static/img/vignette-sbfi.png', alt='Lehrbetrieb', widths=(80, 160, 240), sizes='76px') }}
+                    </a>
+                    <a href="{{ '/portrait/informationssicherheit-iso-27001/'|url }}">
+                        {{ responsive_image('/static/img/attesta-iso-label-EN-27001-white.png', alt='ISO/IEC 27001:2022', widths=(80, 160, 240), sizes='76px') }}
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–{{ None|dateformat('yyyy') }} Seantis AG</span>
+                <a href="{{ '/contact'|url }}">Kontakt und Anfahrt</a>
+                <a href="{{ '/datenschutzerklaerung'|url }}">Datenschutzerklärung</a>
+            </div>
+        </div>
+    </footer>
+{% endmacro %}

@@ -12,7 +12,7 @@ Giving physicians from different hospitals shared access to patient health recor
 ---
 body:
 
-![](dataaccess.png)
+![OCQMS lists the hospitals with access to a patient record and lets users select another hospital.](dataaccess.png)
 
 ### Permission Levels
 
