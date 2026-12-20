@@ -2,6 +2,7 @@
 {% block head %}
     {{ super() }}
     <link rel="stylesheet" href="{{ '/static/css/frontpage.css'|asseturl }}">
+    <script defer src="{{ '/static/js/customer-logos.js'|asseturl }}"></script>
 {% endblock %}
 
 {% macro feature_column() %}
@@ -197,182 +198,56 @@
                         <a href="{{ '/portrait'|url }}">Mehr erfahren &rarr;</a>
                     </div>
                 </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.usz.ch"><img src="{{ '/static/img/customers/usz.png'|url }}" alt="UniversitätsSpital Zürich"></a>
-                        </div>
+                <section class="customer-gallery" aria-label="Kundenlogos">
+                    <div class="customer-logos" id="customer-logos">
+                        <a href="http://www.pilatus-aircraft.com"><img src="{{ '/static/img/customers/pilatus.svg'|url }}" alt="Pilatus Aircraft"></a>
+                        <a href="http://www.usz.ch"><img src="{{ '/static/img/customers/usz.png'|url }}" alt="UniversitätsSpital Zürich"></a>
+                        <a href="http://www.zg.ch"><img src="{{ '/static/img/customers/zg.svg'|url }}" alt="Kanton Zug"></a>
+                        <a href="http://www.unibe.ch"><img src="{{ '/static/img/customers/universitaet-bern.svg'|url }}" alt="Universität Bern"></a>
+                        <a href="http://www.gl.ch"><img src="{{ '/static/img/customers/gl.svg'|url }}" alt="Kanton Glarus"></a>
+                        <a href="http://www.msd.ch"><img src="{{ '/static/img/customers/msd.svg'|url }}" alt="MSD"></a>
+                        <a href="http://www.concordia.ch"><img src="{{ '/static/img/customers/concordia.svg'|url }}" alt="Concordia"></a>
+                        <a href="https://www.hug.ch"><img src="{{ '/static/img/customers/hug.png'|url }}" alt="Hôpitaux Universitaires Genève"></a>
+                        <a href="http://www.lu.ch"><img src="{{ '/static/img/customers/lu.svg'|url }}" alt="Kanton Luzern"></a>
+                        <a href="http://www.chuv.ch"><img src="{{ '/static/img/customers/chuv.png'|url }}" alt="Centre hospitalier universitaire vaudois"></a>
+                        <a href="https://www.geistlich-pharma.com"><img src="{{ '/static/img/customers/geistlich-pharma.jpg'|url }}" alt="Geistlich Pharma"></a>
+                        <a href="http://www.sg.ch"><img src="{{ '/static/img/customers/sg.svg'|url }}" alt="Kanton St.Gallen"></a>
+                        <a href="http://www.ilo.org"><img src="{{ '/static/img/customers/ilo.png'|url }}" alt="International Labour Organization"></a>
+                        <a href="http://www.bs.ch"><img src="{{ '/static/img/customers/bs.png'|url }}" alt="Kanton Basel-Stadt"></a>
+                        <a href="http://www.mt.com"><img src="{{ '/static/img/customers/mt.svg'|url }}" alt="Mettler Toledo"></a>
+                        <a href="http://www.ebikon.ch"><img src="{{ '/static/img/customers/ebikon.png'|url }}" alt="Gemeinde Ebikon"></a>
+                        <a href="http://www.gr.ch"><img src="{{ '/static/img/customers/gr.svg'|url }}" alt="Kanton Graubünden"></a>
+                        <a href="http://www.projuventute.ch"><img src="{{ '/static/img/customers/pro-juventute.svg'|url }}" alt="Pro Juventute"></a>
+                        <a href="http://www.sh.ch"><img src="{{ '/static/img/customers/sh.svg'|url }}" alt="Kanton Schaffhausen"></a>
+                        <a href="http://www.scqm.ch"><img src="{{ '/static/img/customers/scqm.svg'|url }}" alt="Swiss Clinical Quality Management in Rheumatic Diseases"></a>
+                        <a href="http://www.ar.ch"><img src="{{ '/static/img/customers/ar.svg'|url }}" alt="Kanton Appenzell Ausserrhoden"></a>
+                        <a href="http://stadt.winterthur.ch"><img src="{{ '/static/img/customers/winterthur.svg'|url }}" alt="Stadt Winterthur"></a>
+                        <a href="http://www.ibdnet.ch"><img src="{{ '/static/img/customers/ibdnet.svg'|url }}" alt="IBDnet"></a>
+                        <a href="http://www.nokera.com"><img src="{{ '/static/img/customers/nokera.svg'|url }}" alt="NOKERA"></a>
+                        <a href="http://www.baar.ch"><img src="{{ '/static/img/customers/baar.png'|url }}" alt="Gemeinde Baar"></a>
+                        <a href="http://www.ai.ch"><img src="{{ '/static/img/customers/ai.svg'|url }}" alt="Kanton Appenzell Innerrhoden"></a>
+                        <a href="http://www.ssipm.ch"><img src="{{ '/static/img/customers/ssipm.png'|url }}" alt="SSIPM"></a>
+                        <a href="http://www.sz.ch"><img src="{{ '/static/img/customers/sz.svg'|url }}" alt="Kanton Schwyz"></a>
+                        <a href="https://www.baselland.ch"><img src="{{ '/static/img/customers/bl.svg'|url }}" alt="Kanton Basel-Landschaft"></a>
+                        <a href="http://www.duerrenaesch.ch"><img src="{{ '/static/img/customers/duerrenaesch.svg'|url }}" alt="Gemeinde Dürrenäsch"></a>
+                        <a href="http://www.ottenbach.ch"><img src="{{ '/static/img/customers/ottenbach.png'|url }}" alt="Gemeinde Ottenbach"></a>
+                        <a href="http://www.neuenkirch.ch"><img src="{{ '/static/img/customers/neuenkirch.svg'|url }}" alt="Gemeinde Neuenkirch"></a>
                     </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.chuv.ch"><img src="{{ '/static/img/customers/chuv.png'|url }}" alt="Centre hospitalier universitaire vaudois"></a>
-                        </div>
+                    <div class="customer-tools" hidden>
+                        <button type="button" aria-label="Vorherige Kundenlogos" aria-controls="customer-logos" data-step="-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+                        </button>
+                        <button type="button" aria-label="Nächste Kundenlogos" aria-controls="customer-logos" data-step="1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+                        </button>
+                        <span class="customer-position" aria-hidden="true">
+                            <span class="current"></span>
+                            <span class="customer-progress"></span>
+                            <span class="total"></span>
+                        </span>
+                        <span class="show-for-sr" role="status" aria-atomic="true"></span>
                     </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="https://www.hug.ch"><img src="{{ '/static/img/customers/hug.png'|url }}" alt="Hôpitaux Universitaires Gèneve"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.msd.ch"><img src="{{ '/static/img/customers/msd.svg'|url }}" alt="MSD"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.zg.ch"><img src="{{ '/static/img/customers/zg.svg'|url }}" alt="Kanton Zug"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.gr.ch"><img src="{{ '/static/img/customers/gr.svg'|url }}" alt="Kanton Graubünden"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.sg.ch"><img src="{{ '/static/img/customers/sg.svg'|url }}" alt="Kanton St.Gallen"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.sz.ch"><img src="{{ '/static/img/customers/sz.svg'|url }}" alt="Kanton Schwyz"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.lu.ch"><img src="{{ '/static/img/customers/lu.svg'|url }}" alt="Kanton Luzern"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ai.ch"><img src="{{ '/static/img/customers/ai.svg'|url }}" alt="Kanton Appenzell Innerrhoden"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.gl.ch"><img src="{{ '/static/img/customers/gl.svg'|url }}" alt="Kanton Glarus"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.sh.ch"><img src="{{ '/static/img/customers/sh.svg'|url }}" alt="Kanton Schaffhausen"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ar.ch"><img src="{{ '/static/img/customers/ar.svg'|url }}" alt="Kanton Appenzell Ausserrhoden"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.bs.ch"><img src="{{ '/static/img/customers/bs.png'|url }}" alt="Kanton Basel-Stadt"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="https://www.baselland.ch"><img src="{{ '/static/img/customers/bl.svg'|url }}" alt="Kanton Basel-Landschaft"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://stadt.winterthur.ch"><img src="{{ '/static/img/customers/winterthur.svg'|url }}" alt="Stadt Winterthur"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.baar.ch"><img src="{{ '/static/img/customers/baar.png'|url }}" alt="Gemeinde Baar"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="https://www.geistlich-pharma.com"><img src="{{ '/static/img/customers/geistlich-pharma.jpg'|url }}" alt="Geistlich Pharma"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ilo.org"><img src="{{ '/static/img/customers/ilo.png'|url }}" alt="International Labour Organization"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ottenbach.ch"><img src="{{ '/static/img/customers/ottenbach.png'|url }}" alt="Gemeinde Ottenbach"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.projuventute.ch"><img src="{{ '/static/img/customers/pro-juventute.svg'|url }}" alt="Pro Juventute"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.scqm.ch"><img src="{{ '/static/img/customers/scqm.svg'|url }}" alt="Swiss Clinical Quality Management in Rheumatic Diseases"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ibdnet.ch"><img src="{{ '/static/img/customers/ibdnet.svg'|url }}" alt="IBDnet"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.mt.com"><img src="{{ '/static/img/customers/mt.svg'|url }}" alt="Mettler Toledo"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ebikon.ch"><img src="{{ '/static/img/customers/ebikon.png'|url }}" alt="Gemeinde Ebikon"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.duerrenaesch.ch"><img src="{{ '/static/img/customers/duerrenaesch.svg'|url }}" alt="Gemeinde Dürrenäsch"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ssipm.ch"><img src="{{ '/static/img/customers/ssipm.png'|url }}" alt="SSIPM"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.neuenkirch.ch"><img src="{{ '/static/img/customers/neuenkirch.svg'|url }}" alt="Gemeinde Neuenkirch"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.unibe.ch"><img src="{{ '/static/img/customers/universitaet-bern.svg'|url }}" alt="Univesität Bern"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.concordia.ch"><img src="{{ '/static/img/customers/concordia.svg'|url }}" alt="Concordia"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.nokera.com"><img src="{{ '/static/img/customers/nokera.svg'|url }}" alt="NOKERA"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.pilatus-aircraft.com"><img src="{{ '/static/img/customers/pilatus.svg'|url }}" alt="Pilatus Aircraft"></a>
-                        </div>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
 
