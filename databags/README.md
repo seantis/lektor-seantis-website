@@ -26,3 +26,18 @@ The default language is German. The site uses English for paths ending in
 `-en`. Use `page_metadata.json` for exceptions by page path. Each entry
 can override `lang`, the browser `title` or the search engine `description`.
 These values leave the visible headline and lead unchanged.
+
+## Open Graph previews
+
+Use `og_title` and `og_description` in `page_metadata.json` to customise a
+shared link without changing its browser title or search description.
+
+Attach `og_image.jpg` or `og_image.png` to a page for a dedicated preview.
+Alternatively, set `og_image` to a site path such as `/careers/team.jpg`.
+This path takes priority. Add `og_image_alt` if the preview differs from
+the lead image. Otherwise, the lead image description is reused.
+
+Without a dedicated preview, Lektor uses the page's lead image. Previews
+keep their aspect ratio and are at most 1200 pixels wide. The office photo
+is used when the image is missing, smaller than 600 × 300 pixels, lacks a
+description or is in a format other than JPEG or PNG.

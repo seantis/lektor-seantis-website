@@ -5,7 +5,7 @@
 {% set meta = bag('page_metadata').get(this.path, {}) -%}
 {% set language = meta.lang or ('en' if this.path.endswith('-en') else 'de') -%}
 <!doctype html>
-<html class="no-js" lang="{{ language }}" dir="ltr" prefix="og: http://ogp.me/ns#">
+<html class="no-js" lang="{{ language }}" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
 
 <head>
     {%- block head %}

@@ -1,21 +1,61 @@
+{% macro preview_image(page, meta, language, article) -%}
+    {% set images = page.attachments.images -%}
+    {% set src = meta.og_image or images.get('og_image.jpg') or images.get('og_image.png') or images.get('og_image.jpeg') -%}
+    {% if not src and page.lead_image -%}
+        {% set src = images.get(page.lead_image) -%}
+    {% elif not src and article -%}
+        {% set src = images.first() -%}
+    {% endif -%}
+    {% set alt = meta.og_image_alt or page.image_alt or bag('image_descriptions').get(page.path) or page.frontpage_image_alt -%}
+    {% set image = image_variants(src, (1200,))|first if src and alt -%}
+    {% if not image or image.width < 600 or image.height < 300 -%}
+        {% set image = site.get('/').attachments.images.get('og_image.jpg') -%}
+        {% set alt = 'The Seantis team at work in the Lucerne office.' if language == 'en' else 'Das Seantis-Team bei der Arbeit im Büro in Luzern.' -%}
+    {% endif -%}
+    {% set format = 'png' if image.url_path.lower().endswith('.png') else 'jpeg' -%}
+    {# Re-encode old attachments whose file extension disagrees with the image data. #}
+    {% if src and src is not string and src.url_path == image.url_path and src.format != format -%}
+        {% set image = src.thumbnail(src.width, upscale=false) -%}
+    {% endif -%}
+    <meta property="og:image" content="{{ image|url(external=true)|replace(' ', '%20') }}">
+    <meta property="og:image:type" content="image/{{ format }}">
+    <meta property="og:image:width" content="{{ image.width }}">
+    <meta property="og:image:height" content="{{ image.height }}">
+    <meta property="og:image:alt" content="{{ alt }}">
+{%- endmacro %}
+
 {% macro metadata(page, meta, language) -%}
+    {% set url = page|url(external=true) -%}
     {% set title = meta.title or page.title or page.headline or page.parent.title -%}
-    {% set section = page.parent.title if page._model in ('blog-post', 'news-post', 'success-story') else '' -%}
+    {% set article = page._model in ('blog-post', 'news-post', 'success-story') -%}
+    {% set section = page.parent.title if article else '' -%}
     {% set number = page.page_num or 1 -%}
+    {% set og_title = meta.og_title or title -%}
     {% set intro = meta.description or page.description or page.body or page.headline or title -%}
     {% set description = intro|striptags|trim|truncate(165, false, '…', 0) -%}
     {% if number > 1 -%}
         {% set title = title ~ ' – Seite ' ~ number -%}
+        {% set og_title = og_title ~ ' – Seite ' ~ number -%}
         {% set description = description ~ ' Seite ' ~ number ~ '.' -%}
     {% endif -%}
     <title>{{ title }}{% if section %} | {{ section }}{% endif %}{% if language == 'en' %} (EN){% endif %} | Seantis AG</title>
     <meta name="description" content="{{ description }}">
-    <meta property="og:description" content="{{ description }}">
-    {% if page._model == 'frontpage' %}<meta property="og:title" content="{{ title }} | Seantis AG">{% endif %}
-    {% if page.path in ('/404.html', '/search') or not page.is_discoverable %}
-        <meta name="robots" content="noindex">
-    {% else %}
-        <link rel="canonical" href="{{ page|url(external=true) }}">
-    {% endif %}
-    {{ open_graph.render_tags(page) }}
+    {% if page.path in ('/404.html', '/search') or not page.is_discoverable -%}
+    <meta name="robots" content="noindex">
+    {% else -%}
+    <link rel="canonical" href="{{ url }}">
+    {% endif -%}
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="{{ 'en_GB' if language == 'en' else 'de_CH' }}">
+    <meta property="og:type" content="{{ 'article' if article else 'website' }}">
+    <meta property="og:url" content="{{ url }}">
+    <meta property="og:title" content="{{ og_title }}">
+    <meta property="og:description" content="{{ meta.og_description or description }}">
+    {{ preview_image(page, meta, language, article) }}
+    {%- if article %}
+    <meta property="article:section" content="{{ section }}">
+    {%- if page.pub_date %}
+    <meta property="article:published_time" content="{{ page.pub_date.isoformat() }}">
+    {%- endif %}
+    {%- endif %}
 {%- endmacro %}

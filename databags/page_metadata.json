@@ -1,9 +1,13 @@
 {
   "/": {
+    "og_title": "Seantis AG – Webapplikationen aus Luzern",
     "description": "Seantis entwickelt in Luzern Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung und die Aviatik."
   },
   "/404.html": {
     "title": "Seite nicht gefunden (404)"
+  },
+  "/blog": {
+    "og_title": "Seantis-Blog zu Softwareentwicklung und Betrieb"
   },
   "/blog/archetypes-annotationstorage-and-image-scaling": {
     "lang": "en"
@@ -63,7 +67,8 @@
     "lang": "en"
   },
   "/blog/pdf-view-in-plone-with-z3c-rml-1": {
-    "lang": "en"
+    "lang": "en",
+    "og_description": "How to add a PDF view to a Plone site with z3c.rml, from configuring the package to rendering a PDF from a template."
   },
   "/blog/plone3-buildout": {
     "lang": "en"
@@ -98,8 +103,19 @@
   "/blog/webcronmon-web-monitor": {
     "lang": "en"
   },
+  "/careers": {
+    "og_title": "Arbeiten bei Seantis in Luzern",
+    "og_image": "/careers/team.jpg",
+    "og_image_alt": "Zwei Teammitglieder von Seantis bei einer Besprechung."
+  },
+  "/contact": {
+    "og_title": "Kontakt und Anfahrt zur Seantis AG in Luzern"
+  },
   "/datenschutzerklaerung": {
     "description": "Wie Seantis Personendaten bearbeitet und an wen Sie sich mit Fragen zum Datenschutz wenden können."
+  },
+  "/news": {
+    "og_title": "Neuigkeiten von Seantis"
   },
   "/news/5-years-mycontrol-aero-50-discount-for-all-pilots": {
     "lang": "en"
@@ -109,6 +125,9 @@
   },
   "/news/cobal-eportfolio-open-source-schueler-portfolio": {
     "description": "Das digitale Portfolio cobal.eportfolio für Lernende steht ab sofort unter einer Open-Source-Lizenz zur Verfügung."
+  },
+  "/news/covid19-impfstudie": {
+    "og_image_alt": "Zwei Smartphones zeigen den COVID-19-Fragebogen und die Startseite von mySCQM."
   },
   "/news/job-full-stack-software-engineer-python": {
     "lang": "en"
@@ -176,6 +195,9 @@
   "/news/version-1-9-of-mycontrol-aero": {
     "lang": "en"
   },
+  "/portrait": {
+    "og_title": "Über Seantis – unser Team und unsere Arbeitsweise"
+  },
   "/portrait/pgp-keys": {
     "description": "Die öffentlichen PGP-Schlüssel von Fabian Reinhard und Tobias Reinhard zum Herunterladen."
   },
@@ -183,7 +205,30 @@
     "description": "Firmenangaben zur Seantis AG in Luzern mit Sitz, Rechtsform, Unternehmenszweck, UID und Link zum Handelsregister.",
     "title": "Firmenangaben und Handelsregister"
   },
+  "/riskmatrix": {
+    "og_title": "Risiken erfassen und bewerten mit RiskMatrix",
+    "og_image": "/static/img/riskmatrix.png",
+    "og_image_alt": "Vier Bildschirmansichten zeigen, wie RiskMatrix aus erfassten Risiken und Bewertungen eine farbige Matrix erstellt."
+  },
   "/security": {
     "lang": "en"
+  },
+  "/services": {
+    "og_title": "Betrieb, Wartung und Support für Softwarelösungen",
+    "og_description": "Seantis überwacht Server und Anwendungen, sichert Ihre Daten und kümmert sich bei Störungen um die Wiederherstellung."
+  },
+  "/startup": {
+    "og_title": "Von der Geschäftsidee zum Prototyp mit Seantis",
+    "og_image": "/static/img/meeting.jpg",
+    "og_image_alt": "Zwei Teammitglieder bei einer Besprechung."
+  },
+  "/success-stories": {
+    "og_title": "Softwareprojekte von Seantis und unseren Kunden"
+  },
+  "/success-stories/aircraft-configurator-pilatus": {
+    "og_image_alt": "Der Pilatus-Konfigurator zeigt die Avionikpakete und das Cockpit des PC-24."
+  },
+  "/success-stories/digitale-kursverwaltung": {
+    "og_image": "/success-stories/digitale-kursverwaltung/og_fsi-png.png"
   }
 }
