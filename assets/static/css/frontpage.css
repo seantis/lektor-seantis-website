@@ -67,8 +67,7 @@
     margin: 0;
 }
 
-.feature h2 span,
-.section-intro h1 span {
+.feature h2 span {
     display: block;
     font-weight: 300;
 }
@@ -243,7 +242,7 @@
 }
 
 .section-intro h1 span {
-    color: var(--blue);
+    display: block;
 }
 
 .section-intro > div + div {
