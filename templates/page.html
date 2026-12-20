@@ -5,8 +5,8 @@
     {% set panel = bag('page_sidebars').get(this.path) %}
     <main class="main-content">
         <div class="grid-container{% if panel %} sidebar-layout{% endif %}">
-            {% set image = this.attachments.images.first() %}
-            {% if image and image.path.endswith('mood.jpg') %}
+            {% set image = this.attachments.images.get(this.lead_image) %}
+            {% if image %}
                 {{ render_figure(image, alt=this.image_alt or bag('image_descriptions').get(this.path, '')) }}
             {% endif %}
             {% if panel and panel.topics %}
