@@ -1,6 +1,7 @@
-{% extends "layout.html" %}
+{% extends "sidebar-layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/page_content.html" import render_contact, render_figure %}
+{% from "macros/page_content.html" import render_figure %}
+{% from "macros/sidebar.html" import render_contact %}
 {% block intro_action %}
     <a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} Unsere Methodik</a>
 {% endblock %}
@@ -11,12 +12,15 @@
                 <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
             </div>
 
-            <div class="page-text" id="open-positions">
-                <h2>Spontanbewerbung</h2>
-                <p>Gerne kannst du deine Spontanbewerbung an <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a> senden.</p>
-                <h2>Agiles Mindset - Open Source Toolset</h2>
-                <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
+            <div class="sidebar-layout">
+                <div class="page-text" id="open-positions">
+                    <h2>Spontanbewerbung</h2>
+                    <p>Gerne kannst du deine Spontanbewerbung an <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a> senden.</p>
+                    <h2>Agiles Mindset - Open Source Toolset</h2>
+                    <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
+                    <p><a href="{{ '/portrait/agile-softwareentwicklung/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
+                </div>
+                {{ render_contact('Managing Partner', this.title, informal=true) }}
             </div>
 
             {% set positions = site.query('/news').filter(F.tags.contains('job')).include_hidden(false).all() %}
@@ -34,8 +38,6 @@
                     {% endfor %}
                 </div>
             {% endif %}
-
-            {{ render_contact('Managing Partner') }}
             <div class="page-text">
                 <p><i>Wir arbeiten nicht mit Personalvermittlern zusammen. Unerbetene Angebote und Zusendungen von Personalvermittlern werden ungelesen gelöscht.</i></p>
             </div>

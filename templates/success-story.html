@@ -1,14 +1,9 @@
-{% extends "layout.html" %}
+{% extends "sidebar-layout.html" %}
 {% from "macros/icons.html" import icon %}
 {% from "macros/page_content.html" import render_figure %}
 
-{% block head %}
-    {{ super() }}
-    <link rel="stylesheet" href="{{ '/static/css/success-story.css'|asseturl }}">
-{% endblock %}
-
 {% block content %}
-    <main id="projekt" class="grid-container main-content project-layout">
+    <main id="projekt" class="grid-container main-content sidebar-layout">
         {% set image = this.attachments.images.first() %}
         {% if image %}
             {{ render_figure(image, caption=this.image_caption) }}
@@ -16,7 +11,7 @@
 
         {% set links = project_links(this) %}
         {% if this.customer or this.technology or links %}
-            <aside class="project-panel" aria-label="Projektinformationen">
+            <aside class="side-panel project-panel" aria-label="Projektinformationen">
                 {% for label, value in [('Kunde', this.customer), ('Technologie', this.technology)] %}
                     {% if value %}
                         <section>

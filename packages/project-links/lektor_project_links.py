@@ -41,8 +41,37 @@ def project_links(story):
     return links
 
 
+def related_posts(post):
+    """Show up to three articles in editorial order from shared topics."""
+    topics = post.pad.databags.get_bag("post_topics") or {}
+    # Older articles have separate German and English (-en) records.
+    seen = {post.path.removesuffix("-en")}
+    related = []
+    for paths in topics.values():
+        if post.path not in paths:
+            continue
+        for path in paths:
+            key = path.removesuffix("-en")
+            if key in seen:
+                continue
+            article = post.pad.get(path, alt=post.alt)
+            if (
+                article is None
+                or not article.is_discoverable
+                or article["_model"] not in ("news-post", "blog-post")
+                or not (article["title"] or "").strip()
+            ):
+                continue
+            seen.add(key)
+            related.append(article)
+            if len(related) == 3:
+                return related
+    return related
+
+
 class ProjectLinksPlugin(Plugin):
     name = "Project links"
 
     def on_setup_env(self, **extra):
         self.env.jinja_env.globals["project_links"] = project_links
+        self.env.jinja_env.globals["related_posts"] = related_posts

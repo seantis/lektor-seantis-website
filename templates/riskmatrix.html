@@ -1,6 +1,7 @@
-{% extends "layout.html" %}
+{% extends "sidebar-layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/page_content.html" import render_contact, render_figure %}
+{% from "macros/page_content.html" import render_figure %}
+{% from "macros/sidebar.html" import render_contact %}
 {% block intro_action %}
     <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
 {% endblock %}
@@ -11,10 +12,13 @@
                 <img src="{{ '/static/img/riskmatrix.jpg'|asseturl }}" width="1440" height="520" alt="">
             </div>
 
-            <div class="page-text">
-                <h2>Lean Risk Management</h2>
-                <p>Cyber-Risiken sind zu einem der primären operativen Risiken mit potenziell existenzbedrohenden Schäden geworden. Da Cyber-Risiken den Fortbestand des Unternehmens gefährden können, sind die Geschäftsleitung und der Verwaltungsrat gesetzlich verpflichtet, sich mit dem Thema zu beschäftigen.</p>
-                <p><strong>RiskMatrix unterstützt die Prozesse der Identifikation, Bewertung und Steuerung von Risiken mit einem intuitiven digitalen Tool.</strong></p>
+            <div class="sidebar-layout">
+                <div class="page-text">
+                    <h2>Lean Risk Management</h2>
+                    <p>Cyber-Risiken sind zu einem der primären operativen Risiken mit potenziell existenzbedrohenden Schäden geworden. Da Cyber-Risiken den Fortbestand des Unternehmens gefährden können, sind die Geschäftsleitung und der Verwaltungsrat gesetzlich verpflichtet, sich mit dem Thema zu beschäftigen.</p>
+                    <p><strong>RiskMatrix unterstützt die Prozesse der Identifikation, Bewertung und Steuerung von Risiken mit einem intuitiven digitalen Tool.</strong></p>
+                </div>
+                {{ render_contact('Solution Architect', this.title) }}
             </div>
 
             {{ render_figure('/static/img/riskmatrix.png', alt='RiskMatrix', wide=true) }}
@@ -33,8 +37,6 @@
                     <p>Überwachung der Risken mit Erinnerungen gemäss den Anforderungen eines Unternehmens.</p>
                 </div>
             </div>
-
-            {{ render_contact('Solution Architect') }}
         </div>
     </main>
 {% endblock %}

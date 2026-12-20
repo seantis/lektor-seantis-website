@@ -1,6 +1,7 @@
-{% extends "layout.html" %}
+{% extends "sidebar-layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/page_content.html" import render_contact, render_figure %}
+{% from "macros/page_content.html" import render_figure %}
+{% from "macros/sidebar.html" import render_contact %}
 {% block intro_action %}
     <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
 {% endblock %}
@@ -11,11 +12,14 @@
                 <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
             </div>
 
-            <div class="page-text">
-                <h2>Geschäftsidee als Hypothese</h2>
-                <p>Alles beginnt mit einer Idee. Die Idee für dein Startup ist eine Hypothese. Du vermutest, dass die Welt auf genau deine Geschäftsidee gewartet hat. Das ist - ganz ehrlich -  eine gewagte Behauptung. Ist deine Hypothese richtig oder falsch? Dies kannst du erst beurteilen, wenn du deine Idee getestet hast.</p>
-                <h2>Experimentieren in iterativen Zyklen</h2>
-                <p>Mit der Methode des «Lean Startup» kannst du testen, wie gut deine Geschäftsidee wirklich ist. Es braucht dazu keine jahrelange Planung. Stattdessen werden so früh wie nur möglich kundenseitiges Feedbacks abgeholt. Die gewonnenen Erkenntnisse fliessen in den nächsten iterativen Zyklus ein. So wird dein Geschäftsmodell stetig verbessert und validiert. Gemeinsam finden wir es heraus.</p>
+            <div class="sidebar-layout">
+                <div class="page-text">
+                    <h2>Geschäftsidee als Hypothese</h2>
+                    <p>Alles beginnt mit einer Idee. Die Idee für dein Startup ist eine Hypothese. Du vermutest, dass die Welt auf genau deine Geschäftsidee gewartet hat. Das ist - ganz ehrlich -  eine gewagte Behauptung. Ist deine Hypothese richtig oder falsch? Dies kannst du erst beurteilen, wenn du deine Idee getestet hast.</p>
+                    <h2>Experimentieren in iterativen Zyklen</h2>
+                    <p>Mit der Methode des «Lean Startup» kannst du testen, wie gut deine Geschäftsidee wirklich ist. Es braucht dazu keine jahrelange Planung. Stattdessen werden so früh wie nur möglich kundenseitiges Feedbacks abgeholt. Die gewonnenen Erkenntnisse fliessen in den nächsten iterativen Zyklus ein. So wird dein Geschäftsmodell stetig verbessert und validiert. Gemeinsam finden wir es heraus.</p>
+                </div>
+                {{ render_contact('Solution Architect', this.title, informal=true) }}
             </div>
 
             {{ render_figure('/static/img/sketches.png', alt='Gartner Lean Agile', wide=true) }}
@@ -54,8 +58,6 @@
                     <li>Kosten: CHF 37'500</li>
                 </ul>
             </div>
-
-            {{ render_contact('Solution Architect') }}
         </div>
 
         <div id="award">

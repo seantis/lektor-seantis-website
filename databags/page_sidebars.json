@@ -1,0 +1,41 @@
+{
+  "/services": {
+    "question": "Fragen zum Betrieb?",
+    "topics": {
+      "server-management": "Server und Monitoring",
+      "backups": "Backups und Wiederherstellung",
+      "sla": "Service Level Agreement",
+      "iso": "ISO-Zertifizierung"
+    }
+  },
+  "/softwareentwicklung": {
+    "role": "Solution Architect"
+  },
+  "/portrait/agile-softwareentwicklung": {
+    "question": "Fragen zu unserer Arbeitsweise?",
+    "topics": {
+      "vorgehensmodell": "Agile Methoden",
+      "software-stack": "Software Stack und DevOps",
+      "open-source": "Open Source",
+      "arbeitsumfeld": "Arbeitsumfeld",
+      "literatur": "Empfohlene Literatur"
+    }
+  },
+  "/portrait/informationssicherheit-iso-27001": {
+    "question": "Fragen zur Zertifizierung?",
+    "topics": {
+      "iso-27001": "Was ist ISO 27001?",
+      "nutzen": "Nutzen der Zertifizierung",
+      "grenzen": "Grenzen der Zertifizierung",
+      "ziele": "Unsere Sicherheitsziele"
+    }
+  },
+  "/portrait/open-mind-open-source": {
+    "question": "Fragen zu Open Source?",
+    "topics": {
+      "freie-software": "Was ist freie Software?",
+      "github": "Unsere Projekte auf GitHub",
+      "technologien": "Eingesetzte Technologien"
+    }
+  }
+}

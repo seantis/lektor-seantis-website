@@ -460,7 +460,6 @@ p img {
 }
 
 .page-text > h2,
-.direct-contact h2,
 .team > h2 {
     font-size: clamp(1.6rem, 2.6vw, 2rem);
     margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
@@ -510,18 +509,8 @@ p img {
     font-size: inherit;
 }
 
-.page-sections > .page-figure,
-.direct-contact .dotted,
-.direct-contact img.full {
+.page-sections > .page-figure {
     margin-block: 0;
-}
-
-.direct-contact h3 {
-    margin-top: 0;
-}
-
-.direct-contact .dotted {
-    padding-block: 1rem;
 }
 
 .subnavigation {
@@ -747,16 +736,6 @@ article .h2,
 }
 
 @media screen and (max-width: 39.9375em) {
-    .direct-contact .grid-x {
-        display: block;
-        margin-inline: 0;
-    }
-
-    .direct-contact .cell {
-        width: auto;
-        margin-inline: 0;
-    }
-
     p {font-size: inherit;}
     .main-content ul, .main-content ol {font-size: inherit;}
     .bosw {

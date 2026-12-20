@@ -1,0 +1,240 @@
+.side-panel {
+    --panel-padding: clamp(1.4rem, 2.3vw, 2rem);
+    max-width: var(--page-text-width);
+    padding: var(--panel-padding);
+    background: var(--panel-blue);
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.side-panel h2 {
+    margin: 0 0 1rem;
+    font-size: .81rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: .095em;
+    text-transform: uppercase;
+}
+
+.side-panel a {
+    color: var(--sky);
+    font-weight: 500;
+}
+
+.side-panel a:is(:hover, :focus-visible) {
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.side-panel h3 {
+    margin: 0;
+    font-size: clamp(1.48rem, 2vw, 1.7rem);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+}
+
+.side-panel address {
+    margin: .8rem 0 0;
+    display: grid;
+    gap: .45rem;
+    font-size: 1.125rem;
+    font-style: normal;
+    line-height: 1.4;
+}
+
+.side-panel address a {
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Topic navigation and related articles */
+.topic-panel nav a,
+.related-panel a {
+    display: flex;
+    justify-content: space-between;
+    gap: .8rem;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+}
+
+.topic-panel nav a + a {
+    margin-top: .95rem;
+}
+
+.side-panel .lucide {
+    margin-top: .15rem;
+}
+
+.topic-panel .lucide {
+    transform: rotate(90deg);
+}
+
+.sidebar-layout h3[id] {
+    scroll-margin-top: 1rem;
+}
+
+.topic-contact,
+.related-panel a + a {
+    border-top: 1px solid rgba(255, 255, 255, .3);
+    padding-top: 1.45rem;
+    margin-top: 1.6rem;
+}
+
+.topic-contact h3 {
+    font-size: 1.45rem;
+}
+
+/* Personal contact */
+.person-panel {
+    padding: 0;
+}
+
+.person-panel img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.person-panel > div {
+    padding: var(--panel-padding);
+}
+
+.person-panel h2 {
+    margin-bottom: .7rem;
+}
+
+.person-panel p {
+    margin: .25rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.42;
+}
+
+.person-panel address {
+    border-top: 1px solid rgba(255, 255, 255, .3);
+    padding-top: 1.15rem;
+    margin-top: 1.1rem;
+}
+
+/* Project information */
+.project-panel section + section {
+    border-top: 1px solid rgba(255, 255, 255, .3);
+    margin-top: 1.35rem;
+    padding-top: 1.35rem;
+}
+
+.project-panel h2 {
+    margin-bottom: .5rem;
+}
+
+.project-panel p {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.42;
+}
+
+.project-links {
+    display: grid;
+    gap: .875rem;
+    margin: 0;
+    padding-top: .1rem;
+}
+
+.project-panel .project-links li::before {
+    content: none;
+}
+
+.project-links a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+
+.project-links svg {
+    margin: .16rem .25rem 0 0;
+    transform: rotate(-45deg);
+}
+
+@media screen and (max-width: 39.9375em) {
+    .topic-panel nav a + a {
+        margin-top: .7rem;
+    }
+
+    .topic-contact {
+        margin-top: 1.3rem;
+        padding-top: 1.25rem;
+    }
+
+    .side-panel address {
+        font-size: 1.05rem;
+    }
+}
+
+@media screen and (min-width: 40em) and (max-width: 69.999em) {
+    .topic-panel,
+    .person-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    .topic-panel {
+        gap: 1.5rem;
+    }
+
+    .topic-contact {
+        margin: 0;
+        padding: 1rem 0 1rem 1.5rem;
+        border-top: 0;
+        border-left: 1px solid rgba(255, 255, 255, .3);
+    }
+
+    .person-panel > div {
+        padding: .75rem 1.25rem;
+    }
+
+    .person-panel h2 {
+        margin-bottom: .4rem;
+    }
+
+    .person-panel address {
+        margin-top: .5rem;
+        padding-top: .5rem;
+        gap: .25rem;
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 69.999em) {
+    .side-panel + .page-text,
+    .page-text:not(.page-figure) + .side-panel {
+        margin-top: clamp(2rem, 4vw, 3rem);
+    }
+}
+
+@media screen and (min-width: 70em) {
+    .sidebar-layout {
+        display: grid;
+        grid-template-columns: var(--page-text-width) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: clamp(2.5rem, 20vw - 11.5rem, 3.5rem);
+        align-items: start;
+    }
+
+    .sidebar-layout > .page-text {
+        grid-column: 1;
+    }
+
+    .sidebar-layout > .side-panel {
+        grid-column: 2;
+        grid-row: 1 / -1;
+    }
+
+    .sidebar-layout:has(> .page-figure) > .side-panel {
+        margin-top: clamp(1rem, 2vw, 1.5rem);
+    }
+}

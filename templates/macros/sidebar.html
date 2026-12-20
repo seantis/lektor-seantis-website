@@ -1,0 +1,47 @@
+{% from "macros/icons.html" import icon %}
+
+{% macro contact_details(email, title) %}
+    <address>
+        <a href="mailto:{{ email }}?subject={{ ('Anfrage – ' ~ title)|urlencode }}">{{ email }}</a>
+        <a href="tel:+41415112250">+41 41 511 22 50</a>
+    </address>
+{% endmacro %}
+
+{% macro render_topics(panel, title) %}
+    <aside class="side-panel topic-panel" aria-label="Themen und Kontakt">
+        <nav aria-labelledby="topics-title">
+            <h2 id="topics-title">Auf dieser Seite</h2>
+            {% for anchor, label in panel.topics.items() %}
+                <a href="#{{ anchor }}"><span>{{ label }}</span>{{ icon('arrow-right') }}</a>
+            {% endfor %}
+        </nav>
+        <div class="topic-contact">
+            <h3>{{ panel.question }}</h3>
+            {{ contact_details('info@seantis.ch', title) }}
+        </div>
+    </aside>
+{% endmacro %}
+
+{% macro render_contact(role, title, informal=false) %}
+    <aside class="side-panel person-panel" aria-labelledby="contact-title">
+        <img src="{{ '/static/img/team/Fabian-Reinhard.jpg'|url }}" alt="" width="720" height="405">
+        <div>
+            <h2 id="contact-title">{{ 'Dein' if informal else 'Ihr' }} Ansprechpartner</h2>
+            <h3>Fabian Reinhard</h3>
+            <p>{{ role }}</p>
+            {{ contact_details('fabian.reinhard@seantis.ch', title) }}
+        </div>
+    </aside>
+{% endmacro %}
+
+{% macro render_related(posts) %}
+    <nav class="side-panel related-panel" aria-labelledby="related-title">
+        <h2 id="related-title">Zum Thema</h2>
+        {% for post in posts %}
+            <a href="{{ post|url }}">
+                <span>{{ post.title }}</span>
+                {{ icon('arrow-right') }}
+            </a>
+        {% endfor %}
+    </nav>
+{% endmacro %}

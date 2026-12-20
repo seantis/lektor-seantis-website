@@ -4,20 +4,20 @@ description: Mit Open Source verbinden wir mehr als einfach "Gratis-Software". D
 ---
 body:
 
-### «Redefreiheit und nicht Freibier»
+<h3 id="freie-software" tabindex="-1">«Redefreiheit und nicht Freibier»</h3>
 
 > «*Freie Software* ist Software, die die Freiheit und Gemeinschaft der Nutzer respektiert. Ganz allgemein bedeutet das, dass **Nutzer die Freiheit haben Software auszuführen, zu kopieren, zu verbreiten, zu untersuchen, zu ändern und zu verbessern**. *Freie Software* ist daher eine Frage der Freiheit, nicht des Preises. Um das Konzept zu verstehen sollte man an *frei* wie in *Redefreiheit* denken, nicht wie in *Freibier*.»
 >
 > https://www.gnu.org/philosophy/free-sw.html
 
-### Repositories auf Github
+<h3 id="github" tabindex="-1">Repositories auf Github</h3>
 
 Wir hosten folgende und viele andere Open Source Projekte auf GitHub: 
 
 - **https://github.com/seantis**
 - **https://github.com/onegov**
 
-### Auswahl Open Source Software
+<h3 id="technologien" tabindex="-1">Auswahl Open Source Software</h3>
 
 Eine sehr selektive Auswahl aus den von uns eingesetzten Open Source Technologien. Wir verwenden sehr viel mehr Open Source Software als hier exemplarisch aufgelistet:
 

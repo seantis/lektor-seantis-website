@@ -1,0 +1,551 @@
+{
+  "Elektronische Siegel und Signaturen": [
+    "/blog/nachvollziehbarkeit-planauflage",
+    "/news/elektronische-siegel",
+    "/blog/digitale-signatur-onegov-cloud",
+    "/news/swisscom-seantis-partnerschaft"
+  ],
+  "Kommunale Websites und Informationsarchitektur": [
+    "/blog/workshop-informationsarchitektur",
+    "/news/onegov-award-meggen",
+    "/news/stadt-wil",
+    "/blog/intelligente-volltextsuche-onegov-cloud",
+    "/news/gemeinde-lauerz",
+    "/news/rueti-zh-in-der-onegov-cloud",
+    "/news/neuer-internetauftritt-der-gemeinde-risch",
+    "/news/ebikon-praesentiert-sich-mit-neuer-webplattform"
+  ],
+  "Open Source in der Verwaltung": [
+    "/blog/open-source-digitale-souveraenitaet",
+    "/blog/open-source-oeffentliche-verwaltung",
+    "/news/open-source-gemeindeverwaltung",
+    "/blog/warum-open-source-software-besser-ist",
+    "/blog/open-source-fuer-genfer-schulen",
+    "/blog/news_item-2010-06-22-3734561017"
+  ],
+  "Öffentliche Schnittstellen": [
+    "/news/open-data-api",
+    "/news/gever-admin-digital",
+    "/blog/open-data-wahlen-abstimmungen",
+    "/blog/strukturierte-daten-verzeichnisse",
+    "/blog/historisiertes-gemeindeverzeichnis-der-schweiz-als-json",
+    "/blog/vom-201esemantic-web201c-zum-201eweb-of-data201c"
+  ],
+  "Cybersecurity und Risikomanagement": [
+    "/blog/cyber-security-best-practice",
+    "/blog/cyber-security-strategy",
+    "/blog/wir-proben-den-ernstfall-ransomware",
+    "/blog/cybersecurity-resilienz-resignation",
+    "/blog/nzz-hackback"
+  ],
+  "Schwachstellen und Sicherheitsprüfungen": [
+    "/blog/vulnerability-disclosure-policy",
+    "/blog/white-hat-hacker-penetration-testing",
+    "/blog/cybersecurity-resilienz-resignation",
+    "/blog/intrusion-prevention-potentielle-einbrecher-automatisch-aussperren"
+  ],
+  "Informationssicherheit und Betrieb": [
+    "/news/iso-27001-2022",
+    "/news/informationssicherheit-iso-27001",
+    "/blog/infrastructure-as-code",
+    "/blog/wir-proben-den-ernstfall-ransomware"
+  ],
+  "Patienten-Apps": [
+    "/news/patienten-app",
+    "/news/patienten-app-kinderrheuma",
+    "/news/swiss-quality-award",
+    "/news/idialog-monthly-msd-merck-app",
+    "/news/online-patienteneingabe-mit-ipad",
+    "/news/scqm-online-neues-patient-interface"
+  ],
+  "Rheumatologische Bildgebung": [
+    "/news/deeplearning-xray-webservice",
+    "/news/deep-learning-rheumatologie",
+    "/news/scqm-online-datenbank-mit-webscoring",
+    "/news/pacs-server-fuer-roentgendatenbank"
+  ],
+  "Covid-19-Studien bei Rheuma": [
+    "/news/covid19-impfstudie",
+    "/news/mrna-covid-19",
+    "/news/covid19-antibodies",
+    "/news/covid-19"
+  ],
+  "Rheumaforschung": [
+    "/blog/data-driven-analysis-in-der-rheumaforschung",
+    "/news/deep-learning-rheumatologie",
+    "/news/forschungsdatenbank-juvenile-arthritis",
+    "/news/neues-forschungsprojekt-in-der-scqm-datenbank",
+    "/blog/referat-bechterew-symposium",
+    "/news/arthritis-check-up-snf-studie-zur-frueherkennung-der-rheumatoiden-arthritis"
+  ],
+  "Gesundheitsdaten und Schnittstellen (EN)": [
+    "/blog/fhir-digital-transformation",
+    "/blog/system-integration-via-apis",
+    "/blog/health-service-bus",
+    "/blog/shared-access-to-medical-records"
+  ],
+  "Forschungsdaten (EN)": [
+    "/blog/research-data-pipeline",
+    "/blog/research-data-repository",
+    "/blog/git-for-reproducibility-in-scientific-research",
+    "/news/medical-research-in-practice",
+    "/news/nationwide-swiss-research-biobank-scqm"
+  ],
+  "Klinisches Datenmanagement (EN)": [
+    "/blog/clinical-data-management-in-ocqms",
+    "/blog/realtime-benchmarking-for-medical-data",
+    "/blog/shared-access-to-medical-records",
+    "/blog/smart-medical-terms-control",
+    "/blog/clinical-activity-stream",
+    "/blog/ocqms-medical-reports",
+    "/blog/ocqms-context-menu-history-of-changes"
+  ],
+  "Medikamentendokumentation (EN)": [
+    "/blog/medication-timeline",
+    "/blog/ocqms-medications-form",
+    "/blog/designing-a-medication-form",
+    "/blog/smart-medical-terms-control"
+  ],
+  "Digitale Nachhaltigkeit": [
+    "/news/sponsoring-dinacon-2022",
+    "/news/sponsoring-dinacon-2018",
+    "/news/dinacon-awards",
+    "/blog/open-source-digitale-souveraenitaet"
+  ],
+  "Open Data und Verwaltung": [
+    "/news/open-data-api",
+    "/blog/open-data-wahlen-abstimmungen",
+    "/blog/publikationsportal-wahlen-open-source",
+    "/news/open-data-conference"
+  ],
+  "Wahl- und Abstimmungsresultate": [
+    "/blog/publikationsportal-wahlen-open-source",
+    "/news/wahlen-abstimmungen-st-gallen",
+    "/news/online-portal-fuer-wahl-und-abstimmungsresultate",
+    "/blog/open-data-wahlen-abstimmungen",
+    "/blog/eVoting"
+  ],
+  "Feriennet": [
+    "/blog/wundersamer-zuteilungsalgorithmus",
+    "/blog/stable-marriage",
+    "/news/pro-juventute-feriennet-best-of-swiss-web",
+    "/news/onegov-award"
+  ],
+  "OneGov und E-Government": [
+    "/blog/onegov-cloud-government-as-a-platform",
+    "/news/onegov-cloud-e-government-fuer-gemeinden",
+    "/blog/online-gemeindeschalter-saas",
+    "/news/onegov-ch-lanciert-e-government-cloud-fuer-gemeinden",
+    "/blog/artikel-ueber-die-onegov-box-in-der-egov-praesenz-2-2012",
+    "/news/innnovation-e-government-schweiz"
+  ],
+  "Online-Gemeindeschalter": [
+    "/blog/service-ticketing-system-fuer-gemeinden",
+    "/blog/formulare-mit-formcode",
+    "/blog/strukturierte-daten-verzeichnisse",
+    "/blog/online-gemeindeschalter-saas",
+    "/news/onegov-box-personenverzeichnis",
+    "/news/online-reservationssystem",
+    "/news/veranstaltungskalender-kanton-zug",
+    "/news/familienergaenzende-kinderbetreuung-im-kanton-zug"
+  ],
+  "Ausgezeichnete Webplattformen": [
+    "/news/onegov-award-meggen",
+    "/news/pro-juventute-feriennet-best-of-swiss-web",
+    "/news/onegov-cloud-gewinnt-einen-best-of-swiss-web",
+    "/news/onegov-award",
+    "/news/dinacon-awards"
+  ],
+  "Darmkrebsforschung": [
+    "/blog/dem-darmkrebs-auf-der-spur",
+    "/news/swiss-epigenetic-crc-cohort-study",
+    "/blog/uebersichtliches-formular-fuer-die-familienanamnese"
+  ],
+  "Medizinische Datenbanken": [
+    "/blog/eav-als-datenmodell-fuer-medizinische-daten",
+    "/news/ocqms-real-life-data-in-real-time",
+    "/news/diagnosespezifische-module",
+    "/news/ocqms-klinische-dokumentation",
+    "/news/ocqms-screencast",
+    "/blog/ocqms-open-clinical-quality-management-system",
+    "/blog/ocqm-open-clinical-quality-management",
+    "/news/swiss-tsc-network",
+    "/news/201efit-for-work201c-online-tool-wocado"
+  ],
+  "Digitalisierung in der Medizin": [
+    "/blog/aerzte-von-klinikinformationssystemen-kis-enttaeuscht",
+    "/blog/die-aerztliche-handschrift-und-dokumentationsfehler",
+    "/blog/big-health-data",
+    "/blog/health-2-0",
+    "/news/online-praxisguide"
+  ],
+  "Suche und Analyse von Gesundheitsdaten": [
+    "/blog/big-health-data",
+    "/blog/data-driven-analysis-in-der-rheumaforschung",
+    "/blog/eav-als-datenmodell-fuer-medizinische-daten"
+  ],
+  "SCQM-Datenbank": [
+    "/news/patienten-app",
+    "/news/langzeitverlauf-in-der-online-rheumadatenbank",
+    "/news/schweizerische-rheumadatenbank-version-4-2",
+    "/news/nationale-rheumadatenbank-version-4-0",
+    "/news/nationale-rheuma-datenbank-version-3-9",
+    "/news/nationale-rheumadatenbank-in-version-3-5-1",
+    "/news/nationale-rheuma-datenbank-version-3-0",
+    "/news/scqm-online-screencast",
+    "/news/nationale-rheuma-datenbank-in-public-beta",
+    "/news/nationale-datenbank-zur-erforschung-rheumatologischer-erkrankungen"
+  ],
+  "SCQM Biobank": [
+    "/news/multizentrische-biobank",
+    "/news/biobank-checkout",
+    "/news/biobank",
+    "/news/online-bio-datenbank"
+  ],
+  "Ärztenetzwerke": [
+    "/news/website-aerztenetzwerk-bern",
+    "/news/interdisziplinaeres-aerztenetzwerk-zuerich",
+    "/news/website-swiss-cancer-network"
+  ],
+  "Krankenkassenprämien": [
+    "/blog/visualisierung-krankenkassenpraemien-2014",
+    "/blog/healthinsurance-opendata-ch",
+    "/blog/visualiserung-der-krankenkrassenpraemien",
+    "/blog/ship-swiss-healthcare-insurance-premiums"
+  ],
+  "Agile Softwareentwicklung": [
+    "/blog/agile-denkwerkzeuge-einbauen-von-integritaet",
+    "/blog/sprechen-wir-ueber-das-problem-statt-ueber-die-loesung",
+    "/blog/bau-statt-dau",
+    "/blog/einfache-zusammenarbeit-alles-hat-eine-url"
+  ],
+  "Unternehmertum": [
+    "/blog/knowing-doing-gap",
+    "/blog/the-knowing-doing-gap",
+    "/blog/die-leiden-des-jungen-unternehmers",
+    "/news/portrait-fabian-reinhard-auf-roi-online"
+  ],
+  "Elektronische Identität": [
+    "/blog/suisseid-2-0-oder-wie-alles-gut-wuerde",
+    "/blog/suisseid-ad-absurdum",
+    "/blog/nzz-zur-suisse-id-identitaetskrise",
+    "/blog/suisseid-huhn-und-ei",
+    "/news/plone-suisseid-neue-version",
+    "/news/suisseid-fuer-plone",
+    "/news/suisseid-fuer-die-rheuma-datenbank"
+  ],
+  "Sichere Anmeldung": [
+    "/blog/sicheres-login-mit-2-faktor-authentifizierung",
+    "/blog/sicheres-login-mit-yubikey",
+    "/news/suisseid-fuer-die-rheuma-datenbank"
+  ],
+  "Digitale Amtsblätter": [
+    "/news/amtsblatt-ch-paywall",
+    "/news/mobile-amtsblatt-ch",
+    "/news/amtsblatt-zug",
+    "/news/inserateaufgabe-fuer-den-zuger-marktplatz"
+  ],
+  "Flugbuch": [
+    "/blog/kartenansicht-mycontrol-aero",
+    "/blog/open-aviation-data",
+    "/news/mycontrol-aero-operator-easa-compliance",
+    "/blog/logbook-fuer-helicopter-piloten",
+    "/blog/mycontrol-flyer",
+    "/blog/mycontrol-aero-auf-japanisch",
+    "/news/mycontrol-duty-time-tracking-leicht-gemacht",
+    "/news/pilot-logbook-in-the-cloud",
+    "/news/mycontrol-aero-responsive-design",
+    "/news/version-1-5-online-flugbuch-mycontrol",
+    "/news/mycontrol-1-4-rolled-out",
+    "/news/online-flugbuch-mycontrol-version-1-3",
+    "/news/flight-log-online"
+  ],
+  "Pilot logbook (EN)": [
+    "/news/mycontrol-aero-2708-version-3-6-nvg-and-improved-outside-landings",
+    "/news/more-reports-for-pilots",
+    "/news/mycontrol-aero-api-for-developers",
+    "/news/mycontrol-aero-documents-upload",
+    "/news/mycontrol-aero-2708-monthly-flight-summary",
+    "/news/flight-log-online-en",
+    "/news/5-years-mycontrol-aero-50-discount-for-all-pilots"
+  ],
+  "myControl.aero releases (EN)": [
+    "/news/mycontrol-aero-2708-version-3-6-nvg-and-improved-outside-landings",
+    "/news/mycontrol-aero-version-3-4",
+    "/news/mycontrol-aero-version-3-1-3",
+    "/news/mycontrol-aero-version-2-3",
+    "/news/mycontrol-aero-version-2-1",
+    "/news/mycontrol-aero-version-1-13",
+    "/news/mycontrol-aero-release-1-12",
+    "/news/mycontrol-aero-version-1-11",
+    "/news/mycontrol-aero-release-1-10",
+    "/news/version-1-9-of-mycontrol-aero",
+    "/news/mycontrol-aero-version-1-8"
+  ],
+  "Mobile Websites": [
+    "/blog/responsive-website",
+    "/news/seantis-ch-im-neuen-design",
+    "/news/mycontrol-aero-responsive-design",
+    "/news/seantis-ch-mobile-version",
+    "/news/mobile-amtsblatt-ch"
+  ],
+  "Web-Apps": [
+    "/blog/die-apps-sind-tot-es-leben-die-apps",
+    "/blog/html5-web-app",
+    "/blog/responsive-website"
+  ],
+  "Python-Webframeworks": [
+    "/blog/flask-vs--django-vs--pyramid-vs--plone",
+    "/blog/pyramid-web-application-framework",
+    "/blog/data-dictionary-mit-sphinx"
+  ],
+  "Python-Konferenzen": [
+    "/news/sponsor-europython-2019",
+    "/news/sponsor-plone-conference-2011",
+    "/news/sponsoring-plone-konferenz-2008"
+  ],
+  "Python conventions and tools (EN)": [
+    "/news/a-python-conference-in-switzerland",
+    "/blog/libres-python-reservation-library",
+    "/blog/getting-pyramid-to-work-with-uwsgi-in-a-buildout-environment",
+    "/blog/connecting-to-mssql-with-pyodbc"
+  ],
+  "Versionsverwaltung (EN)": [
+    "/blog/git-for-reproducibility-in-scientific-research",
+    "/blog/how-to-convert-from-subversion-to-git"
+  ],
+  "Server administration (EN)": [
+    "/blog/the-experience-of-learning-puppet",
+    "/blog/getting-pyramid-to-work-with-uwsgi-in-a-buildout-environment",
+    "/blog/webcronmon-web-monitor"
+  ],
+  "COBAL und E-Learning": [
+    "/news/cobal-eportfolio-open-source-schueler-portfolio",
+    "/news/cobal-kompetenzen-basiertes-lernen-1",
+    "/blog/open-source-fuer-genfer-schulen"
+  ],
+  "Plone-Websites": [
+    "/news/seantis-ch-auf-plone-4-0",
+    "/news/seantis-ch-the-power-of-plone",
+    "/blog/novell-com-auf-plone",
+    "/news/primecos-com-online",
+    "/news/muehlehof-uzwil-ch-online",
+    "/news/knowledge-management-portal-der-uno-ilo"
+  ],
+  "Plone-Updates": [
+    "/news/plone-update",
+    "/news/plone-update-2-5",
+    "/blog/plone-3-0-performance",
+    "/news/seantis-ch-auf-plone-4-0"
+  ],
+  "Plone und Open Source": [
+    "/blog/open-source-in-the-enterprise-plone-novell",
+    "/blog/plone-for-phpers",
+    "/blog/novell-com-auf-plone",
+    "/blog/partnerschaft-zwischen-microsoft-und-novell"
+  ],
+  "Plone-Entwicklung": [
+    "/blog/deployment-buildout",
+    "/blog/import-export-funktionalitaeten-in-plone",
+    "/blog/plone-3-0-screendesign",
+    "/blog/plone-3-0-performance"
+  ],
+  "Plone für Einsteiger": [
+    "/blog/plone-3-0-buch",
+    "/news/the-definitive-guide-to-plone",
+    "/news/plone-screencast",
+    "/blog/plone-for-phpers"
+  ],
+  "Plone (EN)": [
+    "/news/plone-update-en",
+    "/news/plone-update-2-5-en",
+    "/news/plone-screencast-en",
+    "/news/the-definitive-guide-to-plone-en",
+    "/news/seantis-ch-the-power-of-plone-en"
+  ],
+  "Plone development (EN)": [
+    "/blog/pdf-view-in-plone-with-z3c-rml-1",
+    "/blog/archetypes-annotationstorage-and-image-scaling",
+    "/blog/plone3-buildout",
+    "/blog/i18ndude-the-swiss-army-knife-for-translators",
+    "/blog/image-upload-panel"
+  ],
+  "Webentwicklung (EN)": [
+    "/blog/getting-pyramid-to-work-with-uwsgi-in-a-buildout-environment",
+    "/blog/repoze-bfg-language-negotiator",
+    "/blog/i18ndude-the-swiss-army-knife-for-translators"
+  ],
+  "Open Source": [
+    "/blog/warum-open-source-software-besser-ist",
+    "/blog/news_item-2010-06-22-3734561017",
+    "/blog/open-source-java",
+    "/blog/open-source-tv-spot",
+    "/blog/partnerschaft-zwischen-microsoft-und-novell"
+  ],
+  "Screendesign": [
+    "/blog/plone-3-0-screendesign",
+    "/blog/neues-plone-logo-enthuellt",
+    "/blog/die-entscheidende-zwanzigstel-sekunde",
+    "/blog/python-org"
+  ],
+  "Website-Relaunch": [
+    "/blog/redesign-nzz-online",
+    "/news/seantis-ch-im-neuen-design",
+    "/blog/die-entscheidende-zwanzigstel-sekunde",
+    "/blog/python-org"
+  ],
+  "Medien im Internet": [
+    "/blog/redesign-nzz-online",
+    "/blog/nzz-binaer",
+    "/blog/wie-schnell-sind-schweizer-newsseiten",
+    "/blog/nach-nachrichten-googeln"
+  ],
+  "E-Mail": [
+    "/news/umstellung-mailserver",
+    "/news/webmail-update",
+    "/news/neuer-webmail-client",
+    "/blog/e-mail-freier-freitag",
+    "/blog/mails-zurueck-in-die-zukunft"
+  ],
+  "Spam": [
+    "/blog/credit-suisse-bankraub-news-als-masche-zum-verbreiten-von-trojanern",
+    "/blog/gemeinsam-gegen-spams"
+  ],
+  "Webmail (EN)": [
+    "/news/webmail-update-en",
+    "/news/neuer-webmail-client-en"
+  ],
+  "Webauftritt von Seantis": [
+    "/news/seantis-ch-im-neuen-design",
+    "/news/seantis-ch-auf-plone-4-0",
+    "/news/seantis-com-in-english",
+    "/news/seantisblog-online"
+  ],
+  "Seantis website (EN)": [
+    "/news/seantisblog-online-en",
+    "/news/seantis-com-in-english-en",
+    "/news/seantis-ch-the-power-of-plone-en"
+  ],
+  "METTLER TOLEDO": [
+    "/news/mt-activation-portal-mit-webservices",
+    "/news/mettler-toledo-labx-activation-portal",
+    "/news/mettler-toledo-easyfinder-2-0",
+    "/news/mettler-toledo-balance-support-site",
+    "/news/mettler-toledo-microsite-quantos",
+    "/news/fallstudie-auf-plone-org-easyfinder",
+    "/blog/mettler-toledo-beitraege-zur-verbesserung-der-welt"
+  ],
+  "METTLER TOLEDO (EN)": [
+    "/news/mt-activation-portal-mit-webservices-en",
+    "/news/mettler-toledo-labx-activation-portal-en",
+    "/news/mettler-toledo-easyfinder-2-0-en",
+    "/news/mettler-toledo-balance-support-site-en",
+    "/news/mettler-toledo-microsite-quantos-en",
+    "/news/fallstudie-auf-plone-org-easyfinder-en"
+  ],
+  "SCQM (EN)": [
+    "/news/nationwide-swiss-research-biobank-scqm",
+    "/news/scqm-online-neues-patient-interface-en",
+    "/news/nationale-rheuma-datenbank-in-public-beta-en",
+    "/news/nationale-datenbank-zur-erforschung-rheumatologischer-erkrankungen-en",
+    "/news/scqm-online-screencast-en",
+    "/news/arthritis-check-up-snf-studie-zur-frueherkennung-der-rheumatoiden-arthritis-en"
+  ],
+  "Seantis CMS (EN)": [
+    "/news/primecos-com-online-en",
+    "/news/muehlehof-uzwil-ch-online-en",
+    "/news/amtsblatt-zug-en",
+    "/news/inserateaufgabe-fuer-den-zuger-marktplatz-en"
+  ],
+  "Webformulare": [
+    "/blog/formulare-mit-formcode",
+    "/blog/seantis-questionnaire-released"
+  ],
+  "Domains": [
+    "/blog/wem-gehoert-schweiz-ch",
+    "/blog/run-auf-die-neuen-eu-domains",
+    "/blog/mobi-domains-fuer-alle",
+    "/blog/domain-namen-dichte",
+    "/blog/microsoft-sagt-domain-trittbrettfahrerern-den-kampf-an",
+    "/blog/das-schweizer-portal-bleibt-offen"
+  ],
+  "Internet Explorer": [
+    "/blog/internet-explorer-7",
+    "/blog/bundesamt-warnt-vor-benutzung-von-internet-explorer",
+    "/blog/too-cool-for-internet-explorer",
+    "/blog/firefox-wird-footiefox"
+  ],
+  "RSS": [
+    "/blog/rss-news-im-abo",
+    "/blog/rss-icon-von-firefox-bei-microsoft"
+  ],
+  "Wikipedia": [
+    "/blog/die-zu-schoene-wahrheit-in-wikipedia",
+    "/blog/wikipedia-oder-am-anfang-war-eine-gute-idee",
+    "/blog/deutsche-wikipedia-soll-auf-papier-erscheinen",
+    "/blog/anti-google-vom-wikipedia-gruender",
+    "/blog/spiegel-wissen"
+  ],
+  "Web 2.0": [
+    "/blog/web-2-0-verstaedlich-oder-unverstaendlich",
+    "/blog/web-2-0-droge-religionsersatz-oder-zukunftstechnologie",
+    "/blog/social-bookmarks",
+    "/blog/virtueller-vandalismus"
+  ],
+  "Blogs und Social Media": [
+    "/blog/innovation-durch-zufall-von-blogger-zu-twitter",
+    "/blog/bloggerinnen-wissenschaftlich-gesehen",
+    "/blog/alles-wird-gebloggt",
+    "/blog/swiss-blog-awards",
+    "/news/seantisblog-online"
+  ],
+  "Google Trends": [
+    "/blog/google-zeitgeist-2009",
+    "/blog/google-trends",
+    "/blog/so-googelt-die-schweiz-und-die-welt---",
+    "/blog/2005-year-end-google-zeitgeist",
+    "/blog/grippe-trends-bei-google",
+    "/blog/googlendus-ergo-sum"
+  ],
+  "Suchmaschinen": [
+    "/blog/wie-cool-ist-cuil",
+    "/blog/microsoft-lanciert-live-search",
+    "/blog/anti-google-vom-wikipedia-gruender",
+    "/blog/das-gesicht-von-google",
+    "/blog/google-mit-selbstzensur-im-chinesischen-markt"
+  ],
+  "Suchmaschinenoptimierung": [
+    "/blog/sitemaps-wegweiser-fuer-google",
+    "/blog/sitemaps-protokoll-von-google-yahoo-und-msn",
+    "/blog/run-auf-google-analytics"
+  ],
+  "Google-Dienste": [
+    "/blog/google-docs",
+    "/blog/google-mars",
+    "/blog/googlecms",
+    "/blog/nach-nachrichten-googeln"
+  ],
+  "Mobiltelefonie": [
+    "/blog/51-mio--sms-und-mms-zum-silvester",
+    "/blog/47-3-millionen-sms-und-mms-nachrichten-zum-jahreswechsel",
+    "/blog/handy-vorwahl-077",
+    "/blog/ein-handy-mast-auf-dem-mount-everest",
+    "/blog/handy-soll-fussgaenger-vor-autos-warnen",
+    "/blog/klingelton-fuer-junge",
+    "/blog/ein-handy-zum-streicheln---1"
+  ],
+  "Wetterwarnungen": [
+    "/blog/wetteralarm",
+    "/blog/wetter-alarm"
+  ],
+  "Virales Marketing": [
+    "/blog/viral-marketing",
+    "/blog/air-force-one-als-graffiti-opfer",
+    "/blog/swiss-army-kommt-zu-internet-film-ehren"
+  ],
+  "Kulturförderung": [
+    "/blog/seantis-kultur-arkway",
+    "/blog/seantis-engagiert-sich-jugendmusical-solothurn",
+    "/blog/eine-internet-plattform-fuer-schweizer-musik"
+  ]
+}

@@ -1,11 +1,18 @@
-{% extends "layout.html" %}
+{% extends "sidebar-layout.html" %}
 {% from "macros/page_content.html" import render_figure, render_subnavigation %}
+{% from "macros/sidebar.html" import render_topics, render_contact %}
 {% block content %}
+    {% set panel = bag('page_sidebars').get(this.path) %}
     <main class="main-content">
-        <div class="grid-container">
+        <div class="grid-container{% if panel %} sidebar-layout{% endif %}">
             {% set image = this.attachments.images.first() %}
             {% if image and image.path.endswith('mood.jpg') %}
                 {{ render_figure('mood.jpg', alt='seantis') }}
+            {% endif %}
+            {% if panel and panel.topics %}
+                {{ render_topics(panel, this.title) }}
+            {% elif panel and panel.role %}
+                {{ render_contact(panel.role, this.title) }}
             {% endif %}
             <div class="page-text">
                 {{ this.body }}

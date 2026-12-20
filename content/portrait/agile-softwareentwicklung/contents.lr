@@ -17,7 +17,7 @@ Agile ist für uns ein Mindset. Agile als Grundeinstellung prägt unser Denken u
 
 Quelle: [https://agilemanifesto.org](https://agilemanifesto.org)
 
-### Vorgehensmodell (Methodology)
+<h3 id="vorgehensmodell" tabindex="-1">Vorgehensmodell (Methodology)</h3>
 
 Wir leben die Grundwerte der Agilen Softwareentwicklung. Unser Vorgehensmodell setzt stark auf Agile Werte, Methoden und Praktiken.
 
@@ -30,7 +30,7 @@ Wir leben die Grundwerte der Agilen Softwareentwicklung. Unser Vorgehensmodell s
 
 Je nach Projekt arbeiten wir nach Agilen Vorgehensmodellen wie Extreme Programming (XP), SCRUM oder KANBAN.
 
-### Software Stack
+<h3 id="software-stack" tabindex="-1">Software Stack</h3>
 
 Wir entwickeln ausschliesslich mit Open Source Software. Den Software Stack passen wir je nach Anforderung des Projektes an.
 
@@ -51,14 +51,14 @@ Auch ermöglichen die Konfigurationsmanagement Tools, dass alle Teammitglieder S
 
 Ein guter Handwerker braucht das richtige Werkzeug. Sein Werkzeugset hegt und pflegt er und erweitert es um neue und bessere Tools. Wir setzen auf die besten Tool für Entwickler und probieren auch immer wieder Neues aus.
 
-### Open Source
+<h3 id="open-source" tabindex="-1">Open Source</h3>
 
 Wenn immer möglich geben wir unsere Software als Open Source frei und sind aktiv an Open Source Projekten beteiligt.
 
 - [https://github.com/seantis](https://github.com/seantis)
 - [https://github.com/onegov](https://github.com/onegov)
 
-### Arbeitsumfeld
+<h3 id="arbeitsumfeld" tabindex="-1">Arbeitsumfeld</h3>
 
 Wir ermöglichen unserern «Hackern» ein optimales Arbeitsumfeld und unterstützen den «Hacker Pledge»:
 
@@ -69,7 +69,7 @@ Wir ermöglichen unserern «Hackern» ein optimales Arbeitsumfeld und unterstüt
 
 [https://www.seantis.ch/blog/we-support-the-hacker-pledge](https://www.seantis.ch/blog/we-support-the-hacker-pledge)
 
-### Empfohlene Literatur
+<h3 id="literatur" tabindex="-1">Empfohlene Literatur</h3>
 
 - Robert C. Martin (2019): Clean Agile: Back to Basics
 - Robert C. Martin (2017): Clean Architecture: A Craftsman's Guide to Software Structure and Design
