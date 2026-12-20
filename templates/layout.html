@@ -2,7 +2,7 @@
 {% from "macros/page_intro.html" import render_page_intro -%}
 {% from "macros/footer.html" import render_footer -%}
 {% from "macros/metadata.html" import metadata -%}
-{% set meta = bag('page_metadata').get(this.path, {}) -%}
+{% set meta = bag('page_metadata').get(this.record.path, {}) -%}
 {% set language = meta.lang or ('en' if this.path.endswith('-en') else 'de') -%}
 <!doctype html>
 <html class="no-js" lang="{{ language }}" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">

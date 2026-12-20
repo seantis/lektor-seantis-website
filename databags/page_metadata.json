@@ -9,6 +9,9 @@
   "/blog": {
     "og_title": "Seantis-Blog zu Softwareentwicklung und Betrieb"
   },
+  "/blog/2005-year-end-google-zeitgeist": {
+    "og_description": "Welche Begriffe suchten die Menschen 2005 am häufigsten? Ein Blick auf Googles Jahresrückblick."
+  },
   "/blog/archetypes-annotationstorage-and-image-scaling": {
     "lang": "en"
   },
@@ -27,6 +30,9 @@
   "/blog/designing-a-medication-form": {
     "lang": "en"
   },
+  "/blog/ein-handy-mast-auf-dem-mount-everest": {
+    "og_description": "Zwei chinesische Unternehmen planten für die Olympischen Spiele 2008 einen Mobilfunkmast auf 6500 Metern Höhe am Mount Everest."
+  },
   "/blog/fhir-digital-transformation": {
     "lang": "en"
   },
@@ -36,6 +42,9 @@
   "/blog/git-for-reproducibility-in-scientific-research": {
     "lang": "en"
   },
+  "/blog/habermas-zur-bedeutung-des-internet": {
+    "og_description": "Was passiert mit der öffentlichen Debatte, wenn gemeinsame Themen fehlen? Eine Beobachtung von Jürgen Habermas zur Diskussion im Internet."
+  },
   "/blog/health-service-bus": {
     "lang": "en"
   },
@@ -43,7 +52,8 @@
     "lang": "en"
   },
   "/blog/i18ndude-the-swiss-army-knife-for-translators": {
-    "lang": "en"
+    "lang": "en",
+    "og_description": "How to generate a translation template with i18ndude and synchronise the German translation file with it."
   },
   "/blog/image-upload-panel": {
     "lang": "en"
@@ -97,8 +107,14 @@
   "/blog/the-experience-of-learning-puppet": {
     "lang": "en"
   },
+  "/blog/vom-201esemantic-web201c-zum-201eweb-of-data201c": {
+    "og_description": "Wie lassen sich Daten aus unterschiedlichen Quellen im Web verknüpfen? Das Beispiel DBpedia zeigt, wie sich Informationen aus Wikipedia gezielt abfragen lassen."
+  },
   "/blog/we-support-the-hacker-pledge": {
     "lang": "en"
+  },
+  "/blog/web-2-0-logos": {
+    "og_description": "Farbverläufe, Spiegelungen und ein Beta-Hinweis verwandeln bekannte Markenlogos in eine Parodie auf das Design des Web 2.0."
   },
   "/blog/webcronmon-web-monitor": {
     "lang": "en"
