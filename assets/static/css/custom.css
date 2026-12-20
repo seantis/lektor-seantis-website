@@ -1,14 +1,54 @@
 :root {
+    color-scheme: light;
+    --page: #fefefe;
+    --surface: white;
     --night: #0a182e;
     --ink: #102946;
+    --text: var(--ink);
+    --copy: #3f526a;
     --panel-blue: #004b87;
     --blue: #006eb4;
+    --link-hover: #1468a0;
+    --action-hover: var(--panel-blue);
+    --on-blue: white;
     --sky: #6dd2ff;
     --mist: #f3f7fb;
     --muted: #55677c;
     --line: #dbe4ed;
+    --field-border: #adbfce;
+    --track: #c8d8e6;
+    --disabled: #9baec2;
     --page-text-width: 46rem;
     scroll-padding-top: 4.75rem;
+}
+
+/* Keep printed pages on the light palette. */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --page: #0e1a29;
+        --surface: #111f31;
+        --night: #081322;
+        --ink: #eff6ff;
+        --text: #d8e4f1;
+        --copy: #c0cfe0;
+        --panel-blue: #103f69;
+        --blue: #6ecaff;
+        --link-hover: #b2e6ff;
+        --action-hover: var(--link-hover);
+        --on-blue: #081e32;
+        --sky: #85d8ff;
+        --mist: #172a40;
+        --muted: #a0b6cc;
+        --line: #30465d;
+        --field-border: #627e99;
+        --track: #405871;
+        --disabled: #7f97af;
+    }
+}
+
+html, body {
+    background-color: var(--page);
 }
 
 body {
@@ -18,7 +58,7 @@ body {
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 10 4 4;
-    color: var(--ink);
+    color: var(--text);
     overflow-wrap: break-word;
 }
 
@@ -62,6 +102,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 a {
     color: var(--blue);
+}
+
+a:hover, a:focus {
+    color: var(--link-hover);
 }
 
 :where(.section-intro, .page-intro, .page-text) a:not(.button, .application-link, .post-entry, nav a):is(:hover, :focus-visible) {
@@ -108,7 +152,7 @@ p img {
     left: .75rem;
     padding: .65rem 1.25rem;
     color: var(--blue);
-    background: white;
+    background: var(--surface);
     transform: translateY(-160%);
 }
 
@@ -149,21 +193,68 @@ p img {
     transition: color .2s;
 }
 
-.nav-extra,
 .site-search form {
     display: flex;
     width: 19rem;
 }
 
 .nav-extra {
+    display: flex;
+    width: 22.5rem;
     margin-left: auto;
     align-items: center;
     justify-content: space-between;
 }
 
 .brand {
-    background: white;
+    background: var(--surface);
     padding-block: 1.25rem;
+}
+
+.brand-logo {
+    position: relative;
+}
+
+.brand-logo img {
+    display: block;
+}
+
+/* Use the original SVG as a mask for just the wordmark, leaving its dots in colour. */
+@media screen {
+    [data-theme="dark"] .brand-logo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--ink);
+        -webkit-mask: var(--logo) center / contain no-repeat;
+        mask: var(--logo) center / contain no-repeat;
+        clip-path: inset(0 0 0 30%);
+    }
+}
+
+.theme-toggle, .theme-choice {
+    display: none;
+}
+
+[data-theme] .theme-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: #f1f6fc;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.theme-toggle:is(:hover, :focus-visible) {
+    background-color: rgb(255 255 255 / 10%);
+    color: var(--sky);
+}
+
+[data-theme="light"] .theme-toggle .lucide-sun,
+[data-theme="dark"] .theme-toggle .lucide-moon {
+    display: none;
 }
 
 .brand .grid-container {
@@ -214,15 +305,17 @@ p img {
 :is(.site-search, .page-search) input {
     min-width: 0;
     padding-inline: 1rem;
-    border: 1px solid #adbfce;
+    border: 1px solid var(--field-border);
     border-radius: 1.5rem 0 0 1.5rem;
     border-right: 0;
     box-shadow: none;
+    background-color: var(--surface);
     color: var(--ink);
 }
 
 :is(.site-search, .page-search) input:focus {
     border-color: var(--blue);
+    background-color: var(--surface);
     box-shadow: inset 0 0 0 1px var(--blue);
 }
 
@@ -234,6 +327,7 @@ p img {
     padding-inline: .875rem 1rem;
     border-radius: 0 1.5rem 1.5rem 0;
     background: var(--blue);
+    color: var(--on-blue);
     font-weight: 500;
 }
 
@@ -274,6 +368,7 @@ p img {
 
     .nav-extra {
         width: auto;
+        gap: .75rem;
     }
 
     .nav-link:not(.contact) {
@@ -398,7 +493,7 @@ h4 small {
     line-height: 1.45;
     text-wrap: pretty;
     hyphenate-limit-chars: 20 6 5;
-    color: #3f526a;
+    color: var(--copy);
 }
 
 .page-intro .cell > a {
@@ -461,6 +556,10 @@ h4 small {
 
 .page-text {
     max-width: var(--page-text-width);
+}
+
+.page-text :is(h2, h3, h4), .page-intro h1, .section-intro :is(h1, h2), .team > h2 {
+    color: var(--ink);
 }
 
 .page-text p,
@@ -568,7 +667,7 @@ h4 small {
 }
 
 .subnavigation a:is(:hover, :focus-visible) {
-    color: var(--panel-blue);
+    color: var(--action-hover);
     text-decoration: underline;
     text-underline-offset: .2em;
 }
@@ -727,12 +826,56 @@ footer a:is(:hover, :focus-visible), .team a:hover {
     color: #d9e8f5;
 }
 
-#copyright span {
+#copyright > span {
     flex: 1 0 100%;
 }
 
 #copyright a {
     color: inherit;
+}
+
+[data-theme] .theme-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    color: inherit;
+    font-size: inherit;
+}
+
+.theme-choice select {
+    width: auto;
+    margin: 0;
+    height: 2.375rem;
+    padding: 0 2rem 0 .875rem;
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: 1.5rem;
+    background: transparent;
+    box-shadow: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-choice select:is(:hover, :focus-visible) {
+    border-color: white;
+    background-color: rgb(255 255 255 / 8%);
+}
+
+.theme-choice select:focus-visible {
+    outline: 3px solid #e9912f;
+    outline-offset: 2px;
+}
+
+.theme-choice option {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.theme-choice svg {
+    position: absolute;
+    right: .75rem;
+    color: white;
 }
 
 @media screen and (min-width: 36em) {
@@ -743,8 +886,10 @@ footer a:is(:hover, :focus-visible), .team a:hover {
     .footer-badges {
         grid-column: 1 / -1;
     }
+}
 
-    #copyright span {
+@media screen and (min-width: 50em) {
+    #copyright > span {
         flex: 1 0 auto;
     }
 }
@@ -812,12 +957,12 @@ article .h2,
 
 .slider-controls > :where(a, button:enabled):is(:hover, :focus-visible) {
     background: var(--slider-hover-bg, var(--blue));
-    color: white;
+    color: var(--slider-hover-color, var(--on-blue));
 }
 
 .slider-controls button:disabled {
-    color: #9baec2;
-    border-color: #c8d8e6;
+    color: var(--disabled);
+    border-color: var(--track);
     cursor: default;
 }
 
@@ -836,7 +981,7 @@ article .h2,
 .slider-progress {
     width: 5rem;
     height: 2px;
-    background: #c8d8e6;
+    background: var(--track);
 }
 
 .slider-progress::before {
@@ -1026,16 +1171,73 @@ iframe {
 }
 
 .figcaption {
-    color: #666;
+    color: var(--muted);
     font-size: 85%;
     text-align: center;
     margin-bottom: 20px;
+}
+
+blockquote, blockquote p, cite {
+    color: var(--muted);
 }
 
 .code-inline, code {
     background-color: #ededed;
     border: 0;
     border-radius: 3px;
+}
+
+/* Article elements that otherwise inherit Foundation's light backgrounds. */
+@media screen {
+    [data-theme="dark"] .dotted {
+        background: radial-gradient(circle at 1.5px 1.5px, #3e5873 1.4px, transparent 1.6px) 0 0 / 9px 9px;
+    }
+
+    [data-theme="dark"] :is(hr, tbody, tfoot, thead) {
+        border-color: var(--line);
+    }
+
+    [data-theme="dark"] blockquote {
+        border-color: var(--blue);
+    }
+
+    [data-theme="dark"] tbody {
+        background: var(--page);
+    }
+
+    [data-theme="dark"] tbody tr:nth-child(even) {
+        background: var(--surface);
+    }
+
+    [data-theme="dark"] :is(thead, tfoot, pre, code, .code-inline, kbd) {
+        background: var(--mist);
+        color: var(--ink);
+    }
+
+    [data-theme="dark"] pre {
+        padding: 1rem;
+    }
+
+    [data-theme="dark"] pre code {
+        padding: 0;
+    }
+}
+
+@media print {
+    [data-theme] :is(.theme-toggle, .theme-choice) {
+        display: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .brand-logo {
+        background-color: white;
+        forced-color-adjust: none;
+    }
+
+    [data-theme="dark"] .brand-logo::after {
+        content: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

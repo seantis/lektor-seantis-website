@@ -95,6 +95,7 @@
 
 .feature-controls:not([hidden]) {
     --slider-hover-bg: transparent;
+    --slider-hover-color: var(--sky);
     padding-top: 0;
     font-variant-numeric: tabular-nums;
     font-size: .875rem;
@@ -196,6 +197,12 @@
     height: 1lh;
 }
 
+@media screen {
+    [data-theme="dark"] .section-label circle:first-child { fill: #287fc2; }
+    [data-theme="dark"] .section-label circle:nth-child(2) { fill: #41b6e6; }
+    [data-theme="dark"] .section-label circle:last-child { fill: var(--sky); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .section-label.aos-init:not(.aos-animate) circle {
         opacity: 0;
@@ -241,7 +248,7 @@
 
 .section-intro > div + div {
     padding-top: 2.35rem;
-    color: #3f526a;
+    color: var(--copy);
     hyphens: manual;
 }
 
@@ -457,7 +464,7 @@
 }
 
 .story-summary {
-    color: #3f526a;
+    color: var(--copy);
     font-size: 1.08rem;
     line-height: 1.5;
     max-width: 56ch;

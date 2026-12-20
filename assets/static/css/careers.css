@@ -6,13 +6,13 @@
     padding: .8rem 1.25rem;
     border-radius: 2rem;
     background: var(--blue);
-    color: white;
+    color: var(--on-blue);
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.4;
 }
 
 .application-link:is(:hover, :focus-visible) {
-    background: var(--panel-blue);
-    color: white;
+    background: var(--action-hover);
+    color: var(--on-blue);
 }

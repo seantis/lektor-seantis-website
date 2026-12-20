@@ -12,6 +12,8 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    {% include "theme.html" %}
     {{ metadata(this, meta, language) }}
     <link rel="stylesheet" href="{{ '/static/css/foundation.min.css'|asseturl }}">
     <link rel="stylesheet" href="{{ '/static/css/fira.css'|asseturl }}">
@@ -74,6 +76,10 @@
                 </a>
                 {{ nav_links(main_menu) }}
                 <div class="nav-extra">
+                    <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+                        {{ icon('moon', 20) }}
+                        {{ icon('sun', 20) }}
+                    </button>
                     {{ nav_links(extra_menu) }}
                 </div>
                 <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
@@ -84,8 +90,9 @@
         </header>
         <div class="brand" lang="de">
             <div class="grid-container">
-                <a href="{{ '/'|url }}">
-                    <img src="{{ '/static/img/logo.svg'|asseturl }}" alt="Seantis – Startseite" width="226" height="65">
+                {% set logo = '/static/img/logo.svg'|asseturl %}
+                <a class="brand-logo" href="{{ '/'|url }}" style="--logo: url('{{ logo }}')">
+                    <img src="{{ logo }}" alt="Seantis – Startseite" width="226" height="65">
                 </a>
                 <div class="site-search">
                     <button type="button" class="search-toggle" aria-label="Suche" aria-controls="search-form"

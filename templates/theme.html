@@ -1,0 +1,55 @@
+{# Resolve the colour scheme before the first stylesheet or paint. #}
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>

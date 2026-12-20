@@ -65,7 +65,7 @@
 .story-summary {
     max-width: 62ch;
     margin: 0 0 1.05rem;
-    color: #3f526a;
+    color: var(--copy);
     font-size: clamp(1rem, 1.4vw, 1.09rem);
     line-height: 1.52;
     text-wrap: pretty;
