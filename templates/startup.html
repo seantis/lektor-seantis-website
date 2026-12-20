@@ -1,137 +1,73 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/team.html" import render_team %}
+{% from "macros/page_content.html" import render_contact, render_figure %}
 {% block intro_action %}
     <a href="#solutions step">{{ icon('arrow-right') }} Zum Vorgehen</a>
 {% endblock %}
 {% block content %}
+    <main class="main-content">
+        <div class="grid-container page-sections">
+            <div id="hero" data-aos="fade-up">
+                <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
+            </div>
 
-    <div class="grid-container" id="hero" data-aos="fade-up">
-        <img src="{{ '/static/img/meeting.jpg'|asseturl }}" width="1440" height="520" alt="">
-    </div>
+            <div class="page-text">
+                <h2>Geschäftsidee als Hypothese</h2>
+                <p>Alles beginnt mit einer Idee. Die Idee für dein Startup ist eine Hypothese. Du vermutest, dass die Welt auf genau deine Geschäftsidee gewartet hat. Das ist - ganz ehrlich -  eine gewagte Behauptung. Ist deine Hypothese richtig oder falsch? Dies kannst du erst beurteilen, wenn du deine Idee getestet hast.</p>
+                <h2>Experimentieren in iterativen Zyklen</h2>
+                <p>Mit der Methode des «Lean Startup» kannst du testen, wie gut deine Geschäftsidee wirklich ist. Es braucht dazu keine jahrelange Planung. Stattdessen werden so früh wie nur möglich kundenseitiges Feedbacks abgeholt. Die gewonnenen Erkenntnisse fliessen in den nächsten iterativen Zyklus ein. So wird dein Geschäftsmodell stetig verbessert und validiert. Gemeinsam finden wir es heraus.</p>
+            </div>
 
-    <div class="main-content">
-        <div class="grid-container">
-            <div class="grid-x grid-margin-x">
-                <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                    <div class="intro">
-                        <h3>Geschäftsidee als Hypothese</h3>
-                        <p>Alles beginnt mit einer Idee. Die Idee für dein Startup ist eine Hypothese. Du vermutest, dass die Welt auf genau deine Geschäftsidee gewartet hat. Das ist - ganz ehrlich -  eine gewagte Behauptung. Ist deine Hypothese richtig oder falsch? Dies kannst du erst beurteilen, wenn du deine Idee getestet hast.</p>
-                        <h3>Experimentieren in iterativen Zyklen</h3>
-                        <p>Mit der Methode des «Lean Startup» kannst du testen, wie gut deine Geschäftsidee wirklich ist. Es braucht dazu keine jahrelange Planung. Stattdessen werden so früh wie nur möglich kundenseitiges Feedbacks abgeholt. Die gewonnenen Erkenntnisse fliessen in den nächsten iterativen Zyklus ein. So wird dein Geschäftsmodell stetig verbessert und validiert. Gemeinsam finden wir es heraus.</p>
-                    </div>
+            {{ render_figure('/static/img/sketches.png', alt='Gartner Lean Agile', wide=true) }}
+
+            <div id="solutions step" class="team steps" data-aos="fade-up">
+                <div class="card">
+                    <h3>Ideation Workshop 💡</h3>
+                    <p>Ausgehend von deiner Geschäftsidee erarbeiten wir im ersten Workshop gemeinsam ein Konzept für einen Prototyp. Dazu werden die Use Cases (User Stories) strukturiert dokumentiert sowie Mockups skizziert; alles so konkret wie nur möglich.</p>
+                    <p class="costs">
+                        <i class="fas fa-users"></i> 5 Personentage<br />
+                        <i class="far fa-money-bill-alt"></i> CHF 7'500
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Rapid Prototyping 🏃🏻‍♂️</h3>
+                    <p>Im ersten Sprint wird der Prototyp realisiert. Auch wenn ein Prototyp keineswegs voll funktionsfähig sein muss, sieht dieser doch real genug aus, so dass potenzielle Nutzer mit ihm interagieren und Feedback geben können.</p>
+                    <p class="costs">
+                        <i class="fas fa-users"></i> 10 Personentage<br />
+                        <i class="far fa-money-bill-alt"></i> CHF 15'000
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Minimum Viable Product 👨🏻‍💻</h3>
+                    <p>Im zweiten Sprint wird aus dem Prototyp ein Minimum Viable Product. Das Minimum Viable Product (MVP) - wörtlich «minimal überlebensfähiges Produkt» - ist die erste minimal funktionsfähige Version. Das MVP kann mit realen Kunden getestet werden.</p>
+                    <p class="costs">
+                        <i class="fas fa-users"></i> 10 Personentage<br />
+                        <i class="far fa-money-bill-alt"></i> CHF 15'000
+                    </p>
                 </div>
             </div>
-        </div>
 
-        <div class="grid-container">
-            <div class="grid-x grid-padding-x" data-aos="fade-up">
-                <div class="cell">
-                    <div class="dotted">
-                        <img class="full" src="{{ '/static/img/sketches.png'|url }}" alt="Gartner Lean Agile">
-                    </div>
-                </div>
+            <div class="page-text">
+                <h2>Zeit und Kosten</h2>
+                <ul>
+                    <li>Zeitbedarf: 6-8 Wochen</li>
+                    <li>Kosten: CHF 37'500</li>
+                </ul>
             </div>
-        </div>
 
-        <div id="solutions step">
-            <div class="listing team products steps" data-aos="fade-up">
-                <div class="grid-container">
-                    <div class="grid-x grid-padding-x" data-equalizer data-equalize-on="small">
-                        <div class="large-4 medium-4 cell">
-                            <div class="card" style="padding: 20 0 0 0;" data-equalizer-watch>
-                                <div class="card-section">
-                                    <h3>Ideation Workshop 💡</h3>
-                                    <p>Ausgehend von deiner Geschäftsidee erarbeiten wir im ersten Workshop gemeinsam ein Konzept für einen Prototyp. Dazu werden die Use Cases (User Stories) strukturiert dokumentiert sowie Mockups skizziert; alles so konkret wie nur möglich.</p>
-                                    <p class="costs">
-                                        <i class="fas fa-users"></i> 5 Personentage<br />
-                                        <i class="far fa-money-bill-alt"></i> CHF 7'500
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="large-4 medium-4 cell">
-                            <div class="card" data-equalizer-watch>
-                                <div class="card-section">
-                                    <h3>Rapid Prototyping 🏃🏻‍♂️</h3>
-                                    <p>Im ersten Sprint wird der Prototyp realisiert. Auch wenn ein Prototyp keineswegs voll funktionsfähig sein muss, sieht dieser doch real genug aus, so dass potenzielle Nutzer mit ihm interagieren und Feedback geben können.</p>
-                                    <p class="costs">
-                                        <i class="fas fa-users"></i> 10 Personentage<br />
-                                        <i class="far fa-money-bill-alt"></i> CHF 15'000
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="large-4 medium-4 cell">
-                            <div class="card" data-equalizer-watch>
-                                <div class="card-section">
-                                    <h3>Minimum Viable Product 👨🏻‍💻</h3>
-                                    <p>Im zweiten Sprint wird aus dem Prototyp ein Minimum Viable Product. Das Minimum Viable Product (MVP) - wörtlich «minimal überlebensfähiges Produkt» - ist die erste minimal funktionsfähige Version. Das MVP kann mit realen Kunden getestet werden.</p>
-                                    <p class="costs">
-                                        <i class="fas fa-users"></i> 10 Personentage<br />
-                                        <i class="far fa-money-bill-alt"></i> CHF 15'000
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="grid-container">
-            <div class="grid-x grid-margin-x">
-                <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                    <div class="intro">
-                        <h3>Zeit und Kosten</h3>
-                        <ul>
-                            <li>Zeitbedarf: 6-8 Wochen</li>
-                            <li>Kosten: CHF 37'500</li>
-                        </ul>
-                    </div>
-                    <div class="direct-contact">
-                        <div class="grid-x grid-margin-x">
-                            <div class="large-6 medium-6 small-7 cell">
-                                <h3>Ansprechpartner</h3>
-                                <h5>Fabian Reinhard</h5>
-                                <p>Solution Architect</p>
-                                <p><i class="far fa-envelope"></i> <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a><br />
-                                <i class="fas fa-phone"></i> +41 41 511 22 50</p>
-                            </div>
-                            <div class="large-6 medium-6 small-5 cell">
-                                <div class="dotted">
-                                    <img class="full" src="{{ '/static/img/team/Fabian-Reinhard.jpg'|url }}" alt="Fabian Reinhard">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {{ render_contact('Solution Architect') }}
         </div>
 
         <div id="award">
-            <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <h4><small>Preisgekrönte Plattform</small></h4>
-                        <h3>Best of Swiss Web</h3>
-                    </div>
+            <div class="grid-container page-sections">
+                <div class="page-text">
+                    <p class="section-label">Preisgekrönte Plattform</p>
+                    <h2>Best of Swiss Web</h2>
+                    <p>Zusammen mit unserer Partnerfirma <a href="http://www.netcetera.ch">Netcetera</a> haben wir im Auftrag der <a href="http://www.projuventute.ch">Stiftung Pro Juventute</a> die Plattform <a href="http://feriennet.projuventute.ch">Feriennet</a> entwickelt. Ferienaktivitäten für Kinder können mit der Plattform einfach geplant, koordiniert, und abgewickelt werden. Das bedeutet viel Freude für die Kinder und weniger Stress für deren Eltern während den Schulferien. Auch die Jury des <a href="http://www.bestofswissweb.ch">Best of Swiss Web</a> Award hat diese clevere Planungs- und Buchungsplattform im April 2019 honoriert: Feriennet gewinnt Silber in der Kategorie Public Affairs.</p>
+                    <p><a href="{{ '/news/pro-juventute-feriennet-best-of-swiss-web/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
                 </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <p>Zusammen mit unserer Partnerfirma <a href="http://www.netcetera.ch">Netcetera</a> haben wir im Auftrag der <a href="http://www.projuventute.ch">Stiftung Pro Juventute</a> die Plattform <a href="http://feriennet.projuventute.ch">Feriennet</a> entwickelt. Ferienaktivitäten für Kinder können mit der Plattform einfach geplant, koordiniert, und abgewickelt werden. Das bedeutet viel Freude für die Kinder und weniger Stress für deren Eltern während den Schulferien. Auch die Jury des <a href="http://www.bestofswissweb.ch">Best of Swiss Web</a> Award hat diese clevere Planungs- und Buchungsplattform im April 2019 honoriert: Feriennet gewinnt Silber in der Kategorie Public Affairs.</p>
-                        <p><a href="{{ '/news/pro-juventute-feriennet-best-of-swiss-web/'|url }}">{{ icon('arrow-right') }} mehr erfahren</a></p>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x" data-aos="fade-up">
-                    <div class="cell">
-                        <div class="dotted">
-                            <img class="full" src="{{ '/static/img/bosw.jpg'|url }}" alt="Best of Swiss Web 2019">
-                        </div>
-                    </div>
-                </div>
+                {{ render_figure('/static/img/bosw.jpg', alt='Best of Swiss Web 2019', wide=true) }}
             </div>
         </div>
-
-    </div>
+    </main>
 {% endblock %}

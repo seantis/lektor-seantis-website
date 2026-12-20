@@ -319,14 +319,6 @@ p img {
     width: 100%;
 }
 
-.intro {
-    margin-bottom: 40px;
-}
-
-.intro h3 {
-    margin-bottom: 20px;
-}
-
 .subheading {
     color: var(--muted);
 }
@@ -436,6 +428,122 @@ p img {
     }
 }
 
+/* Subpage content */
+.page-sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(2rem, 4vw, 3rem);
+}
+
+.page-text {
+    max-width: 46rem;
+}
+
+.page-text p,
+.page-text li {
+    text-wrap: pretty;
+}
+
+.page-text > :last-child {
+    margin-bottom: 0;
+}
+
+.page-text > h2,
+.direct-contact h2,
+.team > h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.page-text > h3 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
+
+.page-text > :not(.section-label) + :is(h2, h3) {
+    margin-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.page-sections .section-label {
+    margin-bottom: .5rem;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.page-text .flex-video iframe {
+    margin: 0;
+}
+
+.page-figure,
+.project {
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-figure .dotted {
+    margin-block: 0;
+    padding-block: clamp(1rem, 2vw, 1.5rem);
+}
+
+.page-figure img {
+    display: block;
+}
+
+.page-figure .figcaption {
+    margin: .75rem 0 0;
+}
+
+.page-figure .figcaption p {
+    margin-bottom: 0;
+    font-size: inherit;
+}
+
+.project > div:first-child {
+    font-weight: bold;
+}
+
+.project p {
+    display: inline;
+}
+
+.page-sections > .page-figure,
+.direct-contact .dotted,
+.direct-contact img.full {
+    margin-block: 0;
+}
+
+.direct-contact h3 {
+    margin-top: 0;
+}
+
+.direct-contact .dotted {
+    padding-block: 1rem;
+}
+
+.subnavigation {
+    margin-top: 2.5rem;
+}
+
+.subnavigation ul {
+    margin: 0;
+}
+
+.subnavigation li {
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+}
+
+.subnavigation ul li::before {
+    content: none;
+}
+
+.subnavigation a {
+    display: block;
+    padding-block: .875rem;
+}
+
 #notebook {
     background: var(--mist);
     margin: 40px 0;
@@ -534,16 +642,6 @@ article .h2,
     margin-top: 3em;
 }
 
-.subnavigation {
-    margin-top: 30px;
-}
-
-.subnavigation li {
-    border-top: 1px solid #e6e6e6;
-    padding: 10px 0;
-    font-weight: bold;
-}
-
 .pager {
     display: flex;
     align-items: center;
@@ -573,14 +671,6 @@ ul.pagination li::before {
 
 .fas, .fab, .far {
     width: 30px;
-}
-
-.project {
-    margin-bottom: 30px;
-}
-
-.project p {
-    display: inline
 }
 
 .card-head {
@@ -659,26 +749,42 @@ iframe {
 
 }
 
-/* START Startup Page */
+/* Process cards on Startup and RiskMatrix */
+.steps {
+    display: grid;
+    gap: 1.875rem;
+}
+
 .steps .card {
-    padding: 0 0 20px 0 !important;
-    background-image: none !important;
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-.steps-startup {
-    background: transparent;
+.steps h3,
+.steps p {
+    margin: 0;
 }
 
-.costs {
-    margin-top: 30px;
-    opacity: .5
+.steps .costs {
+    color: #c1cfe0;
 }
 
-.direct-contact {
-    margin-bottom: 50px;
-}
+@media screen and (min-width: 64em) {
+    .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-/* END Startup Page */
+    .steps .card {
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+    }
+
+    .model-startup .steps .card {
+        grid-row: span 3;
+    }
+}
 
 .card {
     overflow: hidden;
@@ -713,10 +819,6 @@ iframe {
 
 .card:hover img {
     transform: scale(1.035);
-}
-
-.model-startup .listing {
-    margin-bottom: 0;
 }
 
 .figcaption {

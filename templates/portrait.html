@@ -1,5 +1,6 @@
 {% extends "layout.html" %}
 {% from "macros/team.html" import render_team %}
+{% from "macros/page_content.html" import render_subnavigation %}
 {% block head %}
     {{ super() }}
     <link rel="stylesheet" href="{{ '/static/css/portrait.css'|asseturl }}">
@@ -7,8 +8,8 @@
 
 {% block content %}
     <main class="main-content">
-        <div class="grid-container portrait">
-            <div class="portrait-text">
+        <div class="grid-container page-sections portrait">
+            <div class="page-text">
                 <p>
                     Offen für neue Herausforderungen suchen wir in enger
                     Zusammenarbeit mit unseren Kunden neue Wege. Möglich
@@ -44,7 +45,7 @@
 
             {{ render_team() }}
 
-            <section class="portrait-text">
+            <section class="page-text">
                 <h2 id="publications">Publikationen und Artikel</h2>
                 <ul class="publications">
                     <li>Reinhard Fabian: <a href="https://www.weka.ch/management/unternehmensfuehrung/newsletter-verwaltungsrat.html">Strategien im Umgang mit Cyber-Risiken</a>, Newsletter Verwaltungsrat 2024/5</li>
@@ -58,7 +59,7 @@
                 </ul>
             </section>
 
-            <section class="portrait-text">
+            <section class="page-text">
                 <h2>Unser Standort</h2>
                 <p>Wir entwickeln Software mitten in der Schweiz in der Stadt Luzern.</p>
                 <p>Seantis AG<br />
@@ -79,14 +80,6 @@
             </div>
         </div>
 
-        {% if this.children %}
-            <nav class="grid-container subnavigation" aria-label="Weitere Informationen zu Seantis">
-                <ul class="portrait-columns">
-                    {% for child in this.children if not child.hidden %}
-                        <li><a href="{{ child.path }}">{{ child.title }}</a></li>
-                    {% endfor %}
-                </ul>
-            </nav>
-        {% endif %}
+        {{ render_subnavigation(this, 'Weitere Informationen zu Seantis') }}
     </main>
 {% endblock %}

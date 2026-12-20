@@ -1,0 +1,55 @@
+{% macro render_figure(src, alt='', caption=none, wide=false) %}
+    <figure class="page-figure{% if not wide %} page-text{% endif %}" data-aos="fade-up">
+        <div class="dotted">
+            <img src="{{ src|url }}" alt="{{ alt }}">
+        </div>
+        {% if caption %}
+            <figcaption class="figcaption">{{ caption }}</figcaption>
+        {% endif %}
+    </figure>
+{% endmacro %}
+
+{% macro render_subnavigation(page, label='Weitere Informationen') %}
+    {% if page.children %}
+        <nav class="grid-container subnavigation" aria-label="{{ label }}">
+            <ul class="page-text">
+                {% for child in page.children if not child.hidden %}
+                    <li><a href="{{ child.path }}">{{ child.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
+{% endmacro %}
+
+{% macro render_post(post) %}
+    <main class="grid-container main-content">
+        {% set image = post.attachments.images.first() %}
+        {% if image %}
+            {{ render_figure(image) }}
+        {% endif %}
+        <div class="page-text">
+            {{ post.body }}
+        </div>
+    </main>
+{% endmacro %}
+
+{% macro render_contact(role) %}
+    <div class="direct-contact page-text">
+        <div class="grid-x grid-margin-x">
+            <div class="medium-6 cell">
+                <h2>Ansprechpartner</h2>
+                <h5>Fabian Reinhard</h5>
+                <p>{{ role }}</p>
+                <p>
+                    <i class="far fa-envelope"></i> <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a><br />
+                    <i class="fas fa-phone"></i> +41 41 511 22 50
+                </p>
+            </div>
+            <div class="medium-6 cell">
+                <div class="dotted">
+                    <img class="full" src="{{ '/static/img/team/Fabian-Reinhard.jpg'|url }}" alt="Fabian Reinhard">
+                </div>
+            </div>
+        </div>
+    </div>
+{% endmacro %}

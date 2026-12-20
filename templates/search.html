@@ -1,15 +1,10 @@
 {% extends "layout.html" %}
 {% block content %}
-
-    <div class="grid-container">
-        <div class="grid-x grid-margin-x">
-            <div class="large-9 large-offset-1 medium-9 medium-offset-1 cell">
-                <div id="search_content">
-                    <div id="tipue_search_content"></div>
-                </div>
-            </div>
+    <main class="grid-container">
+        <div id="search_content" class="page-text">
+            <div id="tipue_search_content"></div>
         </div>
-    </div>
+    </main>
 {% endblock %}
 {% block scripts %}
     $(document).ready(function() {

@@ -1,10 +1,5 @@
 .portrait {
-    display: grid;
     row-gap: clamp(2.5rem, 5vw, 4rem);
-}
-
-.portrait-text {
-    max-width: 46rem;
 }
 
 .portrait-columns {
@@ -19,32 +14,18 @@
     }
 }
 
-.portrait h2 {
-    font-size: clamp(1.6rem, 2.6vw, 2rem);
-    margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
-}
-
-.portrait p:last-child,
-.portrait ul,
-.portrait .card {
+.team-grid p:last-child,
+.team-grid ul,
+.team-grid .card {
     margin-bottom: 0;
 }
 
-.portrait p,
-.publications li {
+.team-grid p {
     text-wrap: pretty;
 }
 
-.team-label {
-    margin-bottom: .5rem;
-    font-size: .8rem;
-    font-weight: 500;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
 .team-grid {
+    max-width: 29rem;
     row-gap: 1.875rem;
 }
 
@@ -63,8 +44,12 @@
     margin: 0;
 }
 
-/* Each pair shares rows for the photo, name, role, biography and links. */
 @media screen and (min-width: 48em) {
+    .team-grid {
+        max-width: 60rem;
+    }
+
+    /* Each pair shares rows for the photo, name, role, biography and links. */
     .team-grid .card {
         display: grid;
         grid-row: span 5;
@@ -120,24 +105,4 @@
 
 .image-band iframe {
     display: block;
-}
-
-.subnavigation ul {
-    margin: 0;
-    row-gap: 0;
-}
-
-.subnavigation li {
-    padding: 0;
-    border-color: var(--line);
-    font-weight: 500;
-}
-
-.subnavigation ul li::before {
-    content: none;
-}
-
-.subnavigation a {
-    display: block;
-    padding-block: .875rem;
 }
