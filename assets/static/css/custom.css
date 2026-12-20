@@ -714,10 +714,7 @@ footer a:is(:hover, :focus-visible), .team a:hover {
 }
 
 #swissmadesoftware {
-    width: 160px;
-    background: white;
-    padding: .2rem .55rem;
-    border-radius: .2rem;
+    width: 190px;
 }
 
 #copyright {
