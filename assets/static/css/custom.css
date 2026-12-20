@@ -673,7 +673,7 @@ article .h2,
 }
 
 .slider-position {
-    margin-left: auto;
+    margin-inline-end: auto;
     font-variant-numeric: tabular-nums;
     font-size: .9375rem;
     color: var(--muted);

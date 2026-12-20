@@ -110,8 +110,8 @@
     color: var(--sky);
 }
 
-.feature-index {
-    margin-left: auto;
+.feature-count {
+    margin-inline-end: auto;
 }
 
 .feature-track {
