@@ -371,25 +371,21 @@
 }
 
 @media screen {
+    /* Dim the white tile and logo together to preserve pale lettering. */
     [data-theme="dark"] .customer-logos a {
-        background: #b8c8d7;
-        isolation: isolate;
-    }
-
-    /* Blend white backgrounds into the tile while keeping pale lettering visible. */
-    [data-theme="dark"] .customer-logos img {
-        mix-blend-mode: multiply;
+        filter: brightness(.78);
     }
 
     [data-theme="dark"] .customer-logos a:is(:hover, :focus-visible) {
-        background: #d6e1eb;
+        filter: none;
+        outline-color: var(--panel-blue);
         box-shadow: none;
     }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
     [data-theme="dark"] .customer-logos a {
-        transition: background-color .18s ease;
+        transition: filter .18s ease;
     }
 }
 
