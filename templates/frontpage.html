@@ -54,7 +54,8 @@
 {% endmacro %}
 
 {% macro feature_photo(filename, alt, first=false) %}
-    {{ responsive_image('/static/img/' ~ filename, alt=alt, widths=(480, 800, 1120, 1440, 1920, 2560), sizes='100vw',
+    {{ responsive_image('/static/img/frontpage/' ~ filename, alt=alt, jpeg_quality=85,
+        widths=(480, 800, 1120, 1440, 1920, 2560), sizes='100vw',
         loading='eager' if first else 'lazy', fetchpriority='high' if first else 'low') }}
 {% endmacro %}
 
@@ -67,7 +68,8 @@
     <section class="features" aria-label="Projekte im Fokus" aria-roledescription="Karussell">
         <div class="feature-slides" aria-live="polite" aria-atomic="true">
             <article class="feature" aria-hidden="false">
-                {{ feature_photo('pc24.jpg', 'Eine Pilatus PC-24 im Flug über einen See', first=true) }}
+                {{ feature_photo('PC-24-Super-Versatile-Jet-6.png',
+                    'Eine Pilatus PC-24 fliegt über einen See und eine Brücke', first=true) }}
                 {% call feature_column() %}
                     <div class="feature-caption">
                         <h2>Ein digitaler Konfigurator <span>für die Pilatus Flugzeugwerke.</span></h2>
@@ -78,8 +80,9 @@
                     </div>
                 {% endcall %}
             </article>
-            <article class="feature" aria-hidden="true">
-                {{ feature_photo('brain.jpg', 'Anatomisches Modell des Schädels mit Blutgefässen') }}
+            <article class="feature feature-doctor" aria-hidden="true">
+                {{ feature_photo('getty-images-hDRjBA0nap0-unsplash.jpg',
+                    'Ein Arzt mit Stethoskop arbeitet am Laptop') }}
                 {% call feature_column() %}
                     <div class="feature-caption">
                         <h2>Daten werden komplexer. <span>Unsere Lösungen bleiben einfach.</span></h2>
@@ -91,7 +94,8 @@
                 {% endcall %}
             </article>
             <article class="feature" aria-hidden="true">
-                {{ feature_photo('lucerne.jpg', 'Die Reuss und die Luzerner Altstadt im Abendlicht') }}
+                {{ feature_photo('cedric-letsch-LkuV5bbBK8M-unsplash.jpg',
+                    'Blick über die Luzerner Altstadt und den Vierwaldstättersee auf die Berge') }}
                 {% call feature_column() %}
                     <div class="feature-caption">
                         <h2>Wir entwickeln Software <span>im Herzen der Schweiz.</span></h2>
@@ -102,8 +106,9 @@
                     </div>
                 {% endcall %}
             </article>
-            <article class="feature" aria-hidden="true">
-                {{ feature_photo('coding.jpg', 'Ein Entwickler prüft den Quellcode am Bildschirm') }}
+            <article class="feature feature-parliament" aria-hidden="true">
+                {{ feature_photo('hansjorg-keller-GAfoU0t8tsg-unsplash.jpg',
+                    'Der Nationalratssaal im Bundeshaus in Bern') }}
                 {% call feature_column() %}
                     <div class="feature-caption">
                         <h2>Cloud für die <span>öffentliche Verwaltung.</span></h2>

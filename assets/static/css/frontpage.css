@@ -2,6 +2,7 @@
 .features {
     --panel-padding: clamp(1.5rem, 2.35vw, 2.125rem);
     display: grid;
+    isolation: isolate;
     grid-template-rows: minmax(1.5rem, 1fr) auto auto;
 }
 
@@ -32,6 +33,20 @@
 
 .feature[aria-hidden="true"] img {
     display: none;
+}
+
+.feature-parliament img {
+    object-position: center bottom;
+}
+
+@media screen and (min-width: 40em) {
+    /* Shift the doctor clear of the caption and fade the photo's right edge. */
+    .feature-doctor img {
+        margin-left: -24%;
+        object-position: center 5%;
+        mask-image: linear-gradient(to right, black 72%, transparent);
+        z-index: -1;
+    }
 }
 
 .feature-row {

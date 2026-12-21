@@ -4,7 +4,7 @@ from lektor.imagetools import Thumbnail, get_image_info, make_image_thumbnail
 from lektor.pluginsystem import Plugin
 
 
-def image_variants(src, widths):
+def image_variants(src, widths, jpeg_quality=None):
     """Use Lektor's thumbnail builder for both attachments and static images."""
     ctx = get_ctx()
     # The search index also renders templates, but only extracts their text.
@@ -21,16 +21,23 @@ def image_variants(src, widths):
     if fmt not in ("jpeg", "png") or not width:
         return []
 
-    # Only generate smaller copies. Reuse the original as the largest
-    # candidate when it is already within the requested range.
+    # Lektor uses the URL extension for the output format. For photos, also
+    # encode the full-width candidate so the browser never loads the master.
+    url_path = src.url_path
+    if jpeg_quality is not None:
+        url_path = url_path.rsplit(".", 1)[0] + ".jpg"
+
     variants = []
     for target in widths:
-        if target >= width:
+        if target >= width and jpeg_quality is None:
             variants.append(Thumbnail(src.url_path, width, height))
+        else:
+            variants.append(make_image_thumbnail(
+                ctx, filename, url_path, width=min(target, width),
+                upscale=False, quality=jpeg_quality
+            ))
+        if target >= width:
             break
-        variants.append(make_image_thumbnail(
-            ctx, filename, src.url_path, width=target, upscale=False
-        ))
     return variants
 
 

@@ -1,5 +1,5 @@
-{% macro responsive_image(src, alt='', widths=(400, 800, 1440), sizes='(max-width: 48em) calc(100vw - 40px), 696px', loading='lazy', fetchpriority=none, id=none, class_name=none, size=none) -%}
-    {% set variants = image_variants(src, widths) -%}
+{% macro responsive_image(src, alt='', widths=(400, 800, 1440), sizes='(max-width: 48em) calc(100vw - 40px), 696px', loading='lazy', fetchpriority=none, id=none, class_name=none, size=none, jpeg_quality=none) -%}
+    {% set variants = image_variants(src, widths, jpeg_quality=jpeg_quality) -%}
     {% set fallback = variants[1] if variants|length > 1 else variants|first -%}
     {% if not size and fallback %}{% set size = (fallback.width, fallback.height) %}{% endif -%}
     <img src="{{ (fallback or src)|url }}" alt="{{ alt }}"
