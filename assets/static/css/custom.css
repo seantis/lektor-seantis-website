@@ -973,9 +973,11 @@ footer a:is(:hover, :focus-visible), .team a:hover {
 }
 
 .footer-badges {
-    display: flex;
-    align-items: center;
-    gap: clamp(.6rem, 1.5vw, 1.4rem);
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    place-items: center;
+    align-content: center;
+    gap: .75rem 1.5rem;
 }
 
 .footer-badges img {
@@ -984,7 +986,11 @@ footer a:is(:hover, :focus-visible), .team a:hover {
     height: auto;
 }
 
-#swissmadesoftware {
+.footer-wordmark {
+    grid-column: 1 / -1;
+}
+
+.footer-wordmark img {
     width: 190px;
 }
 
@@ -1052,29 +1058,26 @@ footer a:is(:hover, :focus-visible), .team a:hover {
     color: white;
 }
 
-@media screen and (min-width: 36em) {
+@media screen and (min-width: 36em) and (max-width: 47.9375em) {
     .footer-content {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .footer-badges {
         grid-column: 1 / -1;
+        justify-content: center;
+    }
+}
+
+@media screen and (min-width: 48em) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr auto;
     }
 }
 
 @media screen and (min-width: 50em) {
     #copyright > span {
         flex: 1 0 auto;
-    }
-}
-
-@media screen and (min-width: 60em) {
-    .footer-content {
-        grid-template-columns: 1fr 1fr auto;
-    }
-
-    .footer-badges {
-        grid-column: auto;
     }
 }
 
