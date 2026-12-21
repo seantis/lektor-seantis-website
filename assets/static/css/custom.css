@@ -397,6 +397,10 @@ p img {
     color: var(--ink);
 }
 
+:is(.site-search, .page-search) input::placeholder {
+    color: var(--muted);
+}
+
 :is(.site-search, .page-search) input:focus {
     border-color: var(--blue);
     background-color: var(--surface);
