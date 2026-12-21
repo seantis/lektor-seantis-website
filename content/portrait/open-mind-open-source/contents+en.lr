@@ -1,0 +1,29 @@
+title: Open minds, open source
+---
+description: For us, open source starts with a set of principles. Sharing code gives people the freedom to learn from each other and build better software together.
+---
+body:
+
+<h2 id="free-software" tabindex="-1">What is free software?</h2>
+
+The [GNU Project](https://www.gnu.org/philosophy/free-sw.en.html) describes free software in terms of the freedoms it gives users and their communities. Anyone can **run, copy, share, study, change, and improve the software**. The word “free” has the same meaning here as in “free speech.” The price is a separate question.
+
+<h2 id="github" tabindex="-1">Our projects on GitHub</h2>
+
+We publish our open-source projects under two GitHub organizations.
+
+- [Seantis](https://github.com/seantis)
+- [OneGov](https://github.com/onegov)
+
+<h2 id="technologies" tabindex="-1">Technologies we use</h2>
+
+Our teams work with a wide range of open-source technologies.
+
+- **[Python](https://www.python.org/)** is an object-oriented scripting language used to build applications such as Zope and Plone.
+- **[Pyramid](https://docs.pylonsproject.org/)** is a lightweight web application framework.
+- **[Morepath](https://morepath.readthedocs.io/en/latest/)** is a web application framework.
+- **[OpenVox](https://openvoxproject.org)** automates our server configuration.
+- **[Git](https://git-scm.com/)** is a free, distributed version control system.
+- **[Ubuntu](https://www.ubuntu.com/)** is the operating system we use on our servers. It combines the Linux kernel with core system tools, most of which come from the GNU Project.
+- **[PostgreSQL](https://www.postgresql.org/)** is a free object-relational database management system.
+- **[NGINX](https://nginx.org/en/)** is an HTTP server and reverse proxy known for its performance, stability, wide range of features, and flexible configuration.

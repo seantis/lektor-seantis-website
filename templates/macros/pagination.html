@@ -11,10 +11,10 @@
                 <span class="slider-progress" style="--progress: {{ page / pages }}"></span>
                 <span class="total">{{ '%02d'|format(pages) }}</span>
             </span>
-            <span class="show-for-sr" aria-current="page">Seite {{ page }} von {{ pages }}</span>
+            <span class="show-for-sr" aria-current="page">{{ _('pagination.position')|format(page=page, pages=pages) }}</span>
             {% for rel, direction, name in [
-                ('prev', 'arrow-left', 'Vorherige Seite'),
-                ('next', 'arrow-right', 'Nächste Seite')
+                ('prev', 'arrow-left', _('pagination.previous')),
+                ('next', 'arrow-right', _('pagination.next'))
             ] %}
                 {% set target = pagination[rel] if pagination else none %}
                 {% if target %}

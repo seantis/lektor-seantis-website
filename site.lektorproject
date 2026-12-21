@@ -4,6 +4,16 @@ url = https://www.seantis.ch
 locale = de_CH
 url_style = absolute
 
+[alternatives.de]
+name = Deutsch
+primary = yes
+locale = de_CH
+
+[alternatives.en]
+name = English
+url_prefix = /en/
+locale = en_US
+
 [packages]
 lektor-atom = 0.4.0
 

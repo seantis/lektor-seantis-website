@@ -3,27 +3,27 @@
     {{ responsive_image('/static/img/team/' ~ filename, alt=alt, widths=(380, 720), sizes='(max-width: 30em) 75vw, 372px') }}
 {% endmacro %}
 
-{% macro render_team() %}
+{% macro render_team(en) %}
+{% set uzh = 'https://www.uzh.ch/en.html' if en else 'http://www.uzh.ch' %}
+{% set key_path = '/portrait/pgp-keys/' if en else 'https://www.seantis.ch/portrait/pgp-keys/' %}
 <section class="team">
-    <p class="section-label">Wir machen es möglich</p>
-    <h2 id="team" tabindex="-1">Unser Team</h2>
+    <p class="section-label">{{ _('team.label') }}</p>
+    <h2 id="team" tabindex="-1">{{ _('team.heading') }}</h2>
     <div class="portrait-columns team-grid">
         <div class="card">
             {{ team_photo('Fabian-Reinhard.jpg', 'Fabian Reinhard') }}
             <div class="card-section">
                 <div>
                     <h3 class="h4">Fabian Reinhard</h3>
-                    <p>M A UZH</p>
+                    <p>{{ _('team.fabian.degree') }}</p>
                 </div>
-                <p><strong>Managing Partner<br />
-                        Solution Architect</strong>
+                <p><strong>{{ _('team.role.managing_partner') }}<br />
+                        {{ _('team.role.solution_architect') }}</strong>
                 </p>
                 <div class="bio">
-                    <p>Fabian studierte Politikwissenschaften, VWL und Allgemeines Staatsrecht. Er
-                        forscht aktuell als freier Doktorand am fakultätsübergreifenden Kompetenzzentrum "<a
-                            href="https://www.dsi.uzh.ch">Digital Society Initiative</a>“ (DSI) der <a
-                            href="http://www.uzh.ch">Universität Zürich</a> zum Thema Cybersecurity. Fabian bringt
-                        digitale Kompetenz in mehrere KMU-Verwaltungsräte.</p>
+                    <p>{{ _('team.fabian.bio')|safe|format(
+                        uzh=uzh,
+                        dsi='https://www.dsi.uzh.ch/en.html' if en else 'https://www.dsi.uzh.ch') }}</p>
                     <ul>
                         <li>Hermes 5 Foundation</li>
                         <li>ITIL V3 Foundation</li>
@@ -32,10 +32,10 @@
                 <p class="team-contacts">
                     <a href="mailto:fabian.reinhard@seantis.ch"><i
                             class="far fa-envelope"></i>fabian.reinhard@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/fabian-reinhard.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}fabian-reinhard.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/freinhard"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                     <a target="_blank" href="https://www.linkedin.com/in/fabian-reinhard/"><i
                             class="fab fa-linkedin"></i>LinkedIn</a>
                 </p>
@@ -46,26 +46,23 @@
             <div class="card-section">
                 <div>
                     <h3 class="h4">Dr. Tobias Reinhard</h3>
-                    <p>dipl. inform. UZH</p>
+                    <p>{{ _('team.tobias.degree') }}</p>
                 </div>
-                <p><strong>Partner<br />
-                        Software Engineer, Leitung IT</strong>
+                <p><strong>{{ _('team.role.partner') }}<br />
+                        {{ _('team.tobias.role') }}</strong>
                 </p>
                 <div class="bio">
-                    <p>Tobias studierte Informatik an der <a href="http://www.uzh.ch">Universität
-                            Zürich</a> und promovierte ebenda im Bereich Requirements Engineering. Er ist
-                        verantwortlich für die Bereiche technische Spezifikation sowie Entwicklung. Tobias ist der
-                        Kopf hinter unserer Plattform <a href="http://www.healthdata.ai">HealthData.ai</a>. Tobias
-                        programmiert selbst, weil es für ihn keine Theorie ohne Praxis und vice versa geben kann.
-                    </p>
+                    <p>{{ _('team.tobias.bio')|safe|format(
+                        uzh=uzh,
+                        healthdata='http://www.healthdata.ai') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:tobias.reinhard@seantis.ch"><i
                             class="far fa-envelope"></i>tobias.reinhard@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/tobias-reinhard.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}tobias-reinhard.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/treinhard"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -74,21 +71,19 @@
             <div class="card-section">
                 <div>
                     <h3 class="h4">Chantal Trutmann</h3>
-                    <p>BSc Hochschule Luzern</p>
+                    <p>{{ _('team.degree.hslu') }}</p>
                 </div>
-                <p><strong>Software Engineer</strong></p>
+                <p><strong>{{ _('team.role.software_engineer') }}</strong></p>
                 <div class="bio">
-                    <p>Chantal hat an der Hochschule Luzern Informatik studiert. Zuvor hat sie eine
-                        Lehre als Mediamatikerin absolviert. In ihrer Freizeit findet man sie in der Boulderhalle
-                        oder in der Natur mit ihrem Hund Haku.</p>
+                    <p>{{ _('team.chantal.bio') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:chantal.trutmann@seantis.ch"><i
                             class="far fa-envelope"></i>chantal.trutmann@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/chantal-trutmann.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}chantal-trutmann.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/BreathingFlesh"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -98,21 +93,17 @@
                 <div>
                     <h3 class="h4">Christof Weickhardt</h3>
                 </div>
-                <p><strong>Software Engineer</strong></p>
+                <p><strong>{{ _('team.role.software_engineer') }}</strong></p>
                 <div class="bio">
-                    <p>Christof Weickhardt studiert Data Science an der FHNW in Brugg-Windisch und hat
-                        einen Hintergrund in Software und DevOps Engineering. Schon früh interessierte er sich für
-                        das Programmieren und experimentierte mit Technologien. Wenn er sich nicht gerade in
-                        Technologie vertieft, findet man ihn beim Wandern oder bei Abenteuern mit der Jungwacht
-                        Blauring.</p>
+                    <p>{{ _('team.christof.bio') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:christof.weickhardt@seantis.ch"><i
                             class="far fa-envelope"></i>christof.weickhardt@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/christof-weickhardt.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}christof-weickhardt.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/somehowchris"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -121,24 +112,21 @@
             <div class="card-section">
                 <div>
                     <h3 class="h4">Claudio Pilotti</h3>
-                    <p>BSc Hochschule Luzern/FHZ</p>
+                    <p>{{ _('team.claudio.degree') }}</p>
                 </div>
-                <p><strong>Software Engineer<br>
-                        Informationssicherheitsbeauftragter (ISB)</strong></p>
+                <p><strong>{{ _('team.role.software_engineer') }}<br>
+                        {{ _('team.claudio.role') }}</strong></p>
                 <div class="bio">
-                    <p>Nach der Berufslehre zum Informatiker absolvierte Claudio
-                        ein Informatikstudium an der <a href="https://www.hslu.ch/de-ch/informatik/">Hochschule
-                            Luzern</a>. DevOps ist für ihn die ideale Mischung: Software entwickeln und dafür zu
-                        sorgen, dass diese auch zuverlässig läuft. In der Freizeit tauscht Claudio die Tastatur
-                        gerne gegen Wanderschuhe, Kochlöffel oder eine Gartenschere ein.</p>
+                    <p>{{ _('team.claudio.bio')|safe|format(
+                        hslu='https://www.hslu.ch/en/lucerne-school-of-information-technology/' if en else 'https://www.hslu.ch/de-ch/informatik/') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:claudio.pilotti@seantis.ch"><i
                             class="far fa-envelope"></i>claudio.pilotti@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/claudio-pilotti.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}claudio-pilotti.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/strfx"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -147,21 +135,19 @@
             <div class="card-section">
                 <div>
                     <h3 class="h4">Cyrill Küttel</h3>
-                    <p>BSc Hochschule Luzern</p>
+                    <p>{{ _('team.degree.hslu') }}</p>
                 </div>
-                <p><strong>Software Engineer</strong></p>
+                <p><strong>{{ _('team.role.software_engineer') }}</strong></p>
                 <div class="bio">
-                    <p>Cyrill hat einen Bachelor of Science in Informatik an der Hochschule
-                        Luzern. Softwareentwicklung war für ihn schon immer Quelle für Inspiration und Faszination.
-                        In seiner Freizeit spielt er gerne Unihockey, Schach und diverse andere Sportarten.</p>
+                    <p>{{ _('team.cyrill.bio') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:cyrill.kuettel@seantis.ch"><i
                             class="far fa-envelope"></i>cyrill.kuettel@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/cyrill-kuettel.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}cyrill-kuettel.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/cyrillkuettel"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -172,20 +158,18 @@
                     <h3 class="h4">David Salvisberg</h3>
                     <p>BSc ETH</p>
                 </div>
-                <p><strong>Software Engineer</strong></p>
+                <p><strong>{{ _('team.role.software_engineer') }}</strong></p>
                 <div class="bio">
-                    <p>David hat einen Bachelor of Science in Elektrotechnik und Informationstechnologie
-                        von der <a href="http://www.ethz.ch">ETH Zürich</a>. Er arbeitete an einem Spital in der
-                        Medizininformatik und ist bestens vertraut mit *nix Systemen. Python war für ihn Liebe auf
-                        den ersten Blick.</p>
+                    <p>{{ _('team.david.bio')|safe|format(
+                        eth='https://ethz.ch/en.html' if en else 'http://www.ethz.ch') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:david.salvisberg@seantis.ch"><i
                             class="far fa-envelope"></i>david.salvisberg@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/david-salvisberg.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}david-salvisberg.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/Daverball"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -194,15 +178,11 @@
             <div class="card-section">
                 <div>
                     <h3 class="h4">Hermann Bitzi</h3>
-                    <p>dipl. Projektmanager NDS HF</p>
+                    <p>{{ _('team.hermann.degree') }}</p>
                 </div>
-                <p><strong>Fachberater admin.digital</strong></p>
+                <p><strong>{{ _('team.hermann.role') }}</strong></p>
                 <div class="bio">
-                    <p>Hermann verfügt über langjährige Erfahrung in der Führung von
-                        Informatik-Projekten in der öffentlichen Verwaltung. Als ehemaliger Gemeindepräsident kennt
-                        er die Herausforderungen an die Gemeinden bei der Umsetzung von digitalen Auftritten und
-                        Dienstleistungen und kann diese kompetent beraten und unterstützen. Seine Freizeit widmet er
-                        seiner Familie, der Blasmusik und langen Radtouren in Europa.</p>
+                    <p>{{ _('team.hermann.bio') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:hermann.bitzi@seantis.ch"><i
@@ -216,23 +196,19 @@
             <div class="card-section">
                 <div>
                     <h3 class="h4">Reto Tschuppert</h3>
-                    <p>dipl. Ing. FH</p>
+                    <p>{{ _('team.reto.degree') }}</p>
                 </div>
-                <p><strong>Software Engineer</strong></p>
+                <p><strong>{{ _('team.role.software_engineer') }}</strong></p>
                 <div class="bio">
-                    <p>Reto hat nach der Berufslehre zum Elektromonteur an der
-                        Fachhochschule Luzern Elektrotechnik studiert. In seiner Freizeit bereist Reto gerne die
-                        Welt, insbesondere die USA. Ausserdem ist er aktiv im <a target="_blank"
-                            href="https://pontoniereluzern.ch">Pontonier Sportverein Luzern</a>, wo er mit Ruder
-                        und Stachel die Reuss überquert.</p>
+                    <p>{{ _('team.reto.bio')|safe|format(club='https://pontoniereluzern.ch') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:reto.tschuppert@seantis.ch"><i
                             class="far fa-envelope"></i>reto.tschuppert@seantis.ch</a>
-                    <a href="https://www.seantis.ch/portrait/pgp-keys/reto-tschuppert.asc"><i
-                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a href="{{ key_path }}reto-tschuppert.asc"><i
+                            class="fas fa-key"></i>{{ _('team.pgp') }}</a>
                     <a target="_blank" href="https://github.com/tschuppi81"><i
-                            class="fab fa-github"></i>Github</a>
+                            class="fab fa-github"></i>{{ _('team.github') }}</a>
                 </p>
             </div>
         </div>
@@ -242,14 +218,10 @@
                 <div>
                     <h3 class="h4">Haku</h3>
                 </div>
-                <p><strong>Good Boy 🐶</strong></p>
+                <p><strong>{{ _('team.haku.role') }}</strong></p>
                 <div class="bio">
-                    <p>Haku nimmt gerne und freiwillig an langen Sitzungen teil, im Gegensatz zu seinen
-                        Kolleginnen und Kollegen. Zu Hakus wichtigsten Aufgaben zählt das freudige Begrüssen seiner
-                        Mitarbeiter und das Schlafen während der Arbeitszeit. Er fängt Frisbee und hat mehr Follower
-                        auf Social Media als alle anderen des Teams zusammengezählt.</p>
-                    <p>Haku ist ein reinrassiger Welsh Corgi Cardigan mit der Fellfarbe "blue merle" und dem etwas
-                        aussergewöhnlichem Langhaar-Gen.</p>
+                    <p>{{ _('team.haku.bio') }}</p>
+                    <p>{{ _('team.haku.coat') }}</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:haku@seantis.ch"><i class="far fa-envelope"></i>haku@seantis.ch</a>

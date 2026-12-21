@@ -1,0 +1,28 @@
+_slug: ebikon-digital
+---
+title: Digital services for the municipality of Ebikon
+---
+description: Ebikon’s new portal gives residents easy access to municipal information and services at any time of day.
+---
+customer: [Municipality of Ebikon](https://www.ebikon.ch)
+---
+technology: OneGov Cloud, Python
+---
+task: Ebikon wanted residents to be able to use municipal services whenever it suited them. “You’ll find a wide range of electronic forms at our online service desk. Whether you need proof of residence or an extension on your tax return, you can take care of it from home or on the go,” says Roland Beyeler, the municipality’s communications officer.
+
+He says more services are on the way. “We’ll keep developing ebikon.ch. We’ve already put much of our plan into practice, and we’ll keep adding features such as credit card payments.”
+---
+solution: The new website runs on OneGov Cloud. “When we worked with Seantis, we always tried to look at features from the user’s perspective and improve them accordingly,” says Beyeler. “That’s how we came up with the featured topics we can put directly on the homepage. We also gave the events calendar a fresh look and made it easy for clubs and event organizers to update it themselves.”
+---
+benefit: The portal follows the Swiss federal guidelines for accessible websites under the Disability Discrimination Act and the international Web Content Accessibility Guidelines. To protect privacy and keep information secure, the municipality stores sensitive data exclusively in a certified Swiss data center. Staff who manage content on ebikon.ch sign in with two-factor authentication.
+---
+links:
+
+- [Municipality of Ebikon](https://www.ebikon.ch)
+- [OneGov Cloud](https://www.onegovcloud.ch)
+---
+overview_client: Municipality of Ebikon
+---
+overview_description: Ebikon’s municipal portal gives residents around-the-clock access to information and services.
+---
+image_alt: A person using Ebikon’s municipal services on a smartphone.

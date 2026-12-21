@@ -1,0 +1,28 @@
+_slug: privatim
+---
+title: A shared workspace for data protection commissioners
+---
+description: A new platform makes it easier for Swiss federal, cantonal, and municipal data protection commissioners to work together.
+---
+customer: [privatim, the Conference of Swiss Data Protection Commissioners](https://www.privatim.ch)
+---
+technology: Pyramid, Python
+---
+task: As the Conference of Swiss Data Protection Commissioners, *privatim* advocates for data protection. It helps municipalities, cantons, and the federal government share information regularly so they can coordinate their work and make better use of their resources.
+---
+solution: Members can use the new platform to find information about public consultations and discuss proposed responses with fellow data protection experts. They can also share updates from working groups, organize meetings, and take minutes.
+---
+benefit: The platform gives *privatim* members a convenient way to keep one another informed. Publishing the source code under an open-source license supports long-term use of the software and promotes transparency and information security.
+---
+links:
+
+- [privatim, the Conference of Swiss Data Protection Commissioners](https://www.privatim.ch)
+- [Source code on GitHub](https://github.com/seantis/privatim)
+---
+overview_client: privatim
+---
+overview_title: A shared platform for data protection
+---
+overview_description: Federal, cantonal, and municipal data protection commissioners collaborate in one shared workspace.
+---
+image_alt: Contact list and search tool on the privatim platform.

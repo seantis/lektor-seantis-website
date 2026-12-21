@@ -1,0 +1,17 @@
+_slug: scqm
+---
+title: Rheumatology research and quality management
+---
+description: The SCQM Foundation runs a research platform for long-term studies of inflammatory rheumatic diseases.
+---
+customer: [SCQM Foundation](http://www.scqm.ch)
+---
+technology: [Zope](http://www.zope.org)
+---
+task: For more than 15 years, the SCQM Foundation has maintained Switzerland’s national rheumatology cohort database. It holds detailed patient records. A distinctive feature of SCQM is the way it combines long-term X-ray records with a feedback system that helps physicians make treatment decisions.
+---
+solution: More than 300 hospitals and medical practices use the web application to track the course of patients’ rheumatic diseases. Physicians record detailed information about disease activity and medication and enroll patients in a central biobank. The SCQM Biobank stores biological samples for biomedical research. Patients have their own accounts so they can view their records and report how they experience the disease over time.
+---
+benefit: Charts show how each patient’s condition and medication change over time. Researchers use aggregated, pseudonymized data in their studies. Physicians at the SCQM Foundation regularly publish their findings in leading international journals.
+---
+image_alt: A line chart in the SCQM portal showing changes in disease activity over time.

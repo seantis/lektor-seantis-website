@@ -1,0 +1,26 @@
+_slug: lucerne-government-directory
+---
+title: The Canton of Lucerne takes its government directory online
+---
+description: A digital government directory is the next step in Lucerne’s move to online services. The new web application makes it easy to find out who handles a particular issue and how to reach them.
+---
+customer: [Canton of Lucerne](https://www.lu.ch)
+---
+technology: [OneGov Cloud](https://admin.digital)
+---
+task: The directory helps anyone find organizations, public officials, and government employees in the Canton of Lucerne. The web application replaces a static document.
+---
+solution: A ticketing system makes it easier for people inside and outside the administration to request changes. Staff follow a consistent process to review and handle each request. An interface connects the directory directly to the tool that sets up telephone services. The directory is available on the web, as a PDF, and as open data in JSON format.
+---
+benefit: Lucerne is the fourth canton, after Zug, Appenzell Ausserrhoden, and Basel-Stadt, to use the Swiss open-source platform OneGov Cloud for its digital government directory. Residents can quickly find the information they need and see which office is responsible.
+---
+links:
+
+- [Lucerne government directory](https://staatskalender.lu.ch)
+- [OneGov Cloud](https://admin.digital)
+---
+overview_title: Lucerne’s government directory goes digital
+---
+overview_description: Who can help with my question? Lucerne’s digital directory lists the responsibilities and contact details of government offices.
+---
+image_alt: The Lucerne government directory on a smartphone.

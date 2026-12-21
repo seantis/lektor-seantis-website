@@ -48,7 +48,7 @@ if (shareActions) {
     if (document.body.classList.contains('model-search')) {
         const query = new URLSearchParams(location.search).get('q')?.trim();
         if (query) url.searchParams.set('q', query);
-    } else if (url.pathname === '/404.html') {
+    } else if (url.pathname === '/404.html' || url.pathname === '/en/404.html') {
         url.pathname = location.pathname;
     }
 

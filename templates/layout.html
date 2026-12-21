@@ -2,10 +2,13 @@
 {% from "macros/page_intro.html" import render_page_intro -%}
 {% from "macros/footer.html" import render_footer -%}
 {% from "macros/metadata.html" import metadata -%}
-{% set meta = bag('page_metadata').get(this.record.path, {}) -%}
-{% set language = meta.lang or ('en' if this.path.endswith('-en') else 'de') -%}
+{% set en = this.alt == 'en' -%}
+{% set content_id = 'content' if en else 'inhalt' -%}
+{% set other = counterpart(this) -%}
+{% set meta = bag('page_metadata_en' if en else 'page_metadata').get(this.record.path, {}) -%}
+{% set language = 'en' if en else meta.lang or ('en' if this.path.endswith('-en') else 'de') -%}
 <!doctype html>
-<html class="no-js" lang="{{ language }}" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+<html class="no-js" lang="{{ 'en-US' if en else language }}" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
 
 <head>
     {%- block head %}
@@ -15,6 +18,10 @@
     <meta name="color-scheme" content="light dark">
     {% include "theme.html" %}
     {{ metadata(this, meta, language) }}
+    {% if other and this.path not in ('/404.html', '/search') %}
+        <link rel="alternate" hreflang="de-CH" href="{{ (other if en else this)|url(external=true) }}">
+        <link rel="alternate" hreflang="en-US" href="{{ (this if en else other)|url(external=true) }}">
+    {% endif %}
     <link rel="stylesheet" href="{{ '/static/css/foundation.min.css'|asseturl }}">
     <link rel="stylesheet" href="{{ '/static/css/fira.css'|asseturl }}">
     <link rel="stylesheet" href="{{ '/static/css/fontawesome.min.css'|asseturl }}">
@@ -28,17 +35,22 @@
 <body class="model-{{ this._model }}">
 
     {% set main_menu = [
-        ['/portrait', 'Über uns', ''],
-        ['/softwareentwicklung', 'Softwareentwicklung', ''],
-        ['/services', 'Services', ''],
-        ['/success-stories', 'Erfolgsgeschichten', '']
+        ['/portrait', _('nav.about'), ''],
+        ['/softwareentwicklung', _('nav.development'), ''],
+        ['/services', _('nav.services'), ''],
+        ['/success-stories', _('nav.case_studies'), '']
     ] %}
     {% set extra_menu = [
         ['/news', 'News', ''],
-        ['/careers', 'Jobs', ''],
+        ['/careers', _('nav.careers'), ''],
         ['/blog', 'Blog', ''],
-        ['/contact', 'Kontakt', 'contact']
+        ['/contact', _('nav.contact'), 'contact']
     ] %}
+    {% if en %}
+        {% set available = site.get_root(alt='en').children.filter(in_language)|map(attribute='path')|list %}
+        {% set main_menu = main_menu|selectattr(0, 'in', available)|list %}
+        {% set extra_menu = extra_menu|selectattr(0, 'in', available)|list %}
+    {% endif %}
 
     {% macro nav_links(items) %}
         {% for href, title, class_ in items %}
@@ -50,11 +62,11 @@
         {% endfor %}
     {% endmacro %}
 
-    <a href="#inhalt" class="skip-link" lang="de">Zum Inhalt</a>
-    <div lang="de" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+    <a href="#{{ content_id }}" class="skip-link" lang="{{ this.alt }}">{{ _('nav.skip') }}</a>
+    <div lang="{{ this.alt }}" class="off-canvas position-left" id="offCanvas" data-off-canvas>
 
         <!-- Close button -->
-        <button class="close-button" aria-label="Menü schliessen" type="button" data-close>
+        <button class="close-button" aria-label="{{ _('nav.close') }}" type="button" data-close>
             {{ icon('x', 24) }}
         </button>
 
@@ -69,41 +81,59 @@
     </div>
 
     <div class="off-canvas-content" data-off-canvas-content>
-        <header class="site-header" lang="de">
-            <nav class="grid-container site-nav" aria-label="Hauptnavigation">
-                <a class="nav-home" href="{{ '/'|url }}" aria-label="Home" {% if this.path == '/' %}aria-current="page"{% endif %}>
+        <header class="site-header" lang="{{ this.alt }}">
+            <nav class="grid-container site-nav" aria-label="{{ _('nav.main') }}">
+                <a class="nav-home" href="{{ '/'|url }}" aria-label="{{ _('nav.home') }}" {% if this.path == '/' %}aria-current="page"{% endif %}>
                     {{ icon('house', 20) }}
                 </a>
                 {{ nav_links(main_menu) }}
                 <div class="nav-extra">
-                    <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+                    <button class="theme-toggle" type="button" aria-label="{{ _('theme.dark_mode') }}" aria-pressed="false">
                         {{ icon('moon', 20) }}
                         {{ icon('sun', 20) }}
                     </button>
                     {{ nav_links(extra_menu) }}
                 </div>
                 <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
-                    aria-label="Menü öffnen">
+                    aria-label="{{ _('nav.open') }}">
                     {{ icon('menu', 26) }}
                 </button>
             </nav>
         </header>
-        <div class="brand" lang="de">
+        <div class="brand" lang="{{ this.alt }}">
             <div class="grid-container">
                 {% set logo = '/static/img/logo.svg'|asseturl %}
-                <a class="brand-logo" href="{{ '/'|url }}" style="--logo: url('{{ logo }}')">
-                    <img src="{{ logo }}" alt="Seantis – Startseite" width="226" height="65">
-                </a>
+                <div class="brand-identity">
+                    <a class="brand-logo" href="{{ '/'|url }}" style="--logo: url('{{ logo }}')">
+                        <img src="{{ logo }}" alt="{{ _('nav.logo_alt') }}" width="226" height="65">
+                    </a>
+                    {% if other %}
+                        <nav class="language-switch hide-for-print" aria-label="{{ _('nav.language') }}">
+                            {% for code, alternative in config.ALTERNATIVES.items() %}
+                                {# Lektor stores the configured default name under "en". #}
+                                {% set label = alternative.name.en %}
+                                {% if this.alt == code %}
+                                    <span aria-current="true" title="{{ label }}">
+                                        <span aria-hidden="true">{{ code|upper }}</span><span class="show-for-sr">{{ label }}</span>
+                                    </span>
+                                {% else %}
+                                    <a href="{{ other|url }}" lang="{{ code }}" hreflang="{{ code }}"
+                                       aria-label="{{ label }}" title="{{ label }}">{{ code|upper }}</a>
+                                {% endif %}
+                            {% endfor %}
+                        </nav>
+                    {% endif %}
+                </div>
                 <div class="site-search">
-                    <button type="button" class="search-toggle" aria-label="Suche" aria-controls="search-form"
+                    <button type="button" class="search-toggle" aria-label="{{ _('search.label') }}" aria-controls="search-form"
                         aria-expanded="false">
                         {{ icon('search', 20) }}
                         {{ icon('x', 22) }}
                     </button>
                     <form id="search-form" action="{{ '/search'|url }}" role="search">
-                        <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff"
-                            placeholder="Suchbegriff">
-                        <button type="submit" class="button">{{ icon('search', 17) }} Suchen</button>
+                        <input type="search" name="q" id="tipue_search_input" aria-label="{{ _('search.term') }}"
+                            placeholder="{{ _('search.placeholder') }}">
+                        <button type="submit" class="button">{{ icon('search', 17) }} {{ _('search.submit') }}</button>
                     </form>
                 </div>
             </div>
@@ -111,7 +141,7 @@
 
         <div class="site-content">
             {% if this._model != 'frontpage' %}
-                {% call render_page_intro(this, language) %}
+                {% call render_page_intro(this, language, content_id) %}
                     {% block intro_action %}{% endblock %}
                 {% endcall %}
             {% endif %}
@@ -119,7 +149,7 @@
             {% block content %}{% endblock %}
         </div>
 
-        {{ render_footer() }}
+        {{ render_footer(this.alt) }}
     </div>
 
     <script src="{{ '/static/js/jquery.min.js'|asseturl }}"></script>

@@ -1,0 +1,26 @@
+_slug: basel-stadt-government-directory
+---
+title: Connecting the Basel-Stadt government directory to Azure AD
+---
+description: The Canton of Basel-Stadt’s new digital government directory connects directly to Azure AD, its enterprise identity service.
+---
+customer: [Canton of Basel-Stadt](https://www.bs.ch)
+---
+technology: [OneGov Cloud](https://admin.digital)
+---
+task: The directory makes it easy for anyone to find organizations, public officials, and government employees in Basel-Stadt. We worked closely with the cantonal chancellery and the canton’s IT department, IT BS, to refine the application.
+---
+solution: Basel-Stadt chose the digital government directory from OneGov Cloud. Together with IT BS, we connected it to Azure AD. The directory synchronizes the identities and access permissions of administrative users with Azure AD. Support for single sign-on (SSO) and multifactor authentication makes Azure AD a good fit for external cloud applications such as OneGov Cloud.
+---
+benefit: Basel-Stadt is the third canton, after Zug and Appenzell Ausserrhoden, to use the Swiss open-source platform OneGov Cloud for its government directory.
+---
+links:
+
+- [Basel-Stadt government directory](https://staatskalender.bs.ch)
+- [OneGov Cloud](https://admin.digital)
+---
+overview_client: Canton of Basel-Stadt
+---
+overview_title: Azure AD for Basel-Stadt’s government directory
+---
+image_alt: List of organizations in the digital government directory for Basel-Stadt.

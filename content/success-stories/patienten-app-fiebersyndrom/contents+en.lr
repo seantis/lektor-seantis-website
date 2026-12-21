@@ -1,0 +1,26 @@
+_slug: periodic-fever-patient-app
+---
+title: A patient app for tracking periodic fever syndromes
+---
+description: Seantis developed a tool for the JIR Cohort to assess disease activity in people with periodic fever syndromes.
+---
+customer: [JIR Cohort](https://www.jircohorte.org)
+---
+technology: Pyramid, Python
+---
+task: The first symptoms of hereditary periodic fever syndromes usually appear in childhood. Patients experience recurring episodes of fever and inflammation. These syndromes affect very few people and are classified as rare diseases.
+
+A better understanding of the causes has opened up new treatment options. With targeted drug therapies available, clinicians need a validated tool to assess disease activity and measure how well treatment works. The goal is to improve care for children and adolescents and help researchers understand these diseases.
+---
+solution: The JIR Cohort (Juvenile Inflammatory Rheumatism) is an international, multicenter observational study of children and adolescents with inflammatory rheumatic diseases. Its modular design allows clinicians to use the platform both as an electronic health record and for research. The study’s main objective is to investigate the safety and effectiveness of disease-modifying antirheumatic drugs (DMARDs) in children and adolescents.
+---
+benefit: Patients or their parents can record fever episodes on a calendar in the app. The calendar makes it easy to see how episodes change over time. Patients and their physicians can both access the records. The data informs patient care and supports medical research.
+---
+links:
+
+- [JIR Cohort](https://www.jircohorte.org)
+- [HealthData.ai](https://www.healthdata.ai)
+---
+overview_title: An app for people with periodic fever syndromes
+---
+image_alt: Home screen and calendar view of the app for tracking fever episodes.

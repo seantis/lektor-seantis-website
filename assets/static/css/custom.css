@@ -241,7 +241,8 @@ p img {
     transform: none;
 }
 
-#inhalt:focus {
+#inhalt:focus,
+#content:focus {
     outline: none;
 }
 
@@ -292,6 +293,44 @@ p img {
 .brand {
     background: var(--surface);
     padding-block: 1.25rem;
+}
+
+.brand-identity, .language-switch {
+    display: flex;
+    align-items: center;
+}
+
+.brand-identity {
+    gap: clamp(.5rem, 3vw, 2rem);
+}
+
+.language-switch {
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    font-size: .875rem;
+    font-weight: 500;
+    padding: .125rem;
+}
+
+.language-switch > * {
+    padding: .5rem .675rem;
+    line-height: 1.25;
+    border-radius: inherit;
+}
+
+.language-switch [aria-current] {
+    color: var(--on-blue);
+    background: var(--blue);
+}
+
+.language-switch a:hover {
+    background: var(--mist);
+}
+
+@media screen and (min-width: 64em) {
+    .site-header[lang="en"] .nav-extra {
+        width: 16rem;
+    }
 }
 
 .brand-logo {

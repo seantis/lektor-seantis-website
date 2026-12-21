@@ -1,0 +1,27 @@
+_slug: regional-events-calendar
+---
+title: What’s happening near you?
+---
+description: An online events calendar brings together the cultural activities a region has to offer.
+---
+customer: [Canton of Zug](http://www.zg.ch), [Bernese Oberland](http://www.berneroberland.ch), [City of Thun](http://www.thun.ch), [Municipality of Hünenberg](http://www.huenenberg.ch), [Municipality of Risch Rotkreuz](http://www.rischrotkreuz.ch), [Municipality of Steinhausen](http://www.steinhausen.ch)
+---
+technology: [Plone](http://www.plone.org)
+---
+task: Concerts, exhibitions, sporting events, theater performances, and talks by business leaders are just some of the activities people can discover in the online calendar.
+---
+solution: The calendar brings regional events together in one place. Visitors can filter by type of event, location, and date to find something that interests them.
+---
+benefit: Visitors can also submit their own events. Editors review each submission before publishing it in the calendar.
+---
+links:
+
+- [Canton of Zug](https://veranstaltungen.zug.ch/veranstaltungen)
+- [Bernese Oberland](http://veranstaltungen.berneroberland.ch)
+- [Municipality of Hünenberg](http://veranstaltungen.huenenberg.ch)
+- [Municipality of Risch Rotkreuz](http://veranstaltungen.rischrotkreuz.ch)
+- [Municipality of Steinhausen](http://veranstaltungen.zug.ch/veranstaltungen-steinhausen/veranstaltungen)
+---
+overview_client: Cantons, regions, and municipalities
+---
+image_alt: A list of events alongside a map of the venues.

@@ -12,6 +12,6 @@
         {% for story in this.pagination.items %}
             {{ story_card(story, lazy=not loop.first) }}
         {% endfor %}
-        {{ render_pagination('Weitere Erfolgsgeschichten', this.pagination) }}
+        {{ render_pagination(_('story.more'), this.pagination) }}
     </main>
 {% endblock %}

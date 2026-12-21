@@ -1,0 +1,29 @@
+_slug: neuenkirch-room-booking
+---
+title: Online room booking for Neuenkirch
+---
+description: The municipality of Neuenkirch has invested in more space for local clubs and cultural activities. Its new booking system makes it easy to reserve municipal facilities online.
+---
+customer: [Municipality of Neuenkirch](https://www.neuenkirch.ch)
+---
+technology: OneGov Cloud, Python
+---
+task: Neuenkirch offers residents a wide range of cultural, sports, and recreational activities. To give these activities a home, the municipality invested CHF 9 million in a new music and cultural center. The building houses the music school and provides space for community groups, including brass bands and choirs. As part of the expansion, municipal officials, the school, and the music school decided to evaluate digital booking systems to make reserving rooms simpler and more transparent.
+---
+solution: Students at the [Lucerne University of Applied Sciences and Arts](https://www.hslu.ch) evaluated the options as part of a student project. The municipality chose the [admin.digital](https://www.admin.digital) booking system. Municipal and school administrators set the hours of availability for each room and specified when staff and outside groups could book it.
+
+The system prevents double bookings and checks that each request includes all the information staff need. Once people select a room and time slot, they enter their contact details and any other required information, review the form, and confirm the booking. A ticketing system routes external requests that require approval to the appropriate staff.
+---
+benefit: People can check room availability at any time and book online. Staff track and process requests in the ticketing system. The system automatically notifies the people responsible for the rooms, including building custodians, about bookings and occupancy. This helps Neuenkirch make the most of its facilities and keeps the booking process straightforward for everyone involved.
+---
+links:
+
+- [Neuenkirch room reservations](https://reservation.neuenkirch.ch)
+- [OneGov Cloud](https://www.admin.digital)
+- [Luzerner Zeitung on Neuenkirch’s new cultural center](https://www.luzernerzeitung.ch/zentralschweiz/kanton-luzern/neuenkirch-gemeindepraesident-zum-neuen-kulturraum-endlich-ist-alles-unter-einem-dach-vereint-ld.2341601)
+---
+overview_title: Booking municipal facilities online
+---
+overview_description: Community groups and artists can reserve rooms in Neuenkirch online.
+---
+image_alt: A musical ensemble rehearsing in a room provided by the municipality of Neuenkirch.

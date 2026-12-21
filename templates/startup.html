@@ -3,44 +3,45 @@
 {% from "macros/page_content.html" import render_figure %}
 {% from "macros/sidebar.html" import render_contact %}
 
+{% set process_id = 'process' if this.alt == 'en' else 'vorgehen' %}
 {% block intro_action %}
-    <a href="#vorgehen">{{ icon('arrow-right') }} Vorgehen und Kosten</a>
+    <a href="#{{ process_id }}">{{ icon('arrow-right') }} {{ _('startup.process') }}</a>
 {% endblock %}
 
 {% block content %}
     <main class="grid-container main-content page-sections">
         <div class="sidebar-layout">
-            {{ render_figure('/static/img/meeting.jpg', alt='Zwei Teammitglieder bei einer Besprechung') }}
+            {{ render_figure('/static/img/meeting.jpg', alt=_('startup.meeting_alt')) }}
             <section class="page-text">
                 {{ this.body }}
             </section>
-            {{ render_contact('Solution Architect', this.title, informal=true) }}
+            {{ render_contact(_('team.role.solution_architect'), this.title, informal=true) }}
         </div>
 
         {{ render_figure('/static/img/sketches.png',
-            alt='Skizzen von Patienten am Empfang, im Wartezimmer und im Gespräch mit dem Arzt',
-            loading='lazy', caption='Die Skizzen zeigen, wer die Anwendung in der Arztpraxis wann nutzt.') }}
+            alt=_('startup.sketches_alt'),
+            loading='lazy', caption=_('startup.sketches_caption')) }}
 
-        <section aria-labelledby="vorgehen">
+        <section aria-labelledby="{{ process_id }}">
             <div class="page-text">
-                <h2 id="vorgehen" tabindex="-1">Vorgehen und Kosten</h2>
-                <p>Von der ersten Idee bis zum Minimum Viable Product (MVP) planen wir <strong>6–8 Wochen</strong> ein. Die drei Schritte kosten zusammen <strong>CHF&nbsp;37'500</strong>.</p>
+                <h2 id="{{ process_id }}" tabindex="-1">{{ _('startup.process') }}</h2>
+                <p>{{ _('startup.overview')|safe }}</p>
             </div>
             <div class="team steps" data-aos="fade-up">
                 <div class="card">
-                    <h3>Ideation Workshop</h3>
-                    <p>Gemeinsam entwerfen wir das Konzept für deinen Prototyp. Wir beschreiben die wichtigsten Anwendungsfälle als User Stories und skizzieren die Benutzeroberfläche.</p>
-                    <p class="costs"><span>5 Personentage</span> <span>CHF 7'500</span></p>
+                    <h3>{{ _('startup.ideation') }}</h3>
+                    <p>{{ _('startup.ideation_text') }}</p>
+                    <p class="costs"><span>{{ _('startup.ideation_effort') }}</span> <span>{{ _('startup.ideation_price') }}</span></p>
                 </div>
                 <div class="card">
-                    <h3>Rapid Prototyping</h3>
-                    <p>Im ersten Sprint bauen wir einen interaktiven Prototyp. Damit können deine künftigen Nutzerinnen und Nutzer die Abläufe ausprobieren und dir Rückmeldung geben.</p>
-                    <p class="costs"><span>10 Personentage</span> <span>CHF 15'000</span></p>
+                    <h3>{{ _('startup.prototype') }}</h3>
+                    <p>{{ _('startup.prototype_text') }}</p>
+                    <p class="costs"><span>{{ _('startup.prototype_effort') }}</span> <span>{{ _('startup.prototype_price') }}</span></p>
                 </div>
                 <div class="card">
-                    <h3>Minimum Viable Product</h3>
-                    <p>Im zweiten Sprint entwickeln wir aus dem Prototyp eine erste Version mit den nötigen Grundfunktionen. Jetzt kannst du dein Produkt mit Kunden im Alltag testen.</p>
-                    <p class="costs"><span>10 Personentage</span> <span>CHF 15'000</span></p>
+                    <h3>{{ _('startup.mvp') }}</h3>
+                    <p>{{ _('startup.mvp_text') }}</p>
+                    <p class="costs"><span>{{ _('startup.mvp_effort') }}</span> <span>{{ _('startup.mvp_price') }}</span></p>
                 </div>
             </div>
         </section>

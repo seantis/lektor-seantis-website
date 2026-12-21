@@ -1,0 +1,34 @@
+_slug: zug-cantonal-council-compensation
+---
+title: Digital compensation statements for the Zug Cantonal Council
+---
+description: The Zug Cantonal Council uses admin.digital to track meeting attendance and calculate compensation. Council members, committee chairs, and administrative staff use the same system from the first time entry to the final statement.
+---
+image_caption: Photo by KEYSTONE SDA
+---
+customer: [Canton of Zug](https://www.zg.ch)
+---
+technology: [admin.digital](https://www.admin.digital), Python
+---
+task: The council pays different rates for plenary sessions, committee work, and time spent reviewing documents. To calculate compensation, staff need reliable records of who attended each meeting, how much time each member spent, and what role they held. Staff also need to see which records are complete and which members still need to submit information. Once calculated, the amounts must be available to payroll and accounting.
+---
+solution: The parliamentary administration module in admin.digital handles this process through the parliamentary compensation system (PAS). Council members record the time they spend reviewing documents. Committee chairs can record attendance for individual members or the entire committee at once. Administrative staff can also enter attendance for a full plenary session in one step. The system draws member information from the central records that the Canton of Zug already maintains.
+
+Staff can set annual rates that include cost-of-living adjustments. For each pay period, the system tallies the hours by type of work and applies the corresponding rate.
+
+Once the chair has recorded all committee work for the period, the person responsible must confirm that the committee’s records are complete. The system then notifies the administrative team. Closing the pay period locks the records against further changes.
+---
+benefit: The council now has a single system for recording parliamentary work and calculating compensation. Importing member records eliminates duplicate data entry, and staff can process attendance for an entire meeting at once.
+
+Members receive individual PDF statements. Reports by party or committee make it easy to see how the council calculated each payment. The system generates an Excel journal and a CSV file for accounting. The entire process is digital, from recording hours to transferring the figures to the accounting software for payment.
+---
+links:
+
+- [Parliamentary administration on admin.digital](https://docs.admin.digital/services/parlamentsverwaltung/)
+- [admin.digital](https://www.admin.digital)
+---
+overview_title: How Zug pays its council members
+---
+overview_description: Plenary sessions, committee work, and document review each have their own rate. With admin.digital, members see all three on a single statement.
+---
+image_alt: A session of the Zug Cantonal Council in the council chamber.

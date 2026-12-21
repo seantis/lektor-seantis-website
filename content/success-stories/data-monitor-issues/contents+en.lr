@@ -1,0 +1,31 @@
+_slug: data-monitor-issues
+---
+title: Improving data quality in medical studies
+---
+description: The new Issue Tracker brings tools for reviewing medical data and checking its quality directly into HealthData.ai.
+---
+customer: [Fondation rhumatismes-enfants-suisse](http://www.fondationres.org)
+---
+technology: [HealthData.ai](http://www.healthdata.ai)
+---
+task: To ensure data quality in medical research, study teams need to identify missing data points and entries that differ from expected values.
+---
+solution: Data monitors open an issue whenever they find an unexpected, unclear, or missing value. Other users can see a list of issues that relate to data they entered and check the status of each one.
+
+![List of open issues](/success-stories/data-monitor-issues/issues.png)
+
+Users with the Data Monitor role can flag issues without seeing sensitive personal information such as patient names. Clinical staff review each issue and close it once they have answered the question. Data monitors can track all open issues and their status at a glance.
+---
+benefit: Study teams can review data without copying it into external lists and then back into the platform. The Issue Tracker reduces the chances of introducing errors during review and improves the quality of the study data.
+
+![An issue alongside the data it concerns](/success-stories/data-monitor-issues/issue-context.png)
+---
+links:
+
+- [HealthData.ai](http://www.healthdata.ai)
+- [Fondation rhumatismes-enfants-suisse](http://www.fondationres.org)
+- [Lausanne University Hospital (CHUV)](https://www.chuv.ch)
+---
+overview_title: Checking the quality of medical data
+---
+image_alt: An open question about data quality with a field for the study team’s comments.

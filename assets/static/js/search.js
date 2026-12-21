@@ -2,17 +2,22 @@
     const query = new URLSearchParams(location.search).get('q')?.trim();
     if (!query) return;
 
+    const languageLink = document.querySelector('.language-switch a');
+    if (languageLink) languageLink.search = new URLSearchParams({q: query});
+
     const main = document.querySelector('main[data-index]');
+    const messages = JSON.parse(main.dataset.messages);
+    const format = (message, values) => message.replace(/\{(\w+)\}/g, (_, key) => values[key]);
     const help = document.getElementById('search-help');
     const status = document.querySelector('.page-intro .lead');
     const template = document.getElementById('search-result');
     const pager = main.querySelector('.slider-pagination');
 
     document.getElementById('tipue_search_input').value = query;
-    document.title = `Suche nach «${query}» | Seantis AG`;
-    document.querySelector('.page-intro h1').textContent = `Suchresultate für «${query}»`;
+    document.title = format(messages.title, {query});
+    document.querySelector('.page-intro h1').textContent = format(messages.heading, {query});
     status.setAttribute('role', 'status');
-    status.textContent = 'Suche läuft …';
+    status.textContent = messages.loading;
     help.hidden = true;
 
     const normalize = value => value.toLowerCase().normalize('NFD')
@@ -75,7 +80,7 @@
         pager.querySelector('.current').textContent = number(page);
         pager.querySelector('.total').textContent = number(pages);
         pager.querySelector('.slider-progress').style.setProperty('--progress', page / pages);
-        pager.querySelector('[aria-current]').textContent = `Seite ${page} von ${pages}`;
+        pager.querySelector('[aria-current]').textContent = format(messages.page, {page, pages});
         for (const button of pager.querySelectorAll('[data-step]')) {
             const next = page + Number(button.dataset.step);
             button.disabled = next < 1 || next > pages;
@@ -102,14 +107,15 @@
 
     searchIndex().then(matches => {
         if (matches.length) {
-            status.textContent = `${matches.length} Treffer`;
+            const count = matches.length;
+            status.textContent = format(count === 1 ? messages.one : messages.other, {count});
             render(matches);
         } else {
-            status.textContent = 'Keine Treffer. Versuchen Sie einen anderen oder kürzeren Suchbegriff.';
+            status.textContent = messages.empty;
             help.hidden = false;
         }
     }).catch(() => {
-        status.textContent = 'Die Suche ist momentan nicht verfügbar. Bitte versuchen Sie es später erneut.';
+        status.textContent = messages.unavailable;
         help.hidden = false;
     });
 })();

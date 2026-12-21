@@ -1,0 +1,40 @@
+_slug: deep-learning-xray
+---
+title: Scoring X-rays with deep learning
+---
+description: Seantis and the Zurich University of Applied Sciences (ZHAW) developed a machine learning model to score joint damage on X-rays.
+---
+customer: [SCQM Foundation](http://www.scqm.ch), [Zurich University of Applied Sciences (ZHAW)](https://www.zhaw.ch/en/)
+---
+technology: [TensorFlow](https://www.tensorflow.org)
+---
+task: Rheumatoid arthritis can cause irreversible joint damage. A trained rheumatologist or radiologist typically reviews X-rays to assess the severity of bone erosion. This takes several minutes per patient.
+---
+solution: Together with [ZHAW](https://www.zhaw.ch/en/), we developed a way to assess joints on X-rays automatically using deep convolutional neural networks. We trained and validated a classification model and a regression model on X-rays of joints in the left hand, then used both models to make predictions. The [SCQM Foundation](http://www.scqm.ch) provided X-rays of more than 100,000 hand joints from its national rheumatology registry.
+---
+benefit: Automated scoring of bone erosion could help rheumatologists spend less time scoring X-rays and more time with patients.
+---
+links:
+
+- [SCQM Foundation](http://www.scqm.ch)
+- [Zurich University of Applied Sciences (ZHAW)](https://www.zhaw.ch/en/)
+---
+frontpage_sector: Medical research
+---
+frontpage_client: SCQM and ZHAW
+---
+frontpage_highlight: More than 100,000 joints
+---
+frontpage_title: on X-rays
+---
+frontpage_description: We worked with ZHAW to develop a model that assesses damage to finger joints. The X-rays came from the Swiss rheumatology registry.
+---
+frontpage_cta: Explore DeepXray
+---
+overview_client: SCQM Foundation and ZHAW
+---
+overview_title: Analyzing X-rays with deep learning
+---
+overview_description: Seantis and ZHAW developed a machine learning model that scores joint damage on X-rays.
+---
+image_alt: Yellow boxes mark the joints on an X-ray of a hand.

@@ -18,11 +18,12 @@
     </figure>
 {% endmacro %}
 
-{% macro render_subnavigation(page, label='Weitere Informationen') %}
-    {% if page.children %}
-        <nav class="grid-container subnavigation" aria-label="{{ label }}">
+{% macro render_subnavigation(page, label=none) %}
+    {% set children = page.children.filter(in_language) %}
+    {% if children %}
+        <nav class="grid-container subnavigation" aria-label="{{ label or _('nav.more') }}">
             <ul class="page-text">
-                {% for child in page.children if not child.hidden %}
+                {% for child in children %}
                     <li><a href="{{ child|url }}">{{ child.title }} {{ icon('arrow-right', 20) }}</a></li>
                 {% endfor %}
             </ul>

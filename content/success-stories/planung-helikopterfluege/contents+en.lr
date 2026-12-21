@@ -1,0 +1,44 @@
+_slug: helicopter-flight-booking
+---
+title: Planning and booking helicopter flights online
+---
+description: Seantis built an online booking tool for Linth Air Service. Customers choose their departure point and destination on an interactive map. The tool calculates the distance, flight time, and price per seat for each type of helicopter.
+---
+customer: [Linth Air Service AG](https://www.linthairservice.com)
+---
+technology: [FastAPI](https://fastapi.tiangolo.com/), [Svelte](https://svelte.dev), [swisstopo maps](https://map.geo.admin.ch), CRM integration
+---
+task: Linth Air Service wanted to make it easier for customers to plan and book helicopter flights online. Customers needed to be able to choose takeoff and landing points on a map and get real-time estimates of distance, flight time, and cost per seat. The booking tool also had to enforce Swiss rules on landings outside airfields.
+---
+solution: We integrated official maps from swisstopo as layers in the application. The maps show where the ordinance prohibits landings, including various nature reserves and residential areas. The tool also rules out landings outside airfields above 1,100 meters (3,609 feet) above sea level.
+
+Color-coded areas show customers at a glance where helicopters can land. As soon as customers mark the two points on the map, the tool calculates the distance, flight time, and cost.
+
+The application sends all the details directly to the Linth Air Service operations team. It connects to the company’s existing customer relationship management (CRM) system so the team can process bookings without having to enter the same information twice.
+---
+benefit: Customers can now handle the first stage of flight planning themselves. The map shows where takeoffs and landings are permitted, calculates the details of the flight, and lets customers send their plans to the operations team online. The CRM integration reduces manual work and the risk of transcription errors. Checking the route against the ordinance also helps the team comply with the rules for landings outside airfields.
+
+The booking tool proved its worth at the Swiss Wrestling and Alpine Festival (ESAF). Linth Air Service is now using it to book helicopter taxi flights to the World Economic Forum in Davos.
+---
+links:
+
+- [Linth Air Service](https://www.linthairservice.com)
+- [Helicopter taxi flights to the World Economic Forum](https://davos.linthairservice.com)
+---
+frontpage_sector: Aviation
+---
+frontpage_client: Linth Air Service
+---
+frontpage_title: Plan helicopter flights on the map
+---
+frontpage_description: As soon as you select a departure point and destination, you see the flight time and price per seat. The map also shows where the helicopter is allowed to land.
+---
+frontpage_cta: How flight planning works
+---
+frontpage_image_alt: A helicopter approaching a snow-covered landing site.
+---
+overview_client: Linth Air Service AG
+---
+overview_description: Choose two points on a map to see flight times and prices per seat for each type of helicopter.
+---
+image_alt: A helicopter on a snow-covered landing site in the mountains.

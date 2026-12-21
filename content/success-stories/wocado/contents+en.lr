@@ -1,0 +1,34 @@
+_slug: wocado
+---
+title: Fit for Work
+---
+description: An online tool helps physicians assess how musculoskeletal conditions affect a patient’s ability to work.
+---
+customer: Fit for Work Association
+---
+technology: [Django](https://www.djangoproject.com)
+---
+task:
+
+Primary care physicians need to weigh several factors when assessing whether patients with musculoskeletal conditions can work.
+
+- The demands of the job and the patient’s physical capacity
+- Psychosocial sources of stress
+
+The physician and patient each complete a standardized questionnaire independently. The tool compares the physician’s assessment of the patient’s physical capacity with the patient’s description of the job requirements and calculates a score.
+---
+solution:
+
+Patients can enter their information securely at the doctor’s office, and staff can print a report of the results.
+
+1. A medical assistant generates a one-time token for the patient’s questionnaire in the administrative interface.
+2. The patient signs in with the token on a device such as an iPad and completes the questionnaires.
+3. The system stores the responses and makes them available to authorized staff, including the medical assistant and physician.
+4. The physician enters their part of the assessment.
+5. The tool calculates a score and generates a printable PDF report.
+---
+benefit: The tool saves the questionnaire results and calculates the patient’s capacity for work. Both rheumatologists and primary care physicians use it.
+---
+overview_title: How can physicians assess a patient’s ability to work?
+---
+image_alt: Wocado highlights areas of physical strain on a human figure.

@@ -1,0 +1,29 @@
+_slug: digital-sustainability
+---
+title: Digital sustainability
+---
+description: We design our software and services so people can keep using, maintaining, and improving them over time.
+---
+body:
+
+## How we apply digital sustainability to OneGov Cloud
+
+- The **OneGov.ch association** brings providers and customers together to build a community.
+- OneGov Cloud is **open-source software**. The community develops it together.
+- **Open standards and interfaces** reduce dependence on individual technology providers.
+- We support **open government data** by making data publicly available.
+
+## Ten principles of digital sustainability
+
+These principles are adapted from Wikipedia’s German-language article on digital sustainability.
+
+1. **Maturity.** A digital resource must be well developed and meet high quality standards.
+2. **Transparency.** Publish the full source code of software. Use open standards to document data formats so anyone can understand them.
+3. **Semantic data.** As more information becomes digital, both people and machines need to be able to interpret it.
+4. **Geographic distribution.** Physical infrastructure matters. Storing data at a single location or running a system on a single server puts long-term availability at risk.
+5. **Free licensing.** The legal terms must allow anyone to use, modify, and redistribute the resource freely.
+6. **Shared knowledge.** Maintaining and improving digital resources takes expertise. Share practical knowledge and experience among as many people and organizations as possible.
+7. **Participation.** Everyone with the relevant skills should be able to contribute to improving and extending the resource.
+8. **Fair governance.** Distribute control as widely as possible to keep a single person or organization from dominating decisions.
+9. **Broad funding.** A diverse group of contributors should fund the infrastructure, staff, and other resources.
+10. **Sustainable development.** Digital resources and the communities that support them should also contribute to sustainable development in the broader sense.

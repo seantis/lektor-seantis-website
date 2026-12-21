@@ -1,0 +1,42 @@
+_slug: glarus-landsgemeinde
+---
+title: A digital publishing portal for the Glarus Landsgemeinde
+---
+description: The Canton of Glarus uses a new portal to publish information before, during, and after its annual open-air assembly, the Landsgemeinde.
+---
+customer: [Canton of Glarus](https://www.gl.ch)
+---
+technology: [admin.digital](https://www.admin.digital), Python
+---
+task: The [Landsgemeinde](https://www.landsgemeinde.gl.ch) brings together all eligible voters in the Canton of Glarus and serves as its highest governing body. Every voter can propose motions from the floor. That distinguishes the Glarus assembly from other cantonal assemblies and gives voters a direct say in shaping policy beyond the yes-or-no choices on a ballot. The assembly takes place outdoors on the first Sunday in May at the Zaunplatz in Glarus.
+---
+solution: In a workshop with representatives from several departments of the cantonal administration, we defined the requirements for a [minimum viable product (MVP)](/en/startup/). We identified several groups of users, including voters, staff at the cantonal chancellery, journalists, and historians. For each group, we created a persona and described how that person would use the portal.
+
+![Interface mockups for the Glarus Landsgemeinde portal](/success-stories/landsgemeinde/x-mockups-landsgemeinde-gl.png)
+
+We sketched mockups of the interface and built it in stages. Feedback from users at each stage helped us refine the design and quickly adapt the portal to the needs of each group.
+---
+benefit: People use the portal before, during, and after the assembly. A live feed with embedded videos lets viewers follow direct democracy in action. Full-text search makes it easier to find documents from the cantonal archives. The canton also publishes the data as open government data so anyone can reuse it.
+---
+links:
+
+- [Glarus Landsgemeinde](https://www.landsgemeinde.gl.ch)
+- [admin.digital](https://www.admin.digital)
+---
+frontpage_sector: Direct democracy
+---
+frontpage_client: Canton of Glarus
+---
+frontpage_highlight: Follow the Landsgemeinde
+---
+frontpage_title: with live updates
+---
+frontpage_description: Videos show the assembly at the Zaunplatz in Glarus. You can search the full text of documents from the cantonal archives.
+---
+frontpage_cta: The Landsgemeinde portal
+---
+overview_title: Following the Glarus Landsgemeinde live
+---
+overview_description: Visitors can watch videos from the assembly at the Zaunplatz in Glarus and search the full text of documents from the cantonal archives.
+---
+image_alt: Voters raise their hands at the Glarus Landsgemeinde.

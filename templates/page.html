@@ -2,12 +2,12 @@
 {% from "macros/page_content.html" import render_figure, render_subnavigation %}
 {% from "macros/sidebar.html" import render_topics, render_contact %}
 {% block content %}
-    {% set panel = bag('page_sidebars').get(this.path) %}
+    {% set panel = bag('page_sidebars_en' if en else 'page_sidebars').get(this.path) %}
     <main class="main-content">
         <div class="grid-container{% if panel %} sidebar-layout{% endif %}">
             {% set image = this.attachments.images.get(this.lead_image) %}
             {% if image %}
-                {{ render_figure(image, alt=this.image_alt or bag('image_descriptions').get(this.path, '')) }}
+                {{ render_figure(image, alt=this.image_alt or ('' if en else bag('image_descriptions').get(this.path, ''))) }}
             {% endif %}
             {% if panel and panel.topics %}
                 {{ render_topics(panel, this.title) }}

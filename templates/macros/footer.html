@@ -3,8 +3,8 @@
 {% from "macros/location.html" import office_address %}
 {% from "macros/images.html" import responsive_image %}
 
-{% macro render_footer() %}
-    <footer lang="de">
+{% macro render_footer(alt) %}
+    <footer lang="{{ alt }}">
         <div class="grid-container">
             <div class="footer-content">
                 <div>
@@ -12,16 +12,18 @@
                     <p>{{ office_address() }}</p>
                     {{ contact_details('info@seantis.ch', with_icons=true) }}
                 </div>
-                <nav aria-label="Cloud-Plattformen">
-                    <h2>Cloud-Plattformen</h2>
+                <nav aria-label="{{ _('footer.platforms') }}">
+                    <h2>{{ _('footer.platforms') }}</h2>
                     <a href="http://www.healthdata.ai">HealthData.ai</a>
                     <a href="https://admin.digital">OneGov Cloud</a>
                     <a href="http://www.mycontrol.aero">myControl.aero</a>
                 </nav>
                 <div class="footer-badges">
-                    <a href="https://www.berufsbildungplus.ch">
-                        {{ responsive_image('/static/img/vignette-sbfi.png', alt='Lehrbetrieb', widths=(80, 160, 240), sizes='76px') }}
-                    </a>
+                    {% if alt == 'de' %}
+                        <a href="https://www.berufsbildungplus.ch">
+                            {{ responsive_image('/static/img/vignette-sbfi.png', alt=_('footer.apprenticeships'), widths=(80, 160, 240), sizes='76px') }}
+                        </a>
+                    {% endif %}
                     <a href="{{ '/portrait/informationssicherheit-iso-27001/'|url }}">
                         {{ responsive_image('/static/img/attesta-iso-label-EN-27001-white.png', alt='ISO/IEC 27001:2022', widths=(80, 160, 240), sizes='76px') }}
                     </a>
@@ -32,14 +34,14 @@
             </div>
             <div id="copyright">
                 <span>© 2005–{{ None|dateformat('yyyy') }} Seantis AG</span>
-                <a href="{{ '/contact'|url }}">So erreichen Sie uns</a>
-                <a href="{{ '/datenschutzerklaerung'|url }}">Datenschutzerklärung</a>
+                <a href="{{ '/contact'|url }}">{{ _('footer.contact') }}</a>
+                <a href="{{ '/datenschutzerklaerung'|url }}">{{ _('footer.privacy') }}</a>
                 <label class="theme-choice">
-                    Farbschema
+                    {{ _('theme.scheme') }}
                     <select id="theme-choice">
-                        <option value="system">Automatisch</option>
-                        <option value="light">Hell</option>
-                        <option value="dark">Dunkel</option>
+                        <option value="system">{{ _('theme.automatic') }}</option>
+                        <option value="light">{{ _('theme.light') }}</option>
+                        <option value="dark">{{ _('theme.dark') }}</option>
                     </select>
                     {{ icon('chevron-down', 16) }}
                 </label>

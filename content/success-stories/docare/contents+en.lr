@@ -1,0 +1,46 @@
+_slug: docare
+---
+title: How docare.ch saves time and improves efficiency and safety in medical practices
+---
+description: Patients use docare.ch to register with a medical practice and describe their symptoms online before their visit. We developed the platform with MSD Merck Sharp & Dohme AG.
+---
+customer: [MSD Merck Sharp & Dohme AG](https://www.msd.ch)
+---
+technology: [HealthData.ai](http://www.healthdata.ai)
+---
+task: With docare.ch, practices can simplify the entire patient intake process, starting with online registration.
+
+“My new patients tell me about their symptoms, previous treatments, medications, and other relevant details before the appointment. That gives me more time to focus on their main concerns and makes the visit more productive for both the patient and the doctor.”
+
+**Andreas Moser**, specialist in dermatology and venereology, Affoltern am Albis
+---
+solution: We built docare.ch on HealthData.ai to connect directly to medical practice information systems. Its web service API uses [HL7® FHIR®](https://www.hl7.org/fhir/), an international standard for exchanging health information.
+---
+benefit:
+
+Patients register with the practice by entering their address and health insurance details online. The integrated [Covercard® service](http://www.covercard.ch) checks and confirms their coverage.
+
+##### More productive appointments
+
+An online questionnaire helps patients prepare to answer key questions about their medical history. Medical experts from several specialties helped design this process for collecting information before the visit.
+
+##### More time with patients
+
+The practice can review all the information a patient has provided at a glance. Patients can record the medications they take by selecting them from a built-in list of drugs approved by Swissmedic.
+
+##### About MSD Merck Sharp & Dohme AG
+
+MSD is one of the world’s leading research-based biopharmaceutical companies, with a history spanning more than 125 years. It employs over 700 people in Switzerland and more than 69,000 worldwide. Its mission is to help improve health around the world.
+---
+links:
+
+- [MSD Merck Sharp & Dohme AG](https://www.msd.ch)
+- [HealthData.ai](http://www.healthdata.ai)
+---
+overview_client: MSD
+---
+overview_title: Less paperwork before a doctor’s visit
+---
+overview_description: Patients can use docare.ch to register online and report their symptoms before an appointment.
+---
+image_alt: An illustration of a smartphone with speech bubbles, documents, and information for a medical practice.

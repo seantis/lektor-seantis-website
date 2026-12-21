@@ -18,18 +18,56 @@ to the full collection only.
 
 ## Images and languages
 
-Add the lead image description in the editor's **Image description** field.
-`image_descriptions.json` provides defaults for existing pages by path. Update
-the description when replacing the image.
+German pages keep their original URLs. For US English, add `contents+en.lr`
+next to the page's `contents.lr`. Use `_slug` for the English URL under `/en/`.
+Keep News and Blog in their original languages. Older articles marked with
+`-en` or a `lang` override retain their language within the original archive.
 
-The default language is German. The site uses English for paths ending in
-`-en`. Use `page_metadata.json` for exceptions by page path. Each entry
-can override `lang`, the browser `title` or the search engine `description`.
-These values leave the visible headline and lead unchanged.
+Lektor inherits missing fields. Translate all visible text, including summaries,
+links, and image descriptions. Set a field such as `links:` explicitly to an
+empty value to omit it. Dates, images, and story priorities can be shared.
+Use final English URLs in Markdown links and the original paths for attachments.
+Use record paths with the `url` filter in templates.
+
+For English pages, use `page_sidebars_en.json` and `page_metadata_en.json`.
+Both use the same record paths as the German files. Match topic keys to
+the English heading IDs.
+
+Add the lead image description in the editor's **Image description** field.
+`image_descriptions.json` supplies defaults for the original pages. English
+pages use their own descriptions. Update both when replacing an image.
+
+## Template translations
+
+Edit the `msgstr` for a given key in
+[`de_CH`](../translations/de_CH/LC_MESSAGES/messages.po) or
+[`en_US`](../translations/en_US/LC_MESSAGES/messages.po). This includes the
+homepage slides, navigation, team biographies, and messages used by JavaScript.
+Lektor reads the PO files directly and tracks them as build dependencies.
+Page content stays in the corresponding `.lr` files.
+
+Use literal keys such as `{{ _('nav.about') }}` in templates. After adding
+or removing keys, run these commands from the project root and fill in both
+catalogs. Keep placeholders such as `%(awards)s` and `{count}` intact.
+Only use `|safe` for reviewed HTML, before `|format` so link values are escaped.
+
+```sh
+pot=$(mktemp)
+env/bin/pybabel extract -F babel.cfg --sort-output --add-location=file -o "$pot" .
+env/bin/pybabel update -i "$pot" -d translations -w 96 --no-fuzzy-matching --ignore-pot-creation-date
+```
+
+Check the catalogs, language switches, internal links, archive exclusions,
+search results, and sitemap after building.
+
+```sh
+env/bin/lektor build
+env/bin/python scripts/check_translations.py "$(env/bin/lektor project-info --output-path)"
+```
 
 ## Open Graph previews
 
-Use `og_title` and `og_description` in `page_metadata.json` to customise a
+Use `og_title` and `og_description` in the language's page metadata to customize a
 shared link without changing its browser title or search description.
 
 Attach `og_image.jpg` or `og_image.png` to a page for a dedicated preview.

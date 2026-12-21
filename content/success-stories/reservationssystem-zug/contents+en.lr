@@ -1,0 +1,40 @@
+_slug: zug-room-booking
+---
+title: The Canton of Zug chooses open-source software for room reservations
+---
+description: The Canton of Zug and its municipalities are introducing a shared online booking system for rooms and facilities. The system runs on the open-source platform admin.digital and will roll out to every municipality in the coming months.
+---
+customer: [Canton of Zug](https://www.zg.ch)
+---
+technology: [admin.digital](https://www.admin.digital), Python
+---
+task: As part of the 11+1 project, Zug’s cantonal and municipal administrations (IGI Zug) are moving their municipal websites to a common platform. The project team is expanding the platform to meet the needs of government offices, schools, and municipalities. One of their top priorities is a shared system for booking rooms and facilities.
+---
+solution: We’re bringing an online booking application already in use in the Canton of Zug to more municipalities. The open-source software from admin.digital gives participating organizations the flexibility to maintain and improve the system together over time. Alongside the rollout, we’re adding features identified in a detailed assessment of the needs of 11+1 participants.
+---
+benefit: With [**admin.digital**](https://www.admin.digital), Seantis provides a proven booking system with high standards for security and availability. The canton, schools, and municipalities all use the same application. Organizations already using the booking tool can move to the new platform and gain access to the additional features without a separate migration. The project also includes automated transfers of existing reservations.
+
+Following a successful launch in the City of Zug, the remaining municipalities will adopt the system over the coming months.
+---
+links:
+
+- [City of Zug room reservations](https://tools.stadtzug.ch)
+- [admin.digital](https://www.admin.digital)
+---
+frontpage_sector: Public administration
+---
+frontpage_client: Canton of Zug
+---
+frontpage_highlight: One reservation system
+---
+frontpage_title: for the canton and its municipalities
+---
+frontpage_description: Through the open-source platform admin.digital, municipalities, schools, and cantonal offices in Zug can make their rooms available for online reservations.
+---
+frontpage_cta: Zug’s reservation system
+---
+overview_title: One booking system for the canton and its municipalities
+---
+overview_description: Municipalities, schools, and cantonal offices offer rooms for booking through the open-source platform admin.digital.
+---
+image_alt: An empty event space with floor-to-ceiling windows overlooking Lake Zug.

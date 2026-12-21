@@ -1,0 +1,70 @@
+title: DevOps services
+---
+headline: Software operations, maintenance, and support
+---
+description: Once your software goes live, we keep it running and support the people who use it.
+---
+image_alt: Monitoring dashboard showing CPU usage, memory usage, and network traffic on a server over 24 hours.
+---
+body:
+
+We provide monitoring, maintenance, support, and application management on our cloud infrastructure.
+
+<h2 id="server-management" tabindex="-1">Server management</h2>
+
+We manage all our servers with **configuration management tools** such as [OpenVox](https://openvoxproject.org) and [Ansible](https://www.ansible.com/). These tools let us define and document the configuration of every server and roll out changes and updates across all servers in a controlled way.
+
+### Server health monitoring
+
+We **monitor server health** continuously. A central event service on a separate server records these metrics and displays them on a dashboard.
+
+- CPU, memory, and swap usage
+- Disk usage
+- Network traffic
+- Swappiness
+- HTTP and HTTPS connections
+- Disk I/O
+- Memcached connections
+- Processes
+
+### Service monitoring
+
+Our monitoring tool requests pages at regular intervals and checks their status. If a web server or application problem makes a page unavailable, the **monitoring tool sends an alert**. It notifies designated contacts by email or text message according to a predefined **escalation plan**.
+
+We check the application itself, just as a visitor would when opening a page in a browser. This lets us identify outages and other problems right away. If you’d like, we can also notify your team automatically at a later escalation stage, for example, after an hour of downtime.
+
+To keep monitoring independent of our own infrastructure, we use [NodePing](https://nodeping.com/), an external provider that checks websites from locations around the world.
+
+Our **management dashboard** gives you a simple overview of all active services and their status. You can open it directly from a link without logging in. It works on smartphones, too.
+
+We set up the dashboard and configure the underlying monitoring system for you. As soon as a service moves from staging to production, we add it to the dashboard and enable **text alerts** for downtime. That keeps the dashboard up to date as new services go live.
+
+<h2 id="backups" tabindex="-1">Backups and recovery</h2>
+
+Our **backup infrastructure** uses incremental backups. We compress the data on the source server and transfer it over an encrypted network connection to a dedicated **off-site backup server**.
+
+We retain **incremental backups** on three schedules.
+
+- Daily backups for seven days
+- Weekly backups for four weeks
+- Monthly backups for three months
+
+For especially critical services, we use database *write-ahead logs* to continuously replicate data to external *object storage*. Even if a server fails completely, we lose no more than 30 minutes of data. The data stays in Switzerland, and we encrypt it before it leaves the server.
+
+Automated monitoring alerts us to any problems with the daily backup process. We also run [ZFS](https://en.wikipedia.org/wiki/ZFS) scrubs to check the integrity of the data on disk.
+
+Once a week, we copy the data from the off-site backup server to encrypted storage media and deposit them in a safe deposit box at a Swiss bank. These **air-gapped backups** have no connection to any network or the internet.
+
+We conduct regular **recovery tests** to verify that we can restore the data. We restore backups to virtual servers in accordance with the confidentiality, integrity, and availability categories in our [information security management system](/en/about/information-security-iso-27001/).
+
+<h2 id="sla" tabindex="-1">Service level agreement (SLA)</h2>
+
+We agree on **response times and service availability** with you and document them in a service level agreement.
+
+If scheduled server maintenance is likely to interrupt a service, we notify you in advance. Our internal **Schedule Maintenance** tool sends a standard email to a designated contact list, including a calendar invitation for the maintenance window.
+
+We also prepare a short **operations manual** with contact details, a list of services, and the relevant URLs.
+
+<h2 id="iso" tabindex="-1">ISO/IEC 27001:2022 certification</h2>
+
+Quality and information security have been core values at Seantis since we started. Our information security management system (ISMS) is [certified under ISO/IEC 27001:2022](/en/about/information-security-iso-27001/). This international standard sets out the requirements for establishing, operating, and continually improving a documented ISMS. Annual audits verify our compliance.

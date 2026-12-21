@@ -1,0 +1,85 @@
+_slug: agile-methods
+---
+title: Agile methods
+---
+description: We use agile methods and open-source development tools to build high-quality software.
+---
+body:
+
+![The agile development cycle, from user stories through testing, feedback, and release](/portrait/agile-softwareentwicklung/agile-methodology.png)
+
+Agile principles shape how we think and work. We follow the [Manifesto for Agile Software Development](https://agilemanifesto.org/).
+
+> We are uncovering better ways of developing software by doing it and helping others do it. Through this work we have come to value
+>
+> - Individuals and interactions over processes and tools
+> - Working software over comprehensive documentation
+> - Customer collaboration over contract negotiation
+> - Responding to change over following a plan
+
+<h2 id="how-we-work" tabindex="-1">How we work</h2>
+
+We put agile values into practice throughout development. These techniques are part of our daily work.
+
+- User stories
+- Prototyping
+- Iterations
+- Test-driven development
+- Refactoring
+- Continuous integration
+
+Depending on the project, we use approaches such as Extreme Programming (XP), Scrum, or Kanban.
+
+<h2 id="software-stack" tabindex="-1">Technology stack</h2>
+
+We develop exclusively with open-source software. We choose the technologies that best fit each project.
+
+- Python for programming
+- PostgreSQL for databases
+- Pyramid and Morepath for lightweight web frameworks
+- [OpenVox](https://openvoxproject.org) for DevOps
+
+### DevOps
+
+We manage all our servers with configuration management tools such as OpenVox and Ansible. These tools let us explicitly define and document each server’s configuration.
+
+They also enable continuous delivery. Everyone on the team can deploy software independently through a controlled process.
+
+[Explore our operations and support services](/en/services/)
+
+### Tools
+
+Every craft calls for the right tools. We take care of the development tools we rely on and regularly try new ones to see how they can improve our work.
+
+<h2 id="open-source" tabindex="-1">Open source</h2>
+
+We release our software as open source whenever possible and actively contribute to open-source projects.
+
+- [Seantis on GitHub](https://github.com/seantis)
+- [OneGov on GitHub](https://github.com/onegov)
+
+<h2 id="work-environment" tabindex="-1">Work environment</h2>
+
+We want our developers to have the best possible working conditions. We support the four principles of the Hacker Pledge.
+
+1. Initiative and curiosity
+2. Working conditions that support high productivity
+3. Openness and freedom of speech
+4. Giving back to the community
+
+<h2 id="reading-list" tabindex="-1">Recommended reading</h2>
+
+- Robert C. Martin (2019). Clean Agile: Back to Basics
+- Robert C. Martin (2017). Clean Architecture: A Craftsman's Guide to Software Structure and Design
+- Robert C. Martin (2011). The Clean Coder: A Code of Conduct for Professional Programmers
+- Sandro Mancuso (2014). The Software Craftsman: Professionalism, Pragmatism, Pride
+- Fred Brooks (1995). The Mythical Man-Month: Essays on Software Engineering
+- Fred Brooks (1986). No Silver Bullet — Essence and Accidents of Software Engineering
+- Andrew Hunt, David Thomas (1999). The Pragmatic Programmer: From Journeyman to Master
+- Kent Beck (2002). Test Driven Development: By Example
+- Erich Gamma, Richard Helm (1994). Design Patterns: Elements of Reusable Object-Oriented Software
+- Kent Beck and Cynthia Andres (2004). Extreme Programming Explained: Embrace Change
+- Eric J. Evans (2003). Domain-Driven Design: Tackling Complexity in the Heart of Software
+- Martin Fowler (1996). Analysis Patterns: Reusable Object Models
+- Martin Fowler (2002). Patterns of Enterprise Application Architecture
+- Martin Fowler (2018). Refactoring: Improving the Design of Existing Code

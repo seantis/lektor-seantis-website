@@ -1,18 +1,30 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
 
+{% block head %}
+    {{ super() }}
+    {% if not en %}
+        {# GitHub Pages serves the root 404 for every missing URL. #}
+        <script>
+            if (location.pathname.startsWith('/en/') && location.pathname !== '/en/404.html') {
+                location.replace('/en/404.html');
+            }
+        </script>
+    {% endif %}
+{% endblock %}
+
 {% block content %}
     <main class="grid-container main-content page-sections">
         <section class="page-text">
-            <h2>Was suchen Sie?</h2>
-            <form class="page-search" action="{{ '/search'|url }}" role="search" aria-label="Website durchsuchen">
-                <input type="search" name="q" aria-label="Suchbegriff eingeben" placeholder="Suchbegriff" required>
-                <button type="submit" class="button">{{ icon('search') }} Suchen</button>
+            <h2>{{ _('error.question') }}</h2>
+            <form class="page-search" action="{{ '/search'|url }}" role="search" aria-label="{{ _('search.site') }}">
+                <input type="search" name="q" aria-label="{{ _('search.enter') }}" placeholder="{{ _('search.term') }}" required>
+                <button type="submit" class="button">{{ icon('search') }} {{ _('search.submit') }}</button>
             </form>
         </section>
-        <nav class="page-text subnavigation page-recovery" aria-label="Weiterführende Seiten">
+        <nav class="page-text subnavigation page-recovery" aria-label="{{ _('error.helpful_links') }}">
             <ul>
-                {% for path, label in [('/', 'Zur Startseite'), ('/success-stories', 'Erfolgsgeschichten'), ('/contact', 'Kontakt')] %}
+                {% for path, label in [('/', _('error.home')), ('/success-stories', _('nav.case_studies')), ('/contact', _('nav.contact'))] %}
                     <li><a href="{{ path|url }}">{{ label }} {{ icon('arrow-right', 20) }}</a></li>
                 {% endfor %}
             </ul>

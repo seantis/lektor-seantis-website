@@ -1,0 +1,1046 @@
+# Seantis website templates (en_US).
+msgid ""
+msgstr ""
+"Project-Id-Version: Seantis 1.0\n"
+"Report-Msgid-Bugs-To: info@seantis.ch\n"
+"POT-Creation-Date: 2026-12-21 17:51+0100\n"
+"PO-Revision-Date: 2026-12-21 17:51+0100\n"
+"Last-Translator: Seantis AG\n"
+"Language: en_US\n"
+"Language-Team: Seantis AG\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: templates/careers.html
+msgid "careers.agile"
+msgstr "Our agile approach"
+
+#: templates/careers.html
+msgid "careers.apply"
+msgstr "Send an open application"
+
+#: templates/careers.html
+msgid "careers.heading"
+msgstr "Introduce yourself"
+
+#: templates/careers.html
+msgid "careers.invitation"
+msgstr ""
+"Interested in joining Seantis? Send us an open application. Tell us about your experience and"
+" the kind of work you’d like to do here."
+
+#: templates/careers.html
+msgid "careers.meeting_alt"
+msgstr "Two Seantis team members in a meeting"
+
+#: templates/careers.html
+msgid "careers.more"
+msgstr "More about working at Seantis"
+
+#: templates/careers.html
+msgid "careers.no_match"
+msgstr "Don’t see the right position?"
+
+#: templates/careers.html
+msgid "careers.office_alt"
+msgstr "The Seantis office in Lucerne"
+
+#: templates/careers.html
+msgid "careers.recruiters"
+msgstr ""
+"We hire directly and delete unsolicited offers and submissions from recruiters without "
+"reading them."
+
+#: templates/careers.html
+msgid "careers.subject"
+msgstr "Open application"
+
+#: templates/careers.html
+msgid "careers.team"
+msgstr "Meet our team"
+
+#: templates/404.html
+msgid "error.helpful_links"
+msgstr "Helpful links"
+
+#: templates/404.html
+msgid "error.home"
+msgstr "Home"
+
+#: templates/404.html
+msgid "error.question"
+msgstr "What are you looking for?"
+
+#: templates/macros/footer.html
+msgid "footer.apprenticeships"
+msgstr "Apprenticeship provider"
+
+#: templates/macros/footer.html
+msgid "footer.contact"
+msgstr "Contact us"
+
+#: templates/macros/footer.html
+msgid "footer.platforms"
+msgstr "Cloud platforms"
+
+#: templates/macros/footer.html
+msgid "footer.privacy"
+msgstr "Privacy policy"
+
+#: templates/frontpage.html
+msgid "home.about.data"
+msgstr ""
+"Our projects focus on processing and preparing complex data. We make it easy to collect data "
+"accurately, perform statistical analyses, and visualize the results."
+
+#: templates/frontpage.html
+msgid "home.about.fields"
+msgstr ""
+"We develop web applications for <a href=\"%(health)s\">medical research</a>, <a "
+"href=\"%(government)s\">public administration</a>, and <a href=\"%(aviation)s\">aviation</a>."
+
+#: templates/frontpage.html
+msgid "home.about.title"
+msgstr "Data Driven <span>Web Applications</span>"
+
+#: templates/frontpage.html
+msgid "home.admin.alt"
+msgstr "The National Council chamber in the Swiss parliament building in Bern"
+
+#: templates/frontpage.html
+msgid "home.admin.link"
+msgstr "admin.digital"
+
+#: templates/frontpage.html
+msgid "home.admin.text"
+msgstr ""
+"admin.digital is a secure, trusted open-source cloud platform for Swiss cantons and "
+"municipalities."
+
+#: templates/frontpage.html
+msgid "home.admin.title"
+msgstr "A cloud platform for <span>public administration.</span>"
+
+#: templates/frontpage.html
+msgid "home.agile.label"
+msgstr "Agile Mindset – Open Source Toolset"
+
+#: templates/frontpage.html
+msgid "home.agile.method"
+msgstr ""
+"We develop high-quality software. To do so, we use the best open-source development tools and"
+" follow agile methods."
+
+#: templates/frontpage.html
+msgid "home.agile.office_alt"
+msgstr "Entrance to the Seantis office in Lucerne"
+
+#: templates/frontpage.html
+msgid "home.agile.startup"
+msgstr ""
+"Do you have an idea for a new digital product or plans for a digital startup? Together, we’ll"
+" design and build a prototype to test your business idea under real-world conditions."
+
+#: templates/frontpage.html
+msgid "home.agile.title"
+msgstr "Agile software development with high standards for quality"
+
+#: templates/frontpage.html
+msgid "home.awards.alt"
+msgstr "The project team celebrates at Best of Swiss Web 2019"
+
+#: templates/frontpage.html
+msgid "home.awards.label"
+msgstr "Award-winning platforms"
+
+#: templates/frontpage.html
+msgid "home.awards.text"
+msgstr ""
+"The solutions we’ve developed have earned numerous awards and honors. What we enjoy "
+"collecting most, though, is positive feedback from the people who use our platforms and from "
+"our clients."
+
+#: templates/frontpage.html
+msgid "home.awards.title"
+msgstr "Awards"
+
+#: templates/frontpage.html
+msgid "home.carousel"
+msgstr "Carousel"
+
+#: templates/frontpage.html
+msgid "home.clients.label"
+msgstr "Succeeding together"
+
+#: templates/frontpage.html
+msgid "home.clients.text"
+msgstr ""
+"Our clients are always at the center of our work. Our relationships with long-standing "
+"clients are built on openness and trust."
+
+#: templates/frontpage.html
+msgid "home.clients.title"
+msgstr "Effective solutions – successful clients"
+
+#: templates/frontpage.html
+msgid "home.deepxray.alt"
+msgstr "A doctor wearing a stethoscope works on a laptop"
+
+#: templates/frontpage.html
+msgid "home.deepxray.link"
+msgstr "The DeepXray project"
+
+#: templates/frontpage.html
+msgid "home.deepxray.text"
+msgstr ""
+"Together with ZHAW, we developed an AI model that uses X-rays to assess bone damage in finger"
+" joints."
+
+#: templates/frontpage.html
+msgid "home.deepxray.title"
+msgstr "Deep learning for <span>X-ray scoring</span>"
+
+#: templates/frontpage.html
+msgid "home.features.label"
+msgstr "Featured projects"
+
+#: templates/frontpage.html
+msgid "home.features.next"
+msgstr "Next project"
+
+#: templates/frontpage.html
+msgid "home.features.previous"
+msgstr "Previous project"
+
+#: templates/frontpage.html
+msgid "home.learn_more"
+msgstr "Learn more"
+
+#: templates/frontpage.html
+msgid "home.logos.all"
+msgstr "All {total} client logos"
+
+#: templates/frontpage.html
+msgid "home.logos.appenzell_ausserrhoden"
+msgstr "Canton of Appenzell Ausserrhoden"
+
+#: templates/frontpage.html
+msgid "home.logos.appenzell_innerrhoden"
+msgstr "Canton of Appenzell Innerrhoden"
+
+#: templates/frontpage.html
+msgid "home.logos.baar"
+msgstr "Municipality of Baar"
+
+#: templates/frontpage.html
+msgid "home.logos.basel_landschaft"
+msgstr "Canton of Basel-Landschaft"
+
+#: templates/frontpage.html
+msgid "home.logos.basel_stadt"
+msgstr "Canton of Basel-Stadt"
+
+#: templates/frontpage.html
+msgid "home.logos.concordia"
+msgstr "Concordia"
+
+#: templates/frontpage.html
+msgid "home.logos.duerrenaesch"
+msgstr "Municipality of Dürrenäsch"
+
+#: templates/frontpage.html
+msgid "home.logos.ebikon"
+msgstr "Municipality of Ebikon"
+
+#: templates/frontpage.html
+msgid "home.logos.geistlich_pharma"
+msgstr "Geistlich Pharma"
+
+#: templates/frontpage.html
+msgid "home.logos.geneva_university_hospitals"
+msgstr "Geneva University Hospitals"
+
+#: templates/frontpage.html
+msgid "home.logos.glarus"
+msgstr "Canton of Glarus"
+
+#: templates/frontpage.html
+msgid "home.logos.graubuenden"
+msgstr "Canton of Graubünden"
+
+#: templates/frontpage.html
+msgid "home.logos.ibdnet"
+msgstr "IBDnet"
+
+#: templates/frontpage.html
+msgid "home.logos.ilo"
+msgstr "International Labour Organization"
+
+#: templates/frontpage.html
+msgid "home.logos.label"
+msgstr "Client logos"
+
+#: templates/frontpage.html
+msgid "home.logos.lausanne_university_hospital"
+msgstr "Lausanne University Hospital"
+
+#: templates/frontpage.html
+msgid "home.logos.lucerne"
+msgstr "Canton of Lucerne"
+
+#: templates/frontpage.html
+msgid "home.logos.mettler_toledo"
+msgstr "Mettler Toledo"
+
+#: templates/frontpage.html
+msgid "home.logos.msd"
+msgstr "MSD"
+
+#: templates/frontpage.html
+msgid "home.logos.neuenkirch"
+msgstr "Municipality of Neuenkirch"
+
+#: templates/frontpage.html
+msgid "home.logos.next"
+msgstr "Next client logos"
+
+#: templates/frontpage.html
+msgid "home.logos.nokera"
+msgstr "NOKERA"
+
+#: templates/frontpage.html
+msgid "home.logos.ottenbach"
+msgstr "Municipality of Ottenbach"
+
+#: templates/frontpage.html
+msgid "home.logos.pilatus"
+msgstr "Pilatus Aircraft"
+
+#: templates/frontpage.html
+msgid "home.logos.previous"
+msgstr "Previous client logos"
+
+#: templates/frontpage.html
+msgid "home.logos.pro_juventute"
+msgstr "Pro Juventute"
+
+#: templates/frontpage.html
+msgid "home.logos.range"
+msgstr "Client logos {start} to {end} of {total}"
+
+#: templates/frontpage.html
+msgid "home.logos.schaffhausen"
+msgstr "Canton of Schaffhausen"
+
+#: templates/frontpage.html
+msgid "home.logos.schwyz"
+msgstr "Canton of Schwyz"
+
+#: templates/frontpage.html
+msgid "home.logos.scqm"
+msgstr "Swiss Clinical Quality Management in Rheumatic Diseases"
+
+#: templates/frontpage.html
+msgid "home.logos.ssipm"
+msgstr "SSIPM"
+
+#: templates/frontpage.html
+msgid "home.logos.st_gallen"
+msgstr "Canton of St. Gallen"
+
+#: templates/frontpage.html
+msgid "home.logos.university_hospital_zurich"
+msgstr "University Hospital Zurich"
+
+#: templates/frontpage.html
+msgid "home.logos.university_of_bern"
+msgstr "University of Bern"
+
+#: templates/frontpage.html
+msgid "home.logos.winterthur"
+msgstr "City of Winterthur"
+
+#: templates/frontpage.html
+msgid "home.logos.zug"
+msgstr "Canton of Zug"
+
+#: templates/frontpage.html
+msgid "home.pilatus.alt"
+msgstr "A Pilatus PC-24 flying over a lake and a bridge"
+
+#: templates/frontpage.html
+msgid "home.pilatus.link"
+msgstr "Pilatus Aircraft case study"
+
+#: templates/frontpage.html
+msgid "home.pilatus.text"
+msgstr ""
+"Pilatus Aircraft commissioned Seantis to develop a digital configurator for the PC-24 "
+"business jet."
+
+#: templates/frontpage.html
+msgid "home.pilatus.title"
+msgstr "A digital configurator <span>for Pilatus Aircraft.</span>"
+
+#: templates/frontpage.html
+msgid "home.products.admin"
+msgstr "Smart Government Platform"
+
+#: templates/frontpage.html
+msgid "home.products.healthdata"
+msgstr "Medical Research in Practice"
+
+#: templates/frontpage.html
+msgid "home.products.mycontrol"
+msgstr "Pilot Logbook in the Cloud"
+
+#: templates/frontpage.html
+msgid "home.startup.alt"
+msgstr "Lucerne’s old town and Lake Lucerne with the mountains beyond"
+
+#: templates/frontpage.html
+msgid "home.startup.link"
+msgstr "Agile software development"
+
+#: templates/frontpage.html
+msgid "home.startup.text"
+msgstr ""
+"Planning a digital startup? Together, we’ll develop a prototype to test your business idea "
+"under real-world conditions."
+
+#: templates/frontpage.html
+msgid "home.startup.title"
+msgstr "We develop software <span>in the heart of Switzerland.</span>"
+
+#: templates/frontpage.html
+msgid "home.stories.label"
+msgstr "In practice"
+
+#: templates/macros/location.html
+msgid "location.address"
+msgstr "Pilatusstrasse 3, 6003 Luzern, Switzerland"
+
+#: templates/macros/location.html
+msgid "location.country"
+msgstr "Switzerland"
+
+#: templates/macros/location.html
+msgid "location.directions"
+msgstr "Get directions"
+
+#: templates/macros/location.html
+msgid "location.entrance"
+msgstr "Entrance in the courtyard"
+
+#: templates/macros/location.html
+msgid "location.map"
+msgstr "Seantis office at Pilatusstrasse 3 in Lucerne"
+
+#: templates/macros/metadata.html
+msgid "metadata.office_alt"
+msgstr "The Seantis team at work in the Lucerne office."
+
+#: templates/frontpage.html templates/layout.html
+msgid "nav.about"
+msgstr "About us"
+
+#: templates/layout.html templates/search.html
+msgid "nav.careers"
+msgstr "Careers"
+
+#: templates/404.html templates/frontpage.html templates/layout.html
+msgid "nav.case_studies"
+msgstr "Case studies"
+
+#: templates/layout.html
+msgid "nav.close"
+msgstr "Close menu"
+
+#: templates/404.html templates/layout.html templates/macros/sidebar.html
+msgid "nav.contact"
+msgstr "Contact"
+
+#: templates/layout.html
+msgid "nav.development"
+msgstr "Software development"
+
+#: templates/layout.html
+msgid "nav.home"
+msgstr "Home"
+
+#: templates/layout.html
+msgid "nav.language"
+msgstr "Language"
+
+#: templates/layout.html
+msgid "nav.logo_alt"
+msgstr "Seantis home"
+
+#: templates/layout.html
+msgid "nav.main"
+msgstr "Main navigation"
+
+#: templates/macros/page_content.html
+msgid "nav.more"
+msgstr "More information"
+
+#: templates/layout.html
+msgid "nav.open"
+msgstr "Open menu"
+
+#: templates/layout.html
+msgid "nav.services"
+msgstr "Services"
+
+#: templates/layout.html
+msgid "nav.skip"
+msgstr "Skip to content"
+
+#: templates/macros/pagination.html
+msgid "pagination.next"
+msgstr "Next page"
+
+#: templates/macros/metadata.html
+msgid "pagination.page"
+msgstr "Page %(number)s"
+
+#: templates/macros/pagination.html
+msgid "pagination.position"
+msgstr "Page %(page)s of %(pages)s"
+
+#: templates/macros/pagination.html
+msgid "pagination.previous"
+msgstr "Previous page"
+
+#: templates/portrait.html
+msgid "portrait.agile"
+msgstr ""
+"<a href=\"%(agile)s\">Agile thinking</a> shapes how we work. Our own <a "
+"href=\"%(ventures)s\">ventures</a> give us a place to test business ideas and try out new "
+"technologies."
+
+#: templates/portrait.html
+msgid "portrait.intro"
+msgstr ""
+"We work closely with our clients to find new ways to solve problems. Our team brings a wide "
+"range of skills and more than a decade of experience building web applications and online "
+"services. Several of our applications have won <a href=\"%(awards)s\">awards</a>."
+
+#: templates/portrait.html
+msgid "portrait.more"
+msgstr "More about Seantis"
+
+#: templates/portrait.html
+msgid "portrait.office"
+msgstr "Our office"
+
+#: templates/portrait.html
+msgid "portrait.open_source"
+msgstr ""
+"We choose the <a href=\"%(technologies)s\">open-source technologies</a> that best fit each "
+"web application. We support the %(pledge)s and give our developers the working conditions "
+"they need to do their best work."
+
+#: templates/portrait.html
+msgid "portrait.partnerships"
+msgstr ""
+"Our close ties to the University of Zurich give us access to expertise across many "
+"disciplines. We look for projects that challenge us and our clients to learn together. Open "
+"communication and trust are at the heart of our long-standing client relationships."
+
+#: templates/portrait.html
+msgid "portrait.pledge"
+msgstr "Hacker Pledge"
+
+#: templates/portrait.html
+msgid "portrait.publications.complexity"
+msgstr "Tobias Reinhard. %(paper)s. Doctoral dissertation, University of Zurich, 2010."
+
+#: templates/portrait.html
+msgid "portrait.publications.erosion"
+msgstr ""
+"Janick Rohrbach, Tobias Reinhard, Beate Sick, and Oliver Dürr. %(paper)s. Computers &amp; "
+"Electrical Engineering, vol. 78, 2019, pp. 472–481."
+
+#: templates/portrait.html
+msgid "portrait.publications.heading"
+msgstr "Publications"
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.assess"
+msgstr "Assess each risk"
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.assess_text"
+msgstr ""
+"For each risk, estimate how likely an incident is and how much damage it could cause your "
+"business."
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.diagram_alt"
+msgstr "Four screenshots show how RiskMatrix plots risks on a color-coded grid based on their ratings."
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.full_size"
+msgstr "View the full-size image"
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.identify"
+msgstr "Identify risks"
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.identify_text"
+msgstr ""
+"What incidents have you already experienced? What could happen in the future? List the ten "
+"biggest risks your business faces."
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.jump"
+msgstr "How it works"
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.manage"
+msgstr "Manage risks"
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.manage_text"
+msgstr ""
+"Decide how to address each risk. Choose how often you want to review your risks, and "
+"RiskMatrix will remind you when it’s time."
+
+#: templates/riskmatrix.html
+msgid "riskmatrix.steps"
+msgstr "Risk management in three steps"
+
+#: templates/search.html
+msgid "search.directions"
+msgstr "Contact and directions"
+
+#: templates/search.html
+msgid "search.empty"
+msgstr "No results. Try a shorter or different search term."
+
+#: templates/search.html
+msgid "search.enable_javascript"
+msgstr "Please enable JavaScript to search this site."
+
+#: templates/404.html
+msgid "search.enter"
+msgstr "Enter a search term"
+
+#: templates/search.html
+msgid "search.heading"
+msgstr "Search results for “{query}”"
+
+#: templates/layout.html
+msgid "search.label"
+msgstr "Search"
+
+#: templates/search.html
+msgid "search.loading"
+msgstr "Searching…"
+
+#: templates/search.html
+msgid "search.more_results"
+msgstr "More search results"
+
+#: templates/search.html
+msgid "search.page"
+msgstr "Page {page} of {pages}"
+
+#: templates/layout.html
+msgid "search.placeholder"
+msgstr "Search this site"
+
+#: templates/search.html
+msgid "search.quick_links"
+msgstr "Quick links"
+
+#: templates/search.html
+msgid "search.results.one"
+msgstr "{count} result"
+
+#: templates/search.html
+msgid "search.results.other"
+msgstr "{count} results"
+
+#: templates/404.html
+msgid "search.site"
+msgstr "Search this site"
+
+#: templates/404.html templates/layout.html
+msgid "search.submit"
+msgstr "Search"
+
+#: templates/search.html
+msgid "search.team"
+msgstr "Team"
+
+#: templates/404.html templates/layout.html
+msgid "search.term"
+msgstr "Search term"
+
+#: templates/search.html
+msgid "search.title"
+msgstr "Search for “{query}” | Seantis AG"
+
+#: templates/search.html
+msgid "search.unavailable"
+msgstr "Search is currently unavailable. Please try again later."
+
+#: templates/macros/page_intro.html
+msgid "share.case_study"
+msgstr "Share this case study"
+
+#: templates/macros/page_intro.html
+msgid "share.copied"
+msgstr "Link copied"
+
+#: templates/macros/page_intro.html
+msgid "share.copy"
+msgstr "Copy link"
+
+#: templates/macros/page_intro.html
+msgid "share.email"
+msgstr "Send by email"
+
+#: templates/macros/page_intro.html
+msgid "share.label"
+msgstr "Share"
+
+#: templates/macros/page_intro.html
+msgid "share.linkedin"
+msgstr "Share on LinkedIn"
+
+#: templates/macros/page_intro.html
+msgid "share.post"
+msgstr "Share this post"
+
+#: templates/macros/page_intro.html
+msgid "share.prompt"
+msgstr "Copy this link"
+
+#: templates/macros/sidebar.html
+msgid "sidebar.contact"
+msgstr "Your contact"
+
+#: templates/macros/sidebar.html
+msgid "sidebar.contact_informal"
+msgstr "Your contact"
+
+#: templates/macros/sidebar.html
+msgid "sidebar.inquiry"
+msgstr "Inquiry – %(title)s"
+
+#: templates/macros/sidebar.html
+msgid "sidebar.topics"
+msgstr "On this page"
+
+#: templates/macros/sidebar.html
+msgid "sidebar.topics_contact"
+msgstr "Topics and contact"
+
+#: templates/startup.html
+msgid "startup.ideation"
+msgstr "Ideation Workshop"
+
+#: templates/startup.html
+msgid "startup.ideation_effort"
+msgstr "5 person-days"
+
+#: templates/startup.html
+msgid "startup.ideation_price"
+msgstr "CHF 7,500"
+
+#: templates/startup.html
+msgid "startup.ideation_text"
+msgstr ""
+"Together we plan what your prototype will do. We write user stories for the most important "
+"tasks and sketch the interface."
+
+#: templates/startup.html
+msgid "startup.meeting_alt"
+msgstr "Two team members in a meeting"
+
+#: templates/startup.html
+msgid "startup.mvp"
+msgstr "Minimum Viable Product"
+
+#: templates/startup.html
+msgid "startup.mvp_effort"
+msgstr "10 person-days"
+
+#: templates/startup.html
+msgid "startup.mvp_price"
+msgstr "CHF 15,000"
+
+#: templates/startup.html
+msgid "startup.mvp_text"
+msgstr ""
+"In the second sprint, we turn the prototype into a working product with the essential "
+"features. Your customers can now test it in their daily work."
+
+#: templates/startup.html
+msgid "startup.overview"
+msgstr ""
+"Allow <strong>6–8 weeks</strong> to go from your initial idea to a minimum viable product "
+"(MVP). The total cost for all three steps is <strong>CHF&nbsp;37,500</strong>."
+
+#: templates/startup.html
+msgid "startup.process"
+msgstr "Process and pricing"
+
+#: templates/startup.html
+msgid "startup.prototype"
+msgstr "Rapid Prototyping"
+
+#: templates/startup.html
+msgid "startup.prototype_effort"
+msgstr "10 person-days"
+
+#: templates/startup.html
+msgid "startup.prototype_price"
+msgstr "CHF 15,000"
+
+#: templates/startup.html
+msgid "startup.prototype_text"
+msgstr ""
+"In the first sprint, we build an interactive prototype. Potential users can try each task and"
+" tell you what works and where they get stuck."
+
+#: templates/startup.html
+msgid "startup.sketches_alt"
+msgstr "Sketches of patients at the front desk, in the waiting room, and talking with a doctor"
+
+#: templates/startup.html
+msgid "startup.sketches_caption"
+msgstr "The sketches show who uses the app at the doctor’s office and when."
+
+#: templates/frontpage.html templates/success-story.html
+msgid "story.all"
+msgstr "All case studies"
+
+#: templates/success-story.html
+msgid "story.challenge"
+msgstr "The challenge"
+
+#: templates/success-story.html
+msgid "story.client"
+msgstr "Client"
+
+#: templates/success-story.html
+msgid "story.details"
+msgstr "Project details"
+
+#: templates/success-story.html
+msgid "story.links"
+msgstr "Links"
+
+#: templates/success-stories.html templates/success-story.html
+msgid "story.more"
+msgstr "More case studies"
+
+#: templates/frontpage.html templates/macros/story.html
+msgid "story.read"
+msgstr "Read the case study"
+
+#: templates/success-story.html
+msgid "story.related"
+msgstr "Related case study"
+
+#: templates/success-story.html
+msgid "story.results"
+msgstr "The results"
+
+#: templates/success-story.html
+msgid "story.solution"
+msgstr "What we built"
+
+#: templates/success-story.html
+msgid "story.technology"
+msgstr "Technology"
+
+#: templates/macros/team.html
+msgid "team.chantal.bio"
+msgstr ""
+"Chantal completed an apprenticeship in digital media before studying computer science at the "
+"Lucerne University of Applied Sciences and Arts. In her free time, you’ll find her at the "
+"bouldering gym or outdoors with her dog, Haku."
+
+#: templates/macros/team.html
+msgid "team.christof.bio"
+msgstr ""
+"Christof studies data science at the University of Applied Sciences and Arts Northwestern "
+"Switzerland (FHNW) in Brugg-Windisch. He has a background in software and DevOps engineering "
+"and started experimenting with code and technology at an early age. Away from the keyboard, "
+"he enjoys hiking and outdoor adventures with the youth organization Jungwacht Blauring."
+
+#: templates/macros/team.html
+msgid "team.claudio.bio"
+msgstr ""
+"Claudio completed an IT apprenticeship and studied computer science at the <a "
+"href=\"%(hslu)s\">Lucerne University of Applied Sciences and Arts</a>. He enjoys DevOps "
+"because he gets to write software and keep it running reliably. In his free time, he trades "
+"his keyboard for hiking boots, a wooden spoon, or a pair of pruning shears."
+
+#: templates/macros/team.html
+msgid "team.claudio.degree"
+msgstr "BSc, HSLU/FHZ"
+
+#: templates/macros/team.html
+msgid "team.claudio.role"
+msgstr "Information Security Officer"
+
+#: templates/macros/team.html
+msgid "team.cyrill.bio"
+msgstr ""
+"Cyrill earned a bachelor’s degree in computer science from the Lucerne University of Applied "
+"Sciences and Arts. Software development has always fascinated and inspired him. He spends his"
+" free time playing floorball, chess, and a variety of other sports."
+
+#: templates/macros/team.html
+msgid "team.david.bio"
+msgstr ""
+"David earned a bachelor’s degree in electrical engineering and information technology from <a"
+" href=\"%(eth)s\">ETH Zurich</a>. He worked in medical informatics at a hospital and knows "
+"his way around Unix-like systems. For David, Python was love at first sight."
+
+#: templates/macros/team.html
+msgid "team.degree.hslu"
+msgstr "BSc, HSLU"
+
+#: templates/macros/team.html
+msgid "team.fabian.bio"
+msgstr ""
+"Fabian studied political science, economics, and constitutional law. As an independent "
+"doctoral researcher, he studies cybersecurity at the <a href=\"%(uzh)s\">University of "
+"Zurich’s</a> interdisciplinary <a href=\"%(dsi)s\">Digital Society Initiative</a> (DSI). He "
+"also brings his technology expertise to the boards of several small and midsize businesses."
+
+#: templates/macros/team.html
+msgid "team.fabian.degree"
+msgstr "MA, UZH"
+
+#: templates/macros/team.html
+msgid "team.github"
+msgstr "GitHub"
+
+#: templates/macros/team.html
+msgid "team.haku.bio"
+msgstr ""
+"Haku is the only member of the team who volunteers for long meetings. His main duties include"
+" greeting his coworkers with enthusiasm and napping on the clock. He catches Frisbees and has"
+" more social media followers than the rest of the team combined."
+
+#: templates/macros/team.html
+msgid "team.haku.coat"
+msgstr "Haku is a purebred Cardigan Welsh Corgi with a blue merle coat and a rare gene for long hair."
+
+#: templates/macros/team.html
+msgid "team.haku.role"
+msgstr "Good Boy 🐶"
+
+#: templates/macros/team.html
+msgid "team.heading"
+msgstr "Our team"
+
+#: templates/macros/team.html
+msgid "team.hermann.bio"
+msgstr ""
+"Hermann has spent many years leading IT projects in public administration. As a former mayor,"
+" he knows the challenges municipalities face when building websites and bringing public "
+"services online. He draws on that experience when advising them. In his free time, he enjoys "
+"being with his family, brass band music, and long bike rides across Europe."
+
+#: templates/macros/team.html
+msgid "team.hermann.degree"
+msgstr "Postgraduate Diploma in Project Management, NDS HF"
+
+#: templates/macros/team.html
+msgid "team.hermann.role"
+msgstr "Consultant, admin.digital"
+
+#: templates/macros/team.html
+msgid "team.label"
+msgstr "The people behind Seantis"
+
+#: templates/macros/team.html
+msgid "team.pgp"
+msgstr "PGP Public Key"
+
+#: templates/macros/team.html
+msgid "team.reto.bio"
+msgstr ""
+"Reto trained as an electrician before studying electrical engineering at the Lucerne "
+"University of Applied Sciences and Arts. He loves traveling the world, especially the United "
+"States. He’s also a member of the <a target=\"_blank\" href=\"%(club)s\">Pontonier "
+"Sportverein Luzern</a>, where he crosses the Reuss River in a boat with an oar and a pole."
+
+#: templates/macros/team.html
+msgid "team.reto.degree"
+msgstr "Engineering Diploma, FH"
+
+#: templates/careers.html templates/macros/team.html
+msgid "team.role.managing_partner"
+msgstr "Managing Partner"
+
+#: templates/macros/team.html
+msgid "team.role.partner"
+msgstr "Partner"
+
+#: templates/macros/team.html
+msgid "team.role.software_engineer"
+msgstr "Software Engineer"
+
+#: templates/macros/team.html templates/riskmatrix.html templates/startup.html
+msgid "team.role.solution_architect"
+msgstr "Solution Architect"
+
+#: templates/macros/team.html
+msgid "team.tobias.bio"
+msgstr ""
+"Tobias studied computer science at the <a href=\"%(uzh)s\">University of Zurich</a>, where he"
+" also earned his PhD in requirements engineering. He leads technical specification and "
+"development at Seantis and is the driving force behind <a "
+"href=\"%(healthdata)s\">HealthData.ai</a>. He still writes code himself because he believes "
+"theory and practice go hand in hand."
+
+#: templates/macros/team.html
+msgid "team.tobias.degree"
+msgstr "Diploma in Computer Science, UZH"
+
+#: templates/macros/team.html
+msgid "team.tobias.role"
+msgstr "Software Engineer and Head of IT"
+
+#: templates/theme.html
+msgid "theme.activate_dark"
+msgstr "Switch to dark mode"
+
+#: templates/theme.html
+msgid "theme.activate_light"
+msgstr "Switch to light mode"
+
+#: templates/macros/footer.html
+msgid "theme.automatic"
+msgstr "Automatic"
+
+#: templates/macros/footer.html
+msgid "theme.dark"
+msgstr "Dark"
+
+#: templates/layout.html
+msgid "theme.dark_mode"
+msgstr "Dark mode"
+
+#: templates/macros/footer.html
+msgid "theme.light"
+msgstr "Light"
+
+#: templates/macros/footer.html
+msgid "theme.scheme"
+msgstr "Color scheme"
+

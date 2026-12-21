@@ -1,0 +1,54 @@
+_slug: online-building-permit-applications
+---
+title: Public access to building permit applications online
+---
+description: Since the beginning of 2024, more than 20 municipalities in the Canton of Lucerne have used admin.digital to publish building permit applications online while meeting data protection requirements.
+---
+customer: [admin.digital](https://www.admin.digital)
+---
+technology: admin.digital, Python
+---
+task:
+
+The Canton of Lucerne illustrates what municipalities need to do to make building permit applications available for public review. Article 58 of its Planning and Building Ordinance (PBV) sets out the rules for public notices and access to applications. The revised ordinance took effect on January 1, 2024.
+
+> The municipality must give public notice of building permit applications simultaneously through customary local channels, online and, where necessary, by other means, in particular in the cantonal gazette. Throughout the public review period, the application form, together with all plans and supporting documents, must be available for inspection online and protected by a password. The municipality must provide the password upon individual request.
+---
+solution:
+
+Residents need access to the plans, but automated systems must be kept out. We designed the publishing process around both requirements.
+
+- Municipal staff enter each project and its details in a structured directory.
+- The portal displays projects in a list and on an interactive map.
+- Staff can attach any number of PDF files, including forms and plans, to each entry.
+- Editors can schedule publication and removal down to the minute. The system makes the entry public at the scheduled time and returns it to internal use when the review period ends.
+- A one-time code sent by text message protects the details of each application.
+
+One-time codes keep search engines and other portals from retrieving the documents automatically. The process takes just a few steps.
+
+1. A visitor chooses a building permit application to review.
+2. The visitor enters a mobile phone number.
+3. The system sends a text message with a one-time code to that number.
+4. The visitor enters the code to access the application.
+---
+benefit: Seantis developed the public review module with the municipalities of Meggen and Ebikon. In early November 2023, we presented it at a meeting of the Lucerne Association of Municipal Engineers (VLGI). Interest was strong. Just a month later, more than 20 municipalities in the canton had adopted the platform, enabling them to meet the new data protection requirements for publishing building permit applications online.
+---
+links:
+
+- [admin.digital](https://www.admin.digital)
+---
+frontpage_sector: Government
+---
+frontpage_client: Meggen and Ebikon
+---
+frontpage_highlight: More than 20 municipalities
+---
+frontpage_title: publish building permit applications online
+---
+frontpage_description: Residents in the Canton of Lucerne can review building plans and supporting documents from home. They get an access code by text message.
+---
+frontpage_cta: See how public review works
+---
+overview_title: Public access to building permit applications online
+---
+image_alt: Three mobile views of the public review portal showing a map, project details, and an input field.

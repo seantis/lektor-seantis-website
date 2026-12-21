@@ -1,0 +1,52 @@
+{
+  "/portrait": {
+    "topics": {
+      "team": "Our team",
+      "publications": "Publications",
+      "location": "Our office"
+    }
+  },
+  "/services": {
+    "topics": {
+      "server-management": "Server management",
+      "backups": "Backups and recovery",
+      "sla": "Service level agreement (SLA)",
+      "iso": "ISO/IEC 27001:2022 certification"
+    }
+  },
+  "/softwareentwicklung": {
+    "topics": {
+      "iron-triangle": "The iron triangle",
+      "complexity": "Why software projects are complex",
+      "mvp": "Minimum viable product (MVP)",
+      "iterations": "A spending cap for each iteration",
+      "working-software": "Working software",
+      "transparency-and-quality": "Transparency and quality",
+      "reading-list": "Reading list"
+    }
+  },
+  "/portrait/agile-softwareentwicklung": {
+    "topics": {
+      "how-we-work": "How we work",
+      "software-stack": "Technology stack",
+      "open-source": "Open source",
+      "work-environment": "Work environment",
+      "reading-list": "Recommended reading"
+    }
+  },
+  "/portrait/informationssicherheit-iso-27001": {
+    "topics": {
+      "iso-27001": "What is ISO 27001?",
+      "benefits": "Benefits of certification",
+      "limitations": "Can ISO 27001 guarantee security?",
+      "goals": "Our information security goals"
+    }
+  },
+  "/portrait/open-mind-open-source": {
+    "topics": {
+      "free-software": "What is free software?",
+      "github": "Our projects on GitHub",
+      "technologies": "Technologies we use"
+    }
+  }
+}

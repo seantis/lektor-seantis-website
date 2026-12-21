@@ -1,7 +1,70 @@
+from functools import lru_cache
+from pathlib import Path
+
+from babel.messages.pofile import read_po
 from bs4 import BeautifulSoup
+from lektor.build_programs import PageBuildProgram
 from lektor.context import get_ctx
+from lektor.db import Page
 from lektor.imagetools import Thumbnail, get_image_info, make_image_thumbnail
 from lektor.pluginsystem import Plugin
+
+
+@lru_cache(maxsize=4)
+def load_catalog(path, mtime_ns):
+    """Reuse parsed catalogs across pages until the PO file changes."""
+    with path.open("rb") as translations:
+        return read_po(translations, abort_invalid=True)
+
+
+def gettext(message_id, *, language=None):
+    """Use the current alternative, also when rendering the search index."""
+    ctx = get_ctx()
+    locale = ctx.locale
+    if language:
+        # Some English articles belong to the original German archive.
+        locale = ctx.pad.db.config.get_alternative(language)["locale"]
+    cache_key = (__name__, locale)
+    if cache_key not in ctx.cache:
+        path = Path(ctx.env.root_path) / "translations" / locale / "LC_MESSAGES" / "messages.po"
+        ctx.record_dependency(str(path))
+        ctx.cache[cache_key] = load_catalog(path, path.stat().st_mtime_ns)
+    message = ctx.cache[cache_key].get(message_id)
+    if not message or not message.string.strip() or message.fuzzy:
+        raise ValueError(f"Missing or unconfirmed {locale} translation for {message_id!r}")
+    return message.string
+
+
+def in_language(page):
+    """Lektor normally falls back to the default record for a missing translation."""
+    return page is not None and (page.alt != "en" or page["_source_alt"] == "en")
+
+
+class TranslatedPageBuildProgram(PageBuildProgram):
+    def iter_child_sources(self):
+        for child in super().iter_child_sources():
+            if not isinstance(child, Page) or in_language(child):
+                yield child
+
+    def produce_artifacts(self):
+        # The development server can also request a single page directly.
+        if not in_language(self.source):
+            return
+        super().produce_artifacts()
+        if self.source.alt == "en" and self.primary_artifact:
+            # Keep contents.lr as a dependency, but let Lektor prune the
+            # English output when its contents+en.lr file is removed.
+            self.primary_artifact.sources = [self.source.source_filename]
+
+
+def counterpart(page):
+    alt = "de" if page.alt == "en" else "en"
+    other = page.pad.get(page.record.path, alt=alt, page_num=page.page_num)
+    if not other or not other.is_discoverable or not in_language(other):
+        return None
+    if page.page_num and page.page_num > other.pagination.pages:
+        return None
+    return other
 
 
 def image_variants(src, widths, jpeg_quality=None):
@@ -112,6 +175,12 @@ class ProjectLinksPlugin(Plugin):
     name = "Project links"
 
     def on_setup_env(self, **extra):
-        self.env.jinja_env.globals["image_variants"] = image_variants
-        self.env.jinja_env.globals["project_links"] = project_links
-        self.env.jinja_env.globals["related_posts"] = related_posts
+        self.env.add_build_program(Page, TranslatedPageBuildProgram)
+        self.env.jinja_env.globals.update(
+            _=gettext,
+            in_language=in_language,
+            counterpart=counterpart,
+            image_variants=image_variants,
+            project_links=project_links,
+            related_posts=related_posts,
+        )

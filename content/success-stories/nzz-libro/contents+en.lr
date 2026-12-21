@@ -1,0 +1,19 @@
+_slug: nzz-libro
+---
+title: A whole library of books online
+---
+description: We moved publisher NZZ Libro’s entire catalog into a new database for its online store.
+---
+customer: [NZZ Libro, the book publishing arm of Neue Zürcher Zeitung](http://www.nzz-libro.ch)
+---
+technology: [PostgreSQL](https://www.postgresql.org)
+---
+task: The publisher wanted readers to be able to order any book in its catalog through the new online store. First, we had to consolidate the catalog records and move them to a new database.
+---
+solution: We brought together book records from several sources, checked the quality of the data, corrected errors, and filled in missing information.
+---
+benefit: The online store now accurately reflects the full NZZ Libro catalog. The data meets the publisher’s high standards for quality.
+---
+overview_client: NZZ Libro
+---
+image_alt: Book covers, titles, and prices in the NZZ Libro online catalog.

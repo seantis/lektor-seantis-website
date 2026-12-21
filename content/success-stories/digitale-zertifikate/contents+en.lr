@@ -1,0 +1,26 @@
+_slug: digital-certificates
+---
+title: Digital certificates with CertificateClaim
+---
+description: CertificateClaim makes it easy to create digital certificates and send them securely.
+---
+customer: [CertificateClaim](https://www.certificateclaim.com)
+---
+technology: Pyramid, Python
+---
+task: People who attend a conference or webinar expect a certificate confirming their participation.
+---
+solution: With CertificateClaim, organizers can create and send certificates in a few steps.
+
+- Apply their organization’s branding.
+- Generate print-quality PDFs.
+- Add an electronic signature.
+- Send the certificates as email attachments.
+---
+benefit: CertificateClaim saves organizers the work of compiling lists and setting up mail merges. The service creates professional certificates and sends them securely by email.
+---
+links: [CertificateClaim](https://www.certificateclaim.com)
+---
+overview_title: Creating and sending digital certificates
+---
+image_alt: CertificateClaim shows how to retrieve a digital certificate.

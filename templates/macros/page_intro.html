@@ -1,12 +1,12 @@
 {% from "macros/icons.html" import icon -%}
 
 {% macro share_actions(page, heading, language, post) -%}
-    {% set en = language == 'en' -%}
-    {% set share_label = 'Share' if en else 'Teilen' -%}
+    {% set share_label = _('share.label', language=language) -%}
     {% set url = page|url(external=true) -%}
     <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
         <p class="page-label" id="share-title">
-            {% if post %}{{ 'Share this post' if en else 'Beitrag teilen' }}
+            {% if page._model == 'success-story' %}{{ _('share.case_study') }}
+            {% elif post %}{{ _('share.post', language=language) }}
             {% else %}{{ share_label }}{% endif %}
         </p>
         <button type="button" class="share-toggle" hidden aria-controls="share-options">
@@ -14,24 +14,24 @@
         </button>
         <div id="share-options">
             <button type="button" hidden data-url="{{ url }}"
-                data-copied="{{ 'Link copied' if en else 'Link kopiert' }}"
-                data-prompt="{{ 'Copy this link' if en else 'Diesen Link kopieren' }}">
+                data-copied="{{ _('share.copied', language=language) }}"
+                data-prompt="{{ _('share.prompt', language=language) }}">
                 {{ icon('link', 21) }}
-                <span aria-live="polite">{{ 'Copy link' if en else 'Link kopieren' }}</span>
+                <span aria-live="polite">{{ _('share.copy', language=language) }}</span>
             </button>
             <a href="mailto:?subject={{ heading|trim|urlencode }}&amp;body={{ url|urlencode }}">
-                {{ icon('mail', 21) }} {{ 'Send by email' if en else 'Per E-Mail senden' }}
+                {{ icon('mail', 21) }} {{ _('share.email', language=language) }}
             </a>
             <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url|urlencode }}"
                 target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-linkedin" aria-hidden="true"></i>
-                {{ 'Share on LinkedIn' if en else 'Auf LinkedIn teilen' }}
+                {{ _('share.linkedin', language=language) }}
             </a>
         </div>
     </div>
 {%- endmacro %}
 
-{% macro render_page_intro(page, language) -%}
+{% macro render_page_intro(page, language, content_id) -%}
     {% set section = page.parent.title if page.parent and page.parent.path != '/' else 'Seantis AG' -%}
     {% set label = page.title if page.headline else section -%}
     {% set heading = page.headline.rstrip('.') if page.headline else (page.title or section) -%}
@@ -39,7 +39,7 @@
     {% set dated = post and page.pub_date -%}
     {% set lead = page.description|trim if page.description and page.description|trim != heading else '' -%}
 
-    <div class="head page-intro" id="inhalt" tabindex="-1">
+    <div class="head page-intro" id="{{ content_id }}" tabindex="-1">
         <div class="grid-container sidebar-layout">
             <div class="cell">
                 {% if label != heading or dated %}

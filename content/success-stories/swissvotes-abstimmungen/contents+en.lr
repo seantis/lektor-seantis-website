@@ -1,0 +1,29 @@
+_slug: swissvotes
+---
+title: When cash cows have little to do with farming
+---
+description: Swissvotes is the most comprehensive database of Swiss popular votes.
+---
+customer: [Institute of Political Science, University of Bern](http://www.ipw.unibe.ch/)
+---
+technology: [OneGov Cloud](https://admin.digital)
+---
+task: [Année Politique Suisse](https://anneepolitique.swiss) at the University of Bern’s [Institute of Political Science](http://www.ipw.unibe.ch) commissioned Seantis to redesign and substantially expand its portal for Swiss popular votes. Each of the 644 federal votes held since 1848 has a short summary covering the background, the proposal, the campaign, and the result. Visitors can also download detailed data and original documents for each proposal.
+---
+solution: We built the portal on [OneGov Cloud](https://admin.digital), an open-source framework Seantis developed for public-sector platforms. Members of the [OneGov.ch](https://onegov.ch) association continue to develop the framework together.
+---
+benefit: A full-text search for “[Milchkuh](https://swissvotes.ch/votes?from_date=&to_date=&legal_form=1&legal_form=2&legal_form=3&legal_form=4&result=0&result=1&term=Milchkuh&full_text=1&position_federal_council=1&position_federal_council=2&position_federal_council=3&position_federal_council=-1&position_national_council=1&position_national_council=2&position_national_council=3&position_council_of_states=1&position_council_of_states=2&position_council_of_states=3&sort_by=&sort_order=)” gives a taste of what visitors can discover in Swissvotes. The German word literally means “dairy cow,” yet only a minority of the results concern agriculture. Most refer to a “cash cow” in debates about taxes, redistribution, or fees.
+
+The portal provides the data and leaves the interpretation to its users. The main goal of Swissvotes is to give the public, journalists, and researchers free access to all the data.
+---
+links:
+
+- [Swissvotes](http://www.swissvotes.ch)
+- [Année Politique Suisse](https://anneepolitique.swiss)
+- [Institute of Political Science, University of Bern](http://www.ipw.unibe.ch)
+- [OneGov Cloud](https://admin.digital)
+- [OneGov.ch Association](https://onegov.ch)
+---
+overview_client: University of Bern
+---
+image_alt: Red and blue bars showing the results of a popular vote on Swissvotes.

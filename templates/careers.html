@@ -3,7 +3,7 @@
 {% from "macros/page_content.html" import render_figure %}
 {% from "macros/post_list.html" import render_post_entries %}
 {% from "macros/sidebar.html" import render_contact %}
-{% set positions = site.query('/news').filter(F.tags.contains('job')).include_hidden(false).all() %}
+{% set positions = [] if this.alt == 'en' else site.query('/news').filter(F.tags.contains('job')).include_hidden(false).all() %}
 
 {% block head %}
     {{ super() }}
@@ -18,35 +18,35 @@
         <div class="sidebar-layout">
             {% set team = this.attachments.images.get('team.jpg') %}
             {% if team %}
-                {{ render_figure(team, alt='Zwei Teammitglieder von Seantis bei einer Besprechung', size=(team.width, team.height)) }}
+                {{ render_figure(team, alt=_('careers.meeting_alt'), size=(team.width, team.height)) }}
             {% endif %}
             <section class="page-text">
-                <h2 id="open-positions" tabindex="-1">Offene Stellen</h2>
+                <h2 id="open-positions" tabindex="-1">{{ _('careers.heading') }}</h2>
                 {% if positions %}
                     <div class="paginated post-list">
                         {{ render_post_entries(positions, nested=true) }}
                     </div>
-                    <h2>Keine passende Stelle dabei?</h2>
+                    <h2>{{ _('careers.no_match') }}</h2>
                 {% else %}
-                    <p>Zurzeit haben wir keine Stelle ausgeschrieben. Wir freuen uns trotzdem, von dir zu hören.</p>
+                    <p>{{ _('careers.invitation') }}</p>
                 {% endif %}
                 <p>
-                    <a class="application-link" href="mailto:fabian.reinhard@seantis.ch?subject=Spontanbewerbung">
-                        {{ icon('mail', 20) }} Spontanbewerbung senden
+                    <a class="application-link" href="mailto:fabian.reinhard@seantis.ch?subject={{ _('careers.subject')|urlencode }}">
+                        {{ icon('mail', 20) }} {{ _('careers.apply') }}
                     </a>
                 </p>
-                <p class="discreet"><small>Wir arbeiten nicht mit Personalvermittlern zusammen. Unerbetene Angebote und Zusendungen von Personalvermittlern werden ungelesen gelöscht.</small></p>
+                <p class="discreet"><small>{{ _('careers.recruiters') }}</small></p>
             </section>
-            {{ render_contact('Managing Partner', this.title, informal=true, with_icons=true) }}
+            {{ render_contact(_('team.role.managing_partner'), this.title, informal=true, with_icons=true) }}
         </div>
 
         {% if this.body %}
             <section class="page-text">
                 {{ this.body }}
-                <nav class="subnavigation" aria-label="Mehr über die Arbeit bei Seantis">
+                <nav class="subnavigation" aria-label="{{ _('careers.more') }}">
                     <ul>
-                        <li><a href="{{ '/portrait'|url }}#team">Unser Team {{ icon('arrow-right', 20) }}</a></li>
-                        <li><a href="{{ '/portrait/agile-softwareentwicklung'|url }}">Unsere agile Arbeitsweise {{ icon('arrow-right', 20) }}</a></li>
+                        <li><a href="{{ '/portrait'|url }}#team">{{ _('careers.team') }} {{ icon('arrow-right', 20) }}</a></li>
+                        <li><a href="{{ '/portrait/agile-softwareentwicklung'|url }}">{{ _('careers.agile') }} {{ icon('arrow-right', 20) }}</a></li>
                     </ul>
                 </nav>
             </section>
@@ -54,7 +54,8 @@
 
         {% set office = this.attachments.images.get('mood.jpg') %}
         {% if office %}
-            {{ render_figure(office, alt='Büro von Seantis in Luzern', size=(office.width, office.height), loading='lazy') }}
+            {{ render_figure(office, alt=_('careers.office_alt'),
+                size=(office.width, office.height), loading='lazy') }}
         {% endif %}
     </main>
 {% endblock %}

@@ -6,11 +6,11 @@
     {% elif not src and article -%}
         {% set src = images.first() -%}
     {% endif -%}
-    {% set alt = meta.og_image_alt or page.image_alt or bag('image_descriptions').get(page.record.path) or page.frontpage_image_alt -%}
+    {% set alt = meta.og_image_alt or page.image_alt or (bag('image_descriptions').get(page.record.path) if page.alt != 'en') or page.frontpage_image_alt -%}
     {% set image = image_variants(src, (1200,))|first if src and alt -%}
     {% if not image or image.width < 600 or image.height < 300 -%}
         {% set image = site.get('/').attachments.images.get('og_image.jpg') -%}
-        {% set alt = 'The Seantis team at work in the Lucerne office.' if language == 'en' else 'Das Seantis-Team bei der Arbeit im Büro in Luzern.' -%}
+        {% set alt = _('metadata.office_alt', language=language) -%}
     {% endif -%}
     {% set format = 'png' if image.url_path.lower().endswith('.png') else 'jpeg' -%}
     {# Re-encode old attachments whose file extension disagrees with the image data. #}
@@ -30,8 +30,9 @@
     {% set article = page._model in ('blog-post', 'news-post', 'success-story') -%}
     {% set section = page.parent.title if article else '' -%}
     {% set number = page.page_num or 1 -%}
-    {% set suffix = ' – Seite ' ~ number if number > 1 else '' -%}
-    {% set page_note = ' Seite ' ~ number ~ '.' if number > 1 else '' -%}
+    {% set page_number = _('pagination.page')|format(number=number) -%}
+    {% set suffix = ' – ' ~ page_number if number > 1 else '' -%}
+    {% set page_note = ' ' ~ page_number ~ '.' if number > 1 else '' -%}
     {% set intro = (meta.description or page.description or page.body or page.headline or title)|striptags|trim -%}
     {% set description = intro|truncate(165, false, '…', 0) -%}
     {% set preview = meta.og_description or intro -%}
@@ -41,7 +42,7 @@
         {% set end = [excerpt.rfind('. '), excerpt.rfind('? '), excerpt.rfind('! ')]|max -%}
         {% set preview = preview[:end + 1] if end >= 70 else preview|truncate(240, false, '…', 0) -%}
     {% endif -%}
-    <title>{{ title }}{{ suffix }}{% if section %} | {{ section }}{% endif %}{% if language == 'en' %} (EN){% endif %} | Seantis AG</title>
+    <title>{{ title }}{{ suffix }}{% if section %} | {{ section }}{% endif %}{% if language == 'en' and page.alt != 'en' %} (EN){% endif %} | Seantis AG</title>
     <meta name="description" content="{{ description }}{{ page_note }}">
     {% if page.path in ('/404.html', '/search') or not page.is_discoverable -%}
     <meta name="robots" content="noindex">
@@ -49,7 +50,7 @@
     <link rel="canonical" href="{{ url }}">
     {% endif -%}
     <meta property="og:site_name" content="Seantis AG">
-    <meta property="og:locale" content="{{ 'en_GB' if language == 'en' else 'de_CH' }}">
+    <meta property="og:locale" content="{{ 'en_US' if page.alt == 'en' else ('en_GB' if language == 'en' else 'de_CH') }}">
     <meta property="og:type" content="{{ 'article' if article else 'website' }}">
     <meta property="og:url" content="{{ url }}">
     <meta property="og:title" content="{{ meta.og_title or title }}{{ suffix }}">

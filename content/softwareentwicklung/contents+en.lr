@@ -1,0 +1,66 @@
+_slug: software-development
+---
+title: Agile software development
+---
+headline: A predictable budget, even when requirements change
+---
+description: At the start of a project, you rarely know every feature you’ll need. We work in short development cycles and decide together what to build next.
+---
+image_alt: A Git diagram shows how developers work on separate branches and merge their changes.
+---
+body:
+
+<h2 id="iron-triangle" tabindex="-1">The iron triangle</h2>
+
+In traditional project management, the iron triangle describes the relationship between time, cost, and scope, including the quality of the work. A project can meet its goals only if those three factors stay in balance. If the scope is fixed, you may need to invest more time or money. If the budget and deadline are fixed, you need flexibility in what you deliver.
+
+In software development, requirements evolve as a project progresses. The scope changes along with them, and the work can quickly exceed the original budget and schedule.
+
+<h2 id="complexity" tabindex="-1">Why software projects are complex</h2>
+
+Software development is hard to predict. Adding people to a team can even slow it down. New team members need time to get up to speed, and a larger team spends more time coordinating its work. As Frederick P. Brooks put it in *The Mythical Man-Month*, “Adding manpower to a late software project makes it later.”
+
+Brooks showed why you can’t freely trade time for effort. Doubling the team size won’t necessarily cut the schedule in half.
+
+**We agree on the project’s duration and budget up front. We deliberately keep the scope flexible so we can adjust the features we build as requirements change.**
+
+<h2 id="mvp" tabindex="-1">Minimum viable product (MVP)</h2>
+
+At Seantis, we start with a [minimum viable product (MVP)](/en/startup/). This is the first version you can test under real working conditions. It includes only the features essential to the product’s purpose. Delivering this small first version lets us get feedback quickly and use resources efficiently.
+
+An MVP offers a low-cost, low-risk way to test a technical approach or a new idea as long as it still reflects the underlying business model or core process. Keeping the focus narrow limits the work involved and reduces the risk of building the wrong product.
+
+<h2 id="iterations" tabindex="-1">A spending cap for each iteration</h2>
+
+Once we’ve delivered and tested the MVP, we work in short development cycles, typically ten days each. One of the principles of agile development is to deliver working software frequently. You can see measurable results early on, and we can respond quickly to changing requirements.
+
+Each cycle has a spending cap that protects your budget. We agree on the budget and duration of each cycle and decide together at the start which features to build.
+
+Any unfinished work moves to the next cycle. This gives us room to adjust the scope while keeping time and costs within the agreed limits.
+
+<h2 id="working-software" tabindex="-1">Working software</h2>
+
+Working software is the primary measure of progress in agile development. At the end of each iteration, our team delivers a working version that adds or improves the features we agreed on. Continuous integration and automated tests keep the software ready for production after every cycle. Short feedback loops help us catch and fix quality issues while they’re still small.
+
+<h2 id="transparency-and-quality" tabindex="-1">Transparency and quality</h2>
+
+The iron triangle reminds us to keep time, cost, and scope in balance. Starting with an MVP limits risk and gives you something useful early on. Short iterations make spending predictable. At the end of each one, you can try the software, give us feedback, and adjust priorities.
+
+You can see where your time and money go, and our team can focus on delivering high-quality software that helps you do your work.
+
+<h3 id="reading-list" tabindex="-1">Reading list</h3>
+
+- Robert C. Martin (2019). Clean Agile: Back to Basics
+- Robert C. Martin (2017). Clean Architecture: A Craftsman's Guide to Software Structure and Design
+- Robert C. Martin (2011). The Clean Coder: A Code of Conduct for Professional Programmers
+- Sandro Mancuso (2014). The Software Craftsman: Professionalism, Pragmatism, Pride
+- Fred Brooks (1995). The Mythical Man-Month: Essays on Software Engineering
+- Fred Brooks (1986). No Silver Bullet — Essence and Accidents of Software Engineering
+- Andrew Hunt, David Thomas (1999). The Pragmatic Programmer: From Journeyman to Master
+- Kent Beck (2002). Test Driven Development: By Example
+- Erich Gamma, Richard Helm (1994). Design Patterns: Elements of Reusable Object-Oriented Software
+- Kent Beck and Cynthia Andres (2004). Extreme Programming Explained: Embrace Change
+- Eric J. Evans (2003). Domain-Driven Design: Tackling Complexity in the Heart of Software
+- Martin Fowler (1996). Analysis Patterns: Reusable Object Models
+- Martin Fowler (2002). Patterns of Enterprise Application Architecture
+- Martin Fowler (2018). Refactoring: Improving the Design of Existing Code

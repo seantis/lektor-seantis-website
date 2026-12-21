@@ -35,7 +35,10 @@
         const start = page * pageSize;
         const end = Math.min(start + pageSize, logos.length);
         // Only announce manual page changes to screen readers.
-        status.textContent = automatic ? '' : `Kundenlogos ${start + 1} bis ${end} von ${logos.length}`;
+        status.textContent = automatic ? '' : gallery.dataset.range
+            .replaceAll('{start}', start + 1)
+            .replaceAll('{end}', end)
+            .replaceAll('{total}', logos.length);
         schedule();
     }
 
@@ -57,7 +60,7 @@
             clearTimeout(timer);
             track.replaceChildren(...logos);
             gallery.removeAttribute('aria-roledescription');
-            status.textContent = `Alle ${logos.length} Kundenlogos`;
+            status.textContent = gallery.dataset.all.replaceAll('{total}', logos.length);
         } else {
             for (let i = 0; i < logos.length; i += pageSize) {
                 const group = document.createElement('div');
@@ -66,7 +69,7 @@
                 pages.push(group);
             }
             track.replaceChildren(...pages);
-            gallery.setAttribute('aria-roledescription', 'Karussell');
+            gallery.setAttribute('aria-roledescription', gallery.dataset.carousel);
             tools.querySelector('.total').textContent = number(pages.length);
             select(page);
             track.scrollLeft = offset(page);

@@ -20,7 +20,7 @@
             {% endif %}
             <h2 id="story-{{ story._id }}">{{ story.overview_title or story.title }}</h2>
             {% if summary %}<p class="story-summary">{{ summary }}</p>{% endif %}
-            <span class="story-link">Zur Erfolgsgeschichte {{ icon('arrow-right', 20) }}</span>
+            <span class="story-link">{{ _('story.read') }} {{ icon('arrow-right', 20) }}</span>
         </div>
     </a>
 {% endmacro %}

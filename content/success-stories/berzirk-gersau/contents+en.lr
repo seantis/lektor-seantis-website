@@ -1,0 +1,32 @@
+_slug: gersau-district-portal
+---
+title: A web portal for the District of Gersau
+---
+description: The District of Gersau is making online access to government information and services the default for residents.
+---
+customer: [District of Gersau](https://www.gersau.ch)
+---
+technology: admin.digital, Python
+---
+task: With a new portal built on Seantis’s admin.digital platform, the District of Gersau expanded its online services and made them much easier for residents to use.
+
+Smartphones already account for nearly half of all use of these services, so we optimized the portal for mobile screens. District staff can update existing services and add new ones themselves as residents’ needs change.
+---
+solution: Accessible design helps people with disabilities use the portal. Clear navigation and full-text search help visitors find information and use services quickly. Residents can now reserve district facilities online. A ticketing system helps staff manage service requests with less paperwork.
+---
+benefit: We built the portal to meet Swiss federal guidelines for accessible websites and the international Web Content Accessibility Guidelines.
+
+To protect sensitive data, Seantis maintains an information security management system and holds ISO/IEC 27001:2013 certification. A Swiss cloud provider stores sensitive data in certified data centers in Switzerland.
+
+Online forms are the basis for the services the district offers through the portal. We developed [Formcode](https://www.admin.digital/neuerungen/alle/formulare-low-code/) so staff can create forms without having to learn a complicated interface. They can add or update online services whenever they need to.
+---
+links:
+
+- [District of Gersau portal](https://www.gersau.ch)
+- [admin.digital](https://www.admin.digital)
+---
+overview_title: The District of Gersau’s web portal
+---
+overview_description: The District of Gersau gives residents online access to government information and services.
+---
+image_alt: The District of Gersau’s web portal on a smartphone.

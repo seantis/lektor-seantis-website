@@ -1,0 +1,17 @@
+_slug: rainin
+---
+title: Buying pipettes online around the world
+---
+description: Country detection helps customers find the pipettes available where they live.
+---
+customer: [RAININ Instrument](http://www.rainin.com)
+---
+technology: [PHP](http://php.net)
+---
+task: Rainin sells a different range of products in each country. Its website needed a way to show visitors the pipettes available in their market.
+---
+solution: The site uses a visitor’s IP address to identify their country. If it can’t determine the country, the visitor can select it manually. This step takes place before the content management system displays the catalog.
+---
+benefit: Customers see the products and prices for their country when they shop online.
+---
+image_alt: A Rainin multichannel pipette above a microplate.

@@ -10,14 +10,24 @@
 {% endblock %}
 
 {% block content %}
-    <main class="grid-container main-content paginated post-list" data-index="{{ tipue_search_content()|url }}">
+    <main class="grid-container main-content paginated post-list" data-index="{{ tipue_search_content()|url }}"
+        data-messages='{{ {
+            "title": _('search.title'),
+            "heading": _('search.heading'),
+            "loading": _('search.loading'),
+            "page": _('search.page'),
+            "one": _('search.results.one'),
+            "other": _('search.results.other'),
+            "empty": _('search.empty'),
+            "unavailable": _('search.unavailable')
+        }|tojson }}'>
         <div class="page-text" id="search-help">
-            <noscript><p>Bitte aktivieren Sie JavaScript für die Suche.</p></noscript>
-            <h2>Direkt zu</h2>
+            <noscript><p>{{ _('search.enable_javascript') }}</p></noscript>
+            <h2>{{ _('search.quick_links') }}</h2>
             <ul>
-                <li><a href="{{ '/portrait'|url }}#team">Team</a></li>
-                <li><a href="{{ '/careers'|url }}">Jobs</a></li>
-                <li><a href="{{ '/contact'|url }}">Kontakt und Anfahrt</a></li>
+                <li><a href="{{ '/portrait'|url }}#team">{{ _('search.team') }}</a></li>
+                <li><a href="{{ '/careers'|url }}">{{ _('nav.careers') }}</a></li>
+                <li><a href="{{ '/contact'|url }}">{{ _('search.directions') }}</a></li>
             </ul>
         </div>
         <template id="search-result">
@@ -30,6 +40,6 @@
                 {{ icon('arrow-right', 23) }}
             </a>
         </template>
-        {{ render_pagination('Weitere Suchresultate') }}
+        {{ render_pagination(_('search.more_results')) }}
     </main>
 {% endblock %}

@@ -1,0 +1,28 @@
+_slug: election-and-referendum-results
+---
+title: Better information on election day
+---
+description: The cantons of Graubünden, Schwyz, and Zug publish election and referendum results on their new data portals.
+---
+customer: [Canton of Zug](http://www.zg.ch), [Canton of Schwyz](http://www.sz.ch), [Canton of Graubünden](http://www.gr.ch), [Canton of St. Gallen](http://www.sg.ch)
+---
+technology: [OneGov Cloud](https://admin.digital)
+---
+task: Elections and referendums are the cornerstones of democracy. The legitimacy of political decisions depends on people being able to see and verify the results. That makes easy public access to election and referendum results essential.
+---
+solution: Seantis worked with the cantons of Graubünden, St. Gallen, Schwyz, and Zug to develop an online portal for publishing election and referendum results. The application is open source and runs on OneGov Cloud, so other cantons can adopt it without additional development work.
+---
+benefit: Making the data accessible is the top priority. The portal presents results in tables and, where useful, on an interactive map. Visitors can always download the raw data in JSON, CSV, or Excel format. Each dataset comes with documentation explaining its format.
+---
+links:
+
+- [Canton of Graubünden](https://abstimmungen.gr.ch)
+- [Canton of Schwyz](https://abstimmungen.sz.ch)
+- [Canton of St. Gallen](https://wab.sg.ch)
+- [Canton of Zug](https://wab.zug.ch)
+---
+overview_client: Zug, Schwyz, Graubünden, and St. Gallen
+---
+overview_title: Following election and referendum results online
+---
+image_alt: A color-coded map of Switzerland showing voting results.

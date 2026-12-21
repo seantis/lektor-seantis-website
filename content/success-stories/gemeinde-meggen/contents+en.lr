@@ -1,0 +1,30 @@
+_slug: meggen-municipal-portal
+---
+title: A new web portal for Meggen
+---
+description: The municipality of Meggen redesigned meggen.ch from the ground up to make its information and services easier for everyone to access.
+---
+customer: [Municipality of Meggen](https://www.meggen.ch)
+---
+technology: OneGov Cloud, Python
+---
+task: More than half of web visitors use a smartphone, and that share is growing. The new portal had to work well on smartphones and keep information easy to find on any device. Clear navigation and built-in full-text search make it faster to find information, contacts, and services.
+---
+solution: Residents can now use more municipal services online and pay directly through the portal. A ticketing system helps staff respond promptly and consistently to every request.
+
+Visitors can also use the portal to explore Meggen on foot. The municipality created the 17-kilometer Meggen Discovery Trail in 2014 to mark its 950th anniversary. The route takes walkers past many of the village’s landmarks. The digital guide now fits in a pocket, right on a smartphone.
+---
+benefit: The portal’s accessible design helps everyone use it. More than 10% of people in Switzerland have a visual, hearing, motor, or cognitive impairment. Older adults are disproportionately affected.
+
+We built the portal to meet Swiss federal guidelines for accessible websites and the international Web Content Accessibility Guidelines.
+
+Several Swiss municipalities have experienced cyberattacks in which criminals stole sensitive data. Meggen’s online service desk handles sensitive personal information. To protect that information, Seantis maintains an information security management system and holds ISO/IEC 27001:2013 certification. A Swiss cloud provider stores the data in certified data centers in Switzerland.
+---
+links:
+
+- [Municipality of Meggen portal](https://www.meggen.ch)
+- [OneGov Cloud](https://www.admin.digital)
+---
+overview_description: Residents use the new meggen.ch portal to find municipal information and services.
+---
+image_alt: Meggen’s municipal portal showing a map on a smartphone.

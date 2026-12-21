@@ -3,8 +3,9 @@
 {% from "macros/page_content.html" import render_figure %}
 {% from "macros/sidebar.html" import render_contact %}
 
+{% set process_id = 'process' if this.alt == 'en' else 'vorgehen' %}
 {% block intro_action %}
-    <a href="#vorgehen">{{ icon('arrow-right') }} Zum Vorgehen</a>
+    <a href="#{{ process_id }}">{{ icon('arrow-right') }} {{ _('riskmatrix.jump') }}</a>
 {% endblock %}
 
 {% block content %}
@@ -13,32 +14,32 @@
             <section class="page-text">
                 {{ this.body }}
             </section>
-            {{ render_contact('Solution Architect', this.title, with_icons=true) }}
+            {{ render_contact(_('team.role.solution_architect'), this.title, with_icons=true) }}
         </div>
 
         {% set diagram = '/static/img/riskmatrix.png' %}
         <a class="figure-link" href="{{ diagram|url }}">
             {{ render_figure(diagram,
-                alt='Vier Bildschirmansichten zeigen, wie RiskMatrix aus den erfassten Risiken und ihren Bewertungen eine farbige Matrix erstellt.',
-                caption='Abbildung in Originalgrösse öffnen', wide=true, loading='lazy', size=(5336, 3832)) }}
+                alt=_('riskmatrix.diagram_alt'),
+                caption=_('riskmatrix.full_size'), wide=true, loading='lazy', size=(5336, 3832)) }}
         </a>
 
-        <section aria-labelledby="vorgehen">
+        <section aria-labelledby="{{ process_id }}">
             <div class="page-text">
-                <h2 id="vorgehen" tabindex="-1">Risikomanagement in drei Schritten</h2>
+                <h2 id="{{ process_id }}" tabindex="-1">{{ _('riskmatrix.steps') }}</h2>
             </div>
             <div class="team steps" data-aos="fade-up">
                 <div class="card">
-                    <h3>Risikoerkennung</h3>
-                    <p>Welche Vorfälle gab es bereits? Was könnte künftig passieren? Halten Sie die zehn wichtigsten Risiken für Ihr Unternehmen fest.</p>
+                    <h3>{{ _('riskmatrix.identify') }}</h3>
+                    <p>{{ _('riskmatrix.identify_text') }}</p>
                 </div>
                 <div class="card">
-                    <h3>Risikobewertung</h3>
-                    <p>Schätzen Sie für jedes Risiko ein, wie wahrscheinlich ein Vorfall ist und wie gross der Schaden für Ihr Unternehmen wäre.</p>
+                    <h3>{{ _('riskmatrix.assess') }}</h3>
+                    <p>{{ _('riskmatrix.assess_text') }}</p>
                 </div>
                 <div class="card">
-                    <h3>Risikosteuerung</h3>
-                    <p>Legen Sie passende Massnahmen fest. RiskMatrix erinnert Sie in den gewünschten Abständen daran, die Risiken zu überprüfen.</p>
+                    <h3>{{ _('riskmatrix.manage') }}</h3>
+                    <p>{{ _('riskmatrix.manage_text') }}</p>
                 </div>
             </div>
         </section>

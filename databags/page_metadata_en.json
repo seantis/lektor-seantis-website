@@ -1,0 +1,53 @@
+{
+  "/": {
+    "og_title": "Seantis AG – Web applications from Lucerne",
+    "description": "In Lucerne, Seantis develops web applications for medical research, public administration, and aviation."
+  },
+  "/404.html": {
+    "title": "Page not found (404)"
+  },
+  "/careers": {
+    "og_title": "Work at Seantis in Lucerne",
+    "og_image": "/careers/team.jpg",
+    "og_image_alt": "Two Seantis team members in a meeting."
+  },
+  "/contact": {
+    "og_title": "Contact Seantis AG and find our office in Lucerne"
+  },
+  "/datenschutzerklaerung": {
+    "description": "How Seantis processes personal data and who to contact with questions about privacy."
+  },
+  "/portrait": {
+    "og_title": "About Seantis – Our team and how we work"
+  },
+  "/portrait/pgp-keys": {
+    "description": "Download the public PGP keys for Fabian Reinhard and Tobias Reinhard."
+  },
+  "/portrait/seantis-ag": {
+    "title": "Company information and commercial register",
+    "description": "Find the registered office, legal structure, business purpose, and identification number of Seantis AG in Lucerne."
+  },
+  "/riskmatrix": {
+    "og_title": "Identify and assess risks with RiskMatrix",
+    "og_image": "/static/img/riskmatrix.png",
+    "og_image_alt": "Four screenshots show how RiskMatrix turns risk assessments into a color-coded grid."
+  },
+  "/services": {
+    "og_title": "Software operations, maintenance, and support",
+    "og_description": "Seantis monitors servers and applications, backs up your data, and restores service after an outage."
+  },
+  "/startup": {
+    "og_title": "From business idea to prototype with Seantis",
+    "og_image": "/static/img/meeting.jpg",
+    "og_image_alt": "Two team members in a meeting."
+  },
+  "/success-stories": {
+    "og_title": "Software projects by Seantis and our clients"
+  },
+  "/success-stories/aircraft-configurator-pilatus": {
+    "og_image_alt": "The Pilatus configurator shows avionics packages and the cockpit of the PC-24."
+  },
+  "/success-stories/digitale-kursverwaltung": {
+    "og_image": "/success-stories/digitale-kursverwaltung/og_fsi-png.png"
+  }
+}

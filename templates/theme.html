@@ -13,7 +13,7 @@
         root.dataset.theme = dark ? 'dark' : 'light';
         if (toggle) {
             toggle.setAttribute('aria-pressed', String(dark));
-            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            toggle.title = dark ? {{ _('theme.activate_light')|tojson }} : {{ _('theme.activate_dark')|tojson }};
             choice.value = preference;
         }
     }

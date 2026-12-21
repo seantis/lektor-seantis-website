@@ -1,0 +1,19 @@
+_slug: ship
+---
+title: Where are health insurance premiums lowest?
+---
+description: An interactive map at healthinsurance.opendata.ch lets people compare health insurance premiums across Switzerland.
+---
+customer: Opendata.ch Association
+---
+technology: [D3.js](https://d3js.org/)
+---
+task: In just two days at the Swiss Open Data Hackday in Basel, we built an interactive map showing all premiums for mandatory health insurance under Switzerland’s Federal Health Insurance Act (KVG).
+---
+solution: We built the map with D3.js on the front end and a lightweight web framework.
+---
+benefit: The map makes large regional differences immediately visible. Visitors can adjust filters to explore factors that might help explain those differences, such as the number of doctors or hospitals in a region. They can also examine how premiums change over time.
+---
+overview_title: Where are health insurance premiums lowest?
+---
+image_alt: A map of Switzerland showing regional differences in health insurance premiums.

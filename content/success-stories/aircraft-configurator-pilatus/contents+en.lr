@@ -1,0 +1,30 @@
+_slug: aircraft-configurator-pilatus
+---
+title: An aircraft configurator for Pilatus
+---
+description: Pilatus Aircraft commissioned Seantis to build a digital configurator for its PC-24 business jet.
+---
+customer: [Pilatus Aircraft](https://www.pilatus-aircraft.com)
+---
+technology: Pyramid, Python
+---
+task: The PC-24 is the world’s first business jet to combine the versatility of a turboprop, the cabin space of a medium-light jet, and the performance of a light jet. Its spacious cabin comfortably seats up to ten passengers. Amenities include individually adjustable seats, a lavatory, a baggage compartment accessible in flight, and a coat closet. Customers can also order a modular galley.
+---
+solution: Pilatus customers specify the equipment and interior of each jet. The digital configurator captures their choices across hundreds of options, from seating layouts and in-flight internet access to the modular galley. For the forward galley, for example, customers can choose whether to include a microwave or a coffee maker.
+
+To customize the cabin interior, customers start with one of six design themes. They can choose the leather upholstery and stitching pattern for the seats, the carpet, the leather inlays on the cabin tables, and even the seat cushions. Detailed renderings show how the selections look together.
+
+Anyone who has configured a car online will recognize the process. With the Pilatus Aircraft Configurator, a sales consultant and customer can specify every detail of an aircraft together.
+
+Some options come in packages, and each choice can affect which other options and packages are available. Equipment choices also affect the aircraft’s price and weight. The configurator saves a complete version history so the team can trace every change.
+---
+benefit: Pilatus uses the configurator at its headquarters in Stans, Switzerland, and at sales centers worldwide. Staff can generate contract documents and production planning lists directly in the application. Customers get to see their aircraft take shape during the sales process, and the same specifications carry through from the order to production.
+---
+links:
+
+- [PC-24 – The Super Versatile Jet](https://www.pilatus-aircraft.com/en/fly/pc-24)
+- [Pilatus Aircraft](https://www.pilatus-aircraft.com)
+---
+overview_title: A digital configurator for the PC-24
+---
+image_alt: The Pilatus configurator shows the window options for the PC-24.

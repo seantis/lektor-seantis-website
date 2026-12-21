@@ -10,17 +10,17 @@
 {% endblock %}
 
 {% block content %}
-    <main id="projekt" class="grid-container main-content sidebar-layout">
+    <main id="{{ 'project' if en else 'projekt' }}" class="grid-container main-content sidebar-layout">
         {% set image = this.attachments.images.first() %}
         {% if image %}
-            {{ render_figure(image, alt=this.image_alt or bag('image_descriptions').get(this.path) or this.frontpage_image_alt or '',
+            {{ render_figure(image, alt=this.image_alt or (bag('image_descriptions').get(this.path) if not en) or this.frontpage_image_alt or '',
                              caption=this.image_caption) }}
         {% endif %}
 
         {% set links = project_links(this) %}
         {% if this.customer or this.technology or links %}
-            <aside class="side-panel project-panel" aria-label="Projektinformationen">
-                {% for label, value in [('Kunde', this.customer), ('Technologie', this.technology)] %}
+            <aside class="side-panel project-panel" aria-label="{{ _('story.details') }}">
+                {% for label, value in [(_('story.client'), this.customer), (_('story.technology'), this.technology)] %}
                     {% if value %}
                         <section>
                             <h2>{{ label }}</h2>
@@ -30,7 +30,7 @@
                 {% endfor %}
                 {% if links %}
                     <section>
-                        <h2>Links</h2>
+                        <h2>{{ _('story.links') }}</h2>
                         <ul class="project-links">
                             {% for href, label in links %}
                                 <li>
@@ -44,25 +44,26 @@
         {% endif %}
 
         <div class="page-text">
-            <h2>Aufgabe</h2>
+            <h2>{{ _('story.challenge') }}</h2>
             {{ this.task }}
-            <h2>Umsetzung</h2>
+            <h2>{{ _('story.solution') }}</h2>
             {{ this.solution }}
-            <h2>Kundennutzen</h2>
+            <h2>{{ _('story.results') }}</h2>
             {{ this.benefit }}
         </div>
     </main>
 
     {% set slug = bag('related_stories').get(this._id) %}
-    {% set related = site.get('/success-stories/' ~ slug) if slug and slug != this._id %}
-    <nav class="grid-container related-story" aria-label="Weitere Erfolgsgeschichten">
+    {% set related = site.get('/success-stories/' ~ slug, alt=this.alt) if slug and slug != this._id %}
+    {% set show_related = related and related.is_discoverable and in_language(related) %}
+    <nav class="grid-container related-story" aria-label="{{ _('story.more') }}">
         <div class="story-navigation">
-            {% if related and related.is_discoverable %}
-                <span>Weitere Erfolgsgeschichte</span>
+            {% if show_related %}
+                <span>{{ _('story.related') }}</span>
             {% endif %}
-            <a href="{{ this.parent|url }}" class="story-link">Alle Erfolgsgeschichten {{ icon('arrow-right', 20) }}</a>
+            <a href="{{ this.parent|url }}" class="story-link">{{ _('story.all') }} {{ icon('arrow-right', 20) }}</a>
         </div>
-        {% if related and related.is_discoverable %}
+        {% if show_related %}
             {{ story_card(related) }}
         {% endif %}
     </nav>

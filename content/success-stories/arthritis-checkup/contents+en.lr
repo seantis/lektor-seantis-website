@@ -1,0 +1,25 @@
+_slug: arthritis-checkup
+---
+title: Detecting rheumatoid arthritis as early as possible
+---
+description: A Swiss National Science Foundation study on early detection of rheumatoid arthritis.
+---
+customer: Swiss National Science Foundation (SNSF)
+---
+technology: [Django](https://www.djangoproject.com)
+---
+task: Rheumatoid arthritis (RA) is a chronic inflammatory autoimmune disease that affects the joints and can cause permanent disability. It is the most common rheumatic disease, affecting about 1% of adults.
+
+The study follows first-degree relatives of people with RA. Researchers enroll participants in a database, and participants complete an online questionnaire every year. Their responses help researchers identify which participants develop RA.
+---
+solution: The web application includes an enrollment questionnaire, an annual follow-up questionnaire, and an interface for managing participants and study data.
+
+The questionnaires adapt to earlier responses. Participants skip questions they cannot answer or that do not apply to them. If a completed questionnaire suggests that a participant may have developed RA, the study team sees the person on a list and can invite them in for a visit. Researchers can export all study data in a structured format.
+
+The application periodically emails each participant a direct link to their questionnaire, so they can complete it without creating an account. If they miss the deadline, the system sends a second reminder.
+---
+benefit: Participants can use the application in German, English, or French. We designed it for medical research, and teams can readily adapt it to studies in other fields.
+---
+links: [Arthritis Checkup](http://www.arthritis-checkup.ch)
+---
+image_alt: The Arthritis Checkup homepage with an X-ray of both hands.

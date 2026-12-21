@@ -2,22 +2,23 @@
 {% from "macros/sidebar.html" import contact_details %}
 
 {% macro office_address() -%}
-    Pilatusstrasse 3, 6003 Luzern
+    {{ _('location.address') }}
 {%- endmacro %}
 
 {% macro render_location(contact, heading) %}
-    <section class="grid-container location" aria-labelledby="standort">
+    {% set location_id = 'location' if contact.alt == 'en' else 'standort' %}
+    <section class="grid-container location" aria-labelledby="{{ location_id }}">
         <div class="page-text">
-            <h2 id="standort" tabindex="-1">{{ heading }}</h2>
+            <h2 id="{{ location_id }}" tabindex="-1">{{ heading }}</h2>
             <p>{{ office_address() }}</p>
             {{ contact_details('info@seantis.ch', with_icons=true) }}
-            <h3>Eingang im Innenhof</h3>
+            <h3>{{ _('location.entrance') }}</h3>
             {{ contact.body }}
-            <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pilatusstrasse+3%2C+6003+Luzern%2C+Schweiz">
-                Route planen {{ icon('arrow-right', 20) }}
+            <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pilatusstrasse+3%2C+6003+Luzern%2C+{{ _('location.country') }}">
+                {{ _('location.directions') }} {{ icon('arrow-right', 20) }}
             </a>
         </div>
-        <iframe title="Standort von Seantis an der Pilatusstrasse 3 in Luzern" width="100%" height="440"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.039178639595!2d8.307781812648205!3d47.04969783586175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478ffb9f0566897f%3A0x74305e74a84884a8!2sseantis%20gmbh!5e1!3m2!1sde!2sch!4v1567602724515!5m2!1sde!2sch" loading="lazy" allowfullscreen></iframe>
+        <iframe title="{{ _('location.map') }}" width="100%" height="440"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.039178639595!2d8.307781812648205!3d47.04969783586175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478ffb9f0566897f%3A0x74305e74a84884a8!2sseantis%20gmbh!5e1!3m2!1s{{ contact.alt }}!2sch!4v1567602724515!5m2!1s{{ contact.alt }}!2sch" loading="lazy" allowfullscreen></iframe>
     </section>
 {% endmacro %}

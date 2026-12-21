@@ -68,6 +68,8 @@ class TipueBuilderProgram(BuildProgram):
         def walk(parent):
             # Lektor excludes hidden and non-discoverable records here.
             for child in parent.children:
+                if child.alt == 'en' and child['_source_alt'] != 'en':
+                    continue
                 if child['_model'] in models and child.path not in excluded:
                     yield child
                     yield from walk(child)

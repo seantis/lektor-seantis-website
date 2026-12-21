@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block content %}
-    {% set panel = bag('page_sidebars').get(this.path) %}
+    {% set panel = bag('page_sidebars_en' if en else 'page_sidebars').get(this.path) %}
     <main class="main-content">
         <div class="grid-container page-sections portrait">
             <div class="sidebar-layout">
@@ -17,61 +17,48 @@
                     {{ render_topics(panel, this.title) }}
                 {% endif %}
                 <div class="page-text">
-                    <p>
-                        Offen für neue Herausforderungen suchen wir in enger
-                        Zusammenarbeit mit unseren Kunden neue Wege. Möglich
-                        macht dies ein vielseitiges Team mit breitem Know-how
-                        und mehr als zehn Jahren Erfahrung in der Entwicklung
-                        von Webapplikationen und Internetservices. Für unsere
-                        Webapplikationen durften wir
-                        <a href="{{ '/portrait/awards'|url }}">Preise und Auszeichnungen</a>
-                        entgegennehmen.
-                    </p>
-                    <p>
-                        Agile ist für uns ein Mindset.
-                        <a href="{{ '/portrait/agile-softwareentwicklung'|url }}">Agile als Grundeinstellung</a>
-                        prägt unser Denken und Handeln. Hypothesen für neue
-                        Geschäftsideen und neuste Technologien testen wir mit
-                        unseren <a href="{{ '/portrait/ventures'|url }}">Ventures</a>.
-                    </p>
-                    <p>
-                        Ein direkter Draht zur Universität Zürich eröffnet uns
-                        den Zugang zu einem grossen Pool an Know-how. Unser
-                        Antrieb sind interessante Projekte, welche unsere
-                        Kunden und uns selbst weiterbringen. Mit unseren
-                        langjährigen Kunden pflegen wir offene und
-                        vertrauensvolle Beziehungen.
-                    </p>
-                    <p>
-                        Wir entwickeln Webapplikationen mit den besten
-                        <a href="{{ '/portrait/open-mind-open-source'|url }}">Open Source (Web-)Technologien</a>.
-                        Unseren Mitarbeitenden («Hackers») bieten wir ein
-                        optimales Arbeitsumfeld: «<a href="{{ '/blog/we-support-the-hacker-pledge'|url }}">We support the Hacker Pledge</a>»
-                    </p>
+                    <p>{{ _('portrait.intro')|safe|format(awards='/portrait/awards'|url) }}</p>
+                    <p>{{ _('portrait.agile')|safe|format(
+                        agile='/portrait/agile-softwareentwicklung'|url,
+                        ventures='/portrait/ventures'|url) }}</p>
+                    <p>{{ _('portrait.partnerships') }}</p>
+                    {% set pledge = _('portrait.pledge') %}
+                    {% if not en %}
+                        {% set pledge %}<a href="{{ '/blog/we-support-the-hacker-pledge'|url }}">{{ pledge }}</a>{% endset %}
+                    {% endif %}
+                    <p>{{ _('portrait.open_source')|safe|format(
+                        technologies='/portrait/open-mind-open-source'|url,
+                        pledge=pledge) }}</p>
                 </div>
             </div>
 
-            {{ render_team() }}
+            {{ render_team(en) }}
 
             <section class="page-text">
-                <h2 id="publications" tabindex="-1">Publikationen und Artikel</h2>
+                <h2 id="publications" tabindex="-1">{{ _('portrait.publications.heading') }}</h2>
                 <ul class="publications">
-                    <li>Reinhard Fabian: <a href="https://www.weka.ch/management/unternehmensfuehrung/newsletter-verwaltungsrat.html">Strategien im Umgang mit Cyber-Risiken</a>, Newsletter Verwaltungsrat 2024/5</li>
-                    <li>Reinhard Fabian: <a href="https://oss-studie.ch/assets/pdfs/OSS-Studie2021.pdf">Offenes Publikationsportal für Wahl- und Abstimmungsdaten</a>, Praxisbeispiel Source Studie Schweiz 2021</li>
-                    <li>Reinhard Fabian: <a href="https://www.inside-it.ch/de/post/die-andere-sicht-vertrauen-in-e-voting-ist-mehr-als-ein-verschluesselungsprotokoll-20201221">Die andere Sicht: Vertrauen in E-Voting ist mehr als ein Verschlüs­selungs­protokoll</a>, Inside IT, 21. Dezember 2020</li>
-                    <li>Reinhard Fabian: <a href="https://www.nzz.ch/schweiz/der-digitale-gegenangriff-ist-keine-gute-verteidigungsstrategie-ld.1568757">Der digitale Gegenangriff ist keine brauchbare Strategie für die Cyber-Verteidigung</a>, Neue Zürcher Zeitung, 1. August 2020</li>
-                    <li>Rohrbach Janick, Reinhard Tobias, Sick Beate, Dürr Oliver (2019): <a href="https://doi.org/10.1016/j.compeleceng.2019.08.003">Bone erosion scoring for rheumatoid arthritis with deep convolutional neural networks</a>, Computers & Electrical Engineering 2019; 78:472–81</li>
-                    <li>Reinhard Fabian: <a href="https://hrtoday.ch/de/article/einfach-tun-knowing-learning-doing-gap">Einfach tun!</a>, Interview HR Today, 5. November 2019</li>
-                    <li>Reinhard Fabian: <a href="https://www.oss-studie.ch/open-source-studie-2018.pdf">OneGov Cloud – Government as a Platform</a>, Fachbeitrag Source Studie Schweiz 2018</li>
-                    <li>Reinhard Tobias (2010): <a href="https://doi.org/10.5167/uzh-43247">Complexity Management in Graphical Models</a>, Doktorarbeit, Universität Zürich</li>
+                    {% if not en %}
+                        <li>Reinhard Fabian: <a href="https://www.weka.ch/management/unternehmensfuehrung/newsletter-verwaltungsrat.html">Strategien im Umgang mit Cyber-Risiken</a>, Newsletter Verwaltungsrat 2024/5</li>
+                        <li>Reinhard Fabian: <a href="https://oss-studie.ch/assets/pdfs/OSS-Studie2021.pdf">Offenes Publikationsportal für Wahl- und Abstimmungsdaten</a>, Praxisbeispiel Source Studie Schweiz 2021</li>
+                        <li>Reinhard Fabian: <a href="https://www.inside-it.ch/de/post/die-andere-sicht-vertrauen-in-e-voting-ist-mehr-als-ein-verschluesselungsprotokoll-20201221">Die andere Sicht: Vertrauen in E-Voting ist mehr als ein Verschlüs­selungs­protokoll</a>, Inside IT, 21. Dezember 2020</li>
+                        <li>Reinhard Fabian: <a href="https://www.nzz.ch/schweiz/der-digitale-gegenangriff-ist-keine-gute-verteidigungsstrategie-ld.1568757">Der digitale Gegenangriff ist keine brauchbare Strategie für die Cyber-Verteidigung</a>, Neue Zürcher Zeitung, 1. August 2020</li>
+                    {% endif %}
+                    {% set paper %}<a href="https://doi.org/10.1016/j.compeleceng.2019.08.003">Bone erosion scoring for rheumatoid arthritis with deep convolutional neural networks</a>{% endset %}
+                    <li>{{ _('portrait.publications.erosion')|safe|format(paper=paper) }}</li>
+                    {% if not en %}
+                        <li>Reinhard Fabian: <a href="https://hrtoday.ch/de/article/einfach-tun-knowing-learning-doing-gap">Einfach tun!</a>, Interview HR Today, 5. November 2019</li>
+                        <li>Reinhard Fabian: <a href="https://www.oss-studie.ch/open-source-studie-2018.pdf">OneGov Cloud – Government as a Platform</a>, Fachbeitrag Source Studie Schweiz 2018</li>
+                    {% endif %}
+                    {% set paper %}<a href="https://doi.org/10.5167/uzh-43247">Complexity Management in Graphical Models</a>{% endset %}
+                    <li>{{ _('portrait.publications.complexity')|safe|format(paper=paper) }}</li>
                 </ul>
             </section>
         </div>
 
         <div class="image-band">
-            {{ render_location(site.get('/contact'), 'Unser Standort') }}
+            {{ render_location(site.get('/contact', alt=this.alt), _('portrait.office')) }}
         </div>
 
-        {{ render_subnavigation(this, 'Weitere Informationen zu Seantis') }}
+        {{ render_subnavigation(this, _('portrait.more')) }}
     </main>
 {% endblock %}

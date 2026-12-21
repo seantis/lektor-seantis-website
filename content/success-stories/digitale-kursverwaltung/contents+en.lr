@@ -1,0 +1,24 @@
+_slug: zug-safety-training
+---
+title: Managing safety training for the Canton of Zug
+---
+description: The Canton of Zug’s safety office uses a new digital platform to manage recurring training for more than 2,000 employees.
+---
+customer: [Canton of Zug](https://www.zg.ch)
+---
+technology: [OneGov Cloud](https://admin.digital)
+---
+task: The Executive Council of the Canton of Zug has tasked the cantonal safety office (FSI) with implementing and monitoring workplace safety measures in the administration and the courts. The office also organizes and conducts all mandatory safety training at individual locations.
+
+More than 2,000 people attend these recurring courses. Each of the 60 departments has a designated safety officer and a deputy.
+---
+solution: The digital platform keeps track of courses, instructors, participants, their safety responsibilities, and training records. Employees can register for courses directly through the intranet. How often employees need refresher training depends on their role, and the application helps the safety office track who is due for a course. Automatic synchronization with the canton’s central AD/LDAP directory keeps the staff roster up to date.
+---
+benefit: Employees sign in with their existing directory accounts, so they have no extra usernames or passwords to remember. Employees and safety officers can handle registration and course invitations with little effort and without lengthy instructions.
+---
+links:
+
+- [Canton of Zug](https://www.zg.ch)
+- [OneGov Cloud](https://admin.digital)
+---
+image_alt: Course details and registration on the Canton of Zug’s portal.

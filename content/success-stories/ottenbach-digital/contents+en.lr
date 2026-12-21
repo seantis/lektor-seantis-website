@@ -1,0 +1,22 @@
+_slug: ottenbach-municipal-portal
+---
+title: A digital portal for Ottenbach
+---
+description: The municipality of Ottenbach chose OneGov Cloud, a Swiss digital government platform, for its new portal.
+---
+customer: [Municipality of Ottenbach](https://www.ottenbach.ch)
+---
+technology: OneGov Cloud, Python
+---
+task: Ottenbach used the move to a new platform to refresh the website’s design, revise its content, and add new features. We designed the site for smartphones, tablets, and other mobile devices. Every element adapts to the screen size so visitors can read and navigate the site on any device.
+---
+solution: The site runs on OneGov Cloud. This Swiss open-source platform for the public sector offers a wide range of services and meets high information security standards. At its core is an online forms service with a built-in ticketing system.
+---
+benefit: Residents can check availability at any time and book municipal halls online. Since January 1, 2022, the site has also provided a collection of local ordinances organized by subject, as required by the canton.
+---
+links:
+
+- [Municipality of Ottenbach](https://www.ottenbach.ch)
+- [OneGov Cloud](https://www.admin.digital)
+---
+image_alt: A person reading information from the municipality of Ottenbach on a smartphone.
