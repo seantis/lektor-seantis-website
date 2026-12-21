@@ -10,7 +10,7 @@ technology: [HealthData.ai](http://www.healthdata.ai)
 ---
 task: The docare.ch team needed a way to exchange data directly with medical practice information systems. The API would also lay the groundwork for a digital health data platform.
 ---
-solution: The web service API uses [HL7® FHIR®](https://www.hl7.org/fhir/), an international standard for exchanging health information. FHIR defines data structures called resources. Applications can use these resources to retrieve individual fields without having to process an entire document. FHIR uses established web technologies, including RESTful APIs and OAuth 2.0 for access control.
+solution: The web service API uses [HL7® FHIR®](https://www.hl7.org/fhir/), an international standard for exchanging health information. FHIR defines data structures called resources. Applications can use these resources to retrieve individual fields without having to process an entire document. FHIR uses established web technologies such as REST APIs. These APIs can use OAuth 2.0 for authorization.
 ---
 benefit: One of the main goals of FHIR is to make it easy to process health data on mobile devices such as tablets and smartphones and integrate that data into existing systems. A patient app already uses the HealthData.ai FHIR interface. The same API can support a wide variety of applications on medical data platforms. Developers have access to public documentation and a test portal for the docare.ch FHIR API.
 

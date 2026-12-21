@@ -17,7 +17,7 @@ technology: [HealthData.ai](http://www.healthdata.ai)
 task: Für die Plattform docare.ch soll der dirkete Datenaustausch mittels Schnittstellen in Praxisinformationssysteme ermöglicht werden. Die API Schnittstelle legt darüber hinaus die Grundlage für eine digitale Datenplattform.
 
 ---
-solution: Die Webservice API basiert auf dem internationalen [HL7® FHIR®](http://www.hl7.org/fhir/) Standard für den Austausch von Gesundheitsinformationen. Für den Zugriff auf einzelne Datenelemente beschreibt FHIR sogenannte „Ressourcen“. FHIR schafft damit eine Alternative zu dokumentenzentrierten Ansätzen, in dem es den direkten Zugriff auf einzelne Informationsfelder als Service ermöglicht. FHIR setzt auf bewährte  web-basierte  API Technologien wie das RESTful Protokoll oder OAUTH2 zur Authentifizierung.
+solution: Die Webservice API basiert auf dem internationalen [HL7® FHIR®](http://www.hl7.org/fhir/) Standard für den Austausch von Gesundheitsinformationen. Für den Zugriff auf einzelne Datenelemente beschreibt FHIR sogenannte „Ressourcen“. FHIR schafft damit eine Alternative zu dokumentenzentrierten Ansätzen, in dem es den direkten Zugriff auf einzelne Informationsfelder als Service ermöglicht. FHIR setzt auf bewährte Webtechnologien wie REST-APIs. Diese können OAuth 2.0 zur Autorisierung nutzen.
 
 ---
 benefit:
