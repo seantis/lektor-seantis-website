@@ -291,24 +291,25 @@ p img {
 
 .language-switch {
     display: flex;
-    align-items: center;
     flex: none;
-    border: 1px solid #73889f;
-    border-radius: 2rem;
-    font-size: .875rem;
-    font-weight: 500;
-    padding: .125rem;
+    font-size: .8125rem;
+    background: linear-gradient(#52667d, #52667d) center / 1px 1em no-repeat;
 }
 
 .language-switch > * {
-    padding: .5rem .675rem;
-    line-height: 1.25;
-    border-radius: inherit;
+    display: grid;
+    place-items: center;
+    width: clamp(1.75rem, 10vw - .25rem, 2.25rem);
+    height: 2.75rem;
+}
+
+.language-switch a {
+    color: #a9bbcf;
 }
 
 .language-switch [aria-current] {
-    color: var(--night);
-    background: var(--sky);
+    color: #f1f6fc;
+    font-weight: 500;
 }
 
 .brand {
@@ -354,7 +355,6 @@ p img {
     cursor: pointer;
 }
 
-.language-switch a:is(:hover, :focus-visible),
 .theme-toggle:is(:hover, :focus-visible),
 .search-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
     background-color: rgb(255 255 255 / 10%);
@@ -567,10 +567,6 @@ p img {
 }
 
 @media screen and (max-width: 23.9375em) {
-    .language-switch > * {
-        padding-inline: clamp(.3125rem, 10vw - 1.6875rem, .675rem);
-    }
-
     .nav-link.contact {
         padding-inline: .5rem;
     }
