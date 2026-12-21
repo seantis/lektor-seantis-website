@@ -166,11 +166,25 @@
 
     .feature img {
         grid-area: 1 / 1;
+        aspect-ratio: 16 / 9;
+        max-height: none;
         margin-bottom: 0;
     }
 
+    .feature-pilatus img {
+        object-position: left center;
+    }
+
+    .feature-doctor img {
+        object-position: 75% center;
+    }
+
+    .feature-parliament img {
+        object-position: 15% center;
+    }
+
     .feature > .feature-row {
-        margin-top: -5vw;
+        margin-top: -12vw;
     }
 
     .feature h2 {

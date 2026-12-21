@@ -64,8 +64,9 @@
         {% if desktop %}
             <source media="(min-width: 75em)" srcset="{{ image_srcset(desktop) }}" sizes="100vw">
         {% endif %}
+        {# Filling a 16:9 frame scales the 2560×924 photos to 156vw before cropping. #}
         {{ responsive_image(src, alt=alt, jpeg_quality=85,
-            widths=(480, 800, 1120, 1440, 1920, 2560), sizes='100vw',
+            widths=(480, 800, 1120, 1440, 1920, 2560), sizes='(max-width: 39.9375em) 156vw, 100vw',
             loading='eager' if first else 'lazy', fetchpriority='high' if first else 'low') }}
     </picture>
 {% endmacro %}
@@ -78,7 +79,7 @@
 <main id="inhalt" tabindex="-1">
     <section class="features" aria-label="Projekte im Fokus" aria-roledescription="Karussell">
         <div class="feature-slides" aria-live="polite" aria-atomic="true">
-            <article class="feature" aria-hidden="false">
+            <article class="feature feature-pilatus" aria-hidden="false">
                 {{ feature_photo('PC-24-Super-Versatile-Jet-6.png',
                     'Eine Pilatus PC-24 fliegt über einen See und eine Brücke', first=true) }}
                 {% call feature_column() %}
