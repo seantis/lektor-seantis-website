@@ -259,6 +259,7 @@
 
 #solutions {
     background-color: var(--mist);
+    margin-top: 4rem;
     padding-block: 1.875rem;
 }
 
@@ -312,7 +313,6 @@
 /* Customer logos */
 #customers {
     background: var(--mist);
-    margin-top: 4rem;
     padding-bottom: 3.5rem;
 }
 
