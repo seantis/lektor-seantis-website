@@ -7,6 +7,8 @@
     --text: var(--ink);
     --panel-blue: #004b87;
     --blue: #006eb4;
+    --text-link: var(--blue);
+    --link-underline: rgb(53 108 152 / 35%);
     --link-hover: #1468a0;
     --action-hover: var(--panel-blue);
     --on-blue: white;
@@ -39,6 +41,7 @@
         --text: #d8e4f1;
         --panel-blue: #103f69;
         --blue: #6ecaff;
+        --text-link: var(--sky);
         --link-hover: #b2e6ff;
         --action-hover: var(--link-hover);
         --on-blue: #081e32;
@@ -49,6 +52,10 @@
         --field-border: #627e99;
         --track: #405871;
         --disabled: #7f97af;
+    }
+
+    :root[data-theme="dark"], .team .bio {
+        --link-underline: rgb(148 186 215 / 35%);
     }
 }
 
@@ -109,12 +116,19 @@ a {
     color: var(--blue);
 }
 
+:where(.section-intro, .page-intro, .page-text, .bio) :where(p, li, td, .figcaption) a:not(.button, .application-link, nav a) {
+    color: var(--text-link);
+    text-decoration: underline var(--link-underline) 1px;
+    text-underline-offset: .2em;
+}
+
 a:hover, a:focus {
     color: var(--link-hover);
 }
 
 :where(.section-intro, .page-intro, .page-text) a:not(.button, .application-link, .post-entry, nav a):is(:hover, :focus-visible) {
-    text-decoration: underline;
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
     text-underline-offset: .2em;
 }
 
