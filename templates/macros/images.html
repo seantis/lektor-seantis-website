@@ -1,3 +1,7 @@
+{% macro image_srcset(variants) -%}
+    {% for variant in variants %}{{ variant|url|replace(' ', '%20') }} {{ variant.width }}w{% if not loop.last %}, {% endif %}{% endfor %}
+{%- endmacro %}
+
 {% macro responsive_image(src, alt='', widths=(400, 800, 1440), sizes='(max-width: 48em) calc(100vw - 40px), 696px', loading='lazy', fetchpriority=none, id=none, class_name=none, size=none, jpeg_quality=none) -%}
     {% set variants = image_variants(src, widths, jpeg_quality=jpeg_quality) -%}
     {% set fallback = variants[1] if variants|length > 1 else variants|first -%}
@@ -7,7 +11,7 @@
         {%- if class_name %} class="{{ class_name }}"{% endif %}
         {%- if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %}
         {%- if variants|length > 1 %}
-        srcset="{% for variant in variants %}{{ variant|url|replace(' ', '%20') }} {{ variant.width }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+        srcset="{{ image_srcset(variants) }}"
         sizes="{{ sizes }}"
         {%- endif %}
         {%- if fetchpriority %} fetchpriority="{{ fetchpriority }}"{% endif %}

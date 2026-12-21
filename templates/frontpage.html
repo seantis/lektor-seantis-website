@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% from "macros/icons.html" import icon %}
-{% from "macros/images.html" import responsive_image %}
+{% from "macros/images.html" import image_srcset, responsive_image %}
 {% block head %}
     {{ super() }}
     <link rel="stylesheet" href="{{ '/static/css/frontpage.css'|asseturl }}">
@@ -54,9 +54,20 @@
 {% endmacro %}
 
 {% macro feature_photo(filename, alt, first=false) %}
-    {{ responsive_image('/static/img/frontpage/' ~ filename, alt=alt, jpeg_quality=85,
-        widths=(480, 800, 1120, 1440, 1920, 2560), sizes='100vw',
-        loading='eager' if first else 'lazy', fetchpriority='high' if first else 'low') }}
+    {% set src = '/static/img/frontpage/' ~ filename %}
+    {% set desktop = image_variants(src, (1920, 2560, 3200, 3840), jpeg_quality=90) %}
+    <picture>
+        {# On wide desktops, skip the 1920px candidate even at 1×. #}
+        {% if desktop|length > 1 %}
+            <source media="(min-width: 100em)" srcset="{{ image_srcset(desktop[1:]) }}" sizes="100vw">
+        {% endif %}
+        {% if desktop %}
+            <source media="(min-width: 75em)" srcset="{{ image_srcset(desktop) }}" sizes="100vw">
+        {% endif %}
+        {{ responsive_image(src, alt=alt, jpeg_quality=85,
+            widths=(480, 800, 1120, 1440, 1920, 2560), sizes='100vw',
+            loading='eager' if first else 'lazy', fetchpriority='high' if first else 'low') }}
+    </picture>
 {% endmacro %}
 
 {% macro customer_logo(filename, alt) %}

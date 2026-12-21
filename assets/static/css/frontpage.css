@@ -17,6 +17,11 @@
     visibility: hidden;
 }
 
+/* Keep the selected image in the slide grid. */
+.feature picture {
+    display: contents;
+}
+
 .feature img {
     grid-area: 1 / 1 / -1;
     align-self: start;
