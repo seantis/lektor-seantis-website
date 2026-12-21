@@ -37,11 +37,11 @@ Wir entwickeln ausschliesslich mit Open Source Software. Den Software Stack pass
 - Python als Programmiersprache
 - Postgres als Datenbank
 - Pyramid / morepath als leichtgewichtige Web Frameworks
-- Puppet für DevOps
+- [OpenVox](https://openvoxproject.org) für DevOps
 
 ### DevOps
 
-Alle unsere Server werden mit Konfigurationsmanagement Tools (u.a. Puppet und Ansible) verwaltet. Damit ist sichergestellt, dass die Konfiguration eines jeden Servers explizit gemacht und dokumentiert ist. 
+Alle unsere Server werden mit Konfigurationsmanagement Tools (u.a. OpenVox und Ansible) verwaltet. Damit ist sichergestellt, dass die Konfiguration eines jeden Servers explizit gemacht und dokumentiert ist. 
 
 Auch ermöglichen die Konfigurationsmanagement Tools, dass alle Teammitglieder Software selbstständig und kontrollierbar ausrollen können (Continuous Delivery).
 

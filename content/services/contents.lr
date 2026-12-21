@@ -12,7 +12,7 @@ Auf unserer Cloud Infrastruktur bieten wir Monitoring, Wartung, Support und Appl
 
 <h2 id="server-management" tabindex="-1">Server Management</h2>
 
-seantis verwaltet alle Server mit **Konfigurationsmanagement Tools** (u.a. [Puppet](http://puppetlabs.com/) und [Ansible](http://www.ansible.com/)). Damit ist sichergestellt, dass die Konfiguration eines jeden Servers explizit gemacht und dokumentiert ist. Auch bieten uns die Konfigurationsmanagement Tools die Möglichkeit Konfigurationsänderungen und Updates kontrollierbar über alle Server sicher auszurollen.
+seantis verwaltet alle Server mit **Konfigurationsmanagement Tools** (u.a. [OpenVox](https://openvoxproject.org) und [Ansible](http://www.ansible.com/)). Damit ist sichergestellt, dass die Konfiguration eines jeden Servers explizit gemacht und dokumentiert ist. Auch bieten uns die Konfigurationsmanagement Tools die Möglichkeit Konfigurationsänderungen und Updates kontrollierbar über alle Server sicher auszurollen.
 
 ### Server Health Monitoring
 
