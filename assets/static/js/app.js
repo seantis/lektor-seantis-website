@@ -1,5 +1,16 @@
 $(document).foundation();
 
+// Remember only explicit choices, so changes to browser settings still take effect.
+document.querySelector('.language-switch a')?.addEventListener('click', event => {
+    const link = event.currentTarget;
+    try {
+        localStorage.setItem('seantis-language', link.hreflang);
+    } catch {
+        // Carry a manual switch back to German even if the referrer is hidden.
+        if (link.pathname === '/') link.search = '?lang=de';
+    }
+});
+
 const search = document.querySelector('.site-search');
 const searchToggle = search.querySelector('.search-toggle');
 const compactNav = matchMedia('screen and (max-width: 63.9375em)');

@@ -16,6 +16,38 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
+    {% if this.path == '/' and not en and other %}
+        {# Choose the language before loading the homepage styles and analytics. #}
+        <script>
+        (() => {
+            // The switch uses this one-time marker when storage is blocked.
+            if (location.search === '?lang=de') {
+                history.replaceState(history.state, '', location.pathname + location.hash);
+                return;
+            }
+
+            // Keep internal navigation and the browser's Back button in the chosen language.
+            if (document.referrer.startsWith(location.origin + '/') ||
+                performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+            let preferred;
+            try {
+                preferred = localStorage.getItem('seantis-language');
+            } catch {
+                // Browser preferences still work when storage is blocked.
+            }
+            if (preferred !== 'de' && preferred !== 'en') {
+                const languages = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+                preferred = languages.map(tag => tag.toLowerCase().split('-')[0])
+                    .find(code => code === 'de' || code === 'en');
+            }
+            if (preferred === 'en') {
+                const hash = location.hash === '#inhalt' ? '#content' : location.hash;
+                location.replace({{ other|url|tojson }} + location.search + hash);
+            }
+        })();
+        </script>
+    {% endif %}
     {% include "theme.html" %}
     {{ metadata(this, meta, language) }}
     {% if other and this.path not in ('/404.html', '/search') %}
