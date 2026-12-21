@@ -88,6 +88,22 @@
                 </a>
                 {{ nav_links(main_menu) }}
                 <div class="nav-extra">
+                    {% if other %}
+                        <div class="language-switch hide-for-print" role="group" aria-label="{{ _('nav.language') }}">
+                            {% for code, alternative in config.ALTERNATIVES.items() %}
+                                {# Lektor stores the configured default name under "en". #}
+                                {% set label = alternative.name.en %}
+                                {% if this.alt == code %}
+                                    <span aria-current="true" title="{{ label }}">
+                                        <span aria-hidden="true">{{ code|upper }}</span><span class="show-for-sr">{{ label }}</span>
+                                    </span>
+                                {% else %}
+                                    <a href="{{ other|url }}" lang="{{ code }}" hreflang="{{ code }}"
+                                       aria-label="{{ label }}" title="{{ label }}">{{ code|upper }}</a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                     <button class="theme-toggle" type="button" aria-label="{{ _('theme.dark_mode') }}" aria-pressed="false">
                         {{ icon('moon', 20) }}
                         {{ icon('sun', 20) }}
@@ -103,27 +119,9 @@
         <div class="brand" lang="{{ this.alt }}">
             <div class="grid-container">
                 {% set logo = '/static/img/logo.svg'|asseturl %}
-                <div class="brand-identity">
-                    <a class="brand-logo" href="{{ '/'|url }}" style="--logo: url('{{ logo }}')">
-                        <img src="{{ logo }}" alt="{{ _('nav.logo_alt') }}" width="226" height="65">
-                    </a>
-                    {% if other %}
-                        <nav class="language-switch hide-for-print" aria-label="{{ _('nav.language') }}">
-                            {% for code, alternative in config.ALTERNATIVES.items() %}
-                                {# Lektor stores the configured default name under "en". #}
-                                {% set label = alternative.name.en %}
-                                {% if this.alt == code %}
-                                    <span aria-current="true" title="{{ label }}">
-                                        <span aria-hidden="true">{{ code|upper }}</span><span class="show-for-sr">{{ label }}</span>
-                                    </span>
-                                {% else %}
-                                    <a href="{{ other|url }}" lang="{{ code }}" hreflang="{{ code }}"
-                                       aria-label="{{ label }}" title="{{ label }}">{{ code|upper }}</a>
-                                {% endif %}
-                            {% endfor %}
-                        </nav>
-                    {% endif %}
-                </div>
+                <a class="brand-logo" href="{{ '/'|url }}" style="--logo: url('{{ logo }}')">
+                    <img src="{{ logo }}" alt="{{ _('nav.logo_alt') }}" width="226" height="65">
+                </a>
                 <div class="site-search">
                     <button type="button" class="search-toggle" aria-label="{{ _('search.label') }}" aria-controls="search-form"
                         aria-expanded="false">

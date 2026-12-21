@@ -265,7 +265,7 @@ p img {
     display: flex;
     position: relative;
     align-items: center;
-    gap: 2.25rem;
+    gap: clamp(1rem, 12vw - 6.5rem, 2.25rem);
     min-height: 4rem;
 }
 
@@ -284,28 +284,16 @@ p img {
 
 .nav-extra {
     display: flex;
-    width: 22.5rem;
     margin-left: auto;
     align-items: center;
-    justify-content: space-between;
-}
-
-.brand {
-    background: var(--surface);
-    padding-block: 1.25rem;
-}
-
-.brand-identity, .language-switch {
-    display: flex;
-    align-items: center;
-}
-
-.brand-identity {
-    gap: clamp(.5rem, 3vw, 2rem);
+    gap: 1.25rem;
 }
 
 .language-switch {
-    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    flex: none;
+    border: 1px solid #73889f;
     border-radius: 2rem;
     font-size: .875rem;
     font-weight: 500;
@@ -319,18 +307,13 @@ p img {
 }
 
 .language-switch [aria-current] {
-    color: var(--on-blue);
-    background: var(--blue);
+    color: var(--night);
+    background: var(--sky);
 }
 
-.language-switch a:hover {
-    background: var(--mist);
-}
-
-@media screen and (min-width: 64em) {
-    .site-header[lang="en"] .nav-extra {
-        width: 16rem;
-    }
+.brand {
+    background: var(--surface);
+    padding-block: 1.25rem;
 }
 
 .brand-logo {
@@ -371,6 +354,7 @@ p img {
     cursor: pointer;
 }
 
+.language-switch a:is(:hover, :focus-visible),
 .theme-toggle:is(:hover, :focus-visible),
 .search-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
     background-color: rgb(255 255 255 / 10%);
@@ -500,8 +484,16 @@ p img {
         margin-right: 0;
     }
 
+    .site-nav:has(.language-switch) {
+        grid-template-columns: auto 1fr auto auto 1fr auto;
+    }
+
+    .language-switch {
+        justify-self: start;
+    }
+
     .nav-link.contact {
-        grid-column: 4;
+        grid-column: -3;
         justify-self: end;
     }
 
@@ -552,6 +544,13 @@ p img {
         column-gap: min(2vw, .75rem);
     }
 
+    .site-nav:has(.language-switch) {
+        grid-template-columns: repeat(6, auto);
+        justify-content: space-between;
+        column-gap: 0;
+        padding-inline: 1rem;
+    }
+
     .site-search .button .lucide {
         display: none;
     }
@@ -568,6 +567,10 @@ p img {
 }
 
 @media screen and (max-width: 23.9375em) {
+    .language-switch > * {
+        padding-inline: clamp(.3125rem, 10vw - 1.6875rem, .675rem);
+    }
+
     .nav-link.contact {
         padding-inline: .5rem;
     }
