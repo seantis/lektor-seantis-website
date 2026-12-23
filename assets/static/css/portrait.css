@@ -57,9 +57,17 @@
         row-gap: 0;
     }
 
-    .team-grid .card-section {
+    .team-grid .card .card-section {
         grid-row: span 4;
         grid-template-rows: subgrid;
+        /* Firefox ignores percentage padding when sizing subgrid rows. */
+        grid-template-columns: minmax(0, 1fr) minmax(0, 8fr) minmax(0, 1fr);
+        column-gap: 0;
+        padding-inline: 0;
+    }
+
+    .team-grid .card-section > * {
+        grid-column: 2;
     }
 }
 
