@@ -200,8 +200,9 @@
     padding: clamp(3.5rem, 6vw, 5.75rem) 0 3rem;
 }
 
-.section-intro.about {
-    padding-top: clamp(1.5rem, 2.5vw, 2rem);
+.section-intro.about,
+.section-intro.security {
+    padding-block: clamp(1.5rem, 2.5vw, 2rem);
 }
 
 .section-intro .section-label {
@@ -269,6 +270,30 @@
 
 .section-intro p:last-child {
     margin: 0;
+}
+
+.section-intro.security {
+    align-items: center;
+    row-gap: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.security > div > a {
+    gap: clamp(.65rem, 2vw, 1rem);
+    text-wrap: balance;
+}
+
+.security img {
+    flex: none;
+    width: clamp(4rem, 19vw, 4.75rem);
+    border-radius: 50%;
+    background: var(--panel-blue);
+}
+
+.section-intro.security h2 {
+    margin-bottom: .25rem;
+    color: var(--ink);
+    font-size: clamp(1.125rem, 5.4vw, 1.5rem);
 }
 
 #solutions {

@@ -161,6 +161,20 @@
                     <p>{{ _('home.about.data') }}</p>
                 </div>
             </div>
+
+            <section class="section-intro security" aria-labelledby="security-heading">
+                <div>
+                    <a href="{{ '/portrait/informationssicherheit-iso-27001/'|url }}">
+                        {{ responsive_image('/static/img/attesta-iso-label-EN-27001-white.png',
+                            alt='', widths=(80, 160, 240), sizes='clamp(4rem, 19vw, 4.75rem)') }}
+                        <div>
+                            <h2 id="security-heading">{{ _('home.security.title') }}</h2>
+                            {{ _('home.security.certification') }}&nbsp;{{ icon('arrow-right') }}
+                        </div>
+                    </a>
+                </div>
+                <p>{{ _('home.security.scope') }}</p>
+            </section>
         </div>
 
         <div id="customers">

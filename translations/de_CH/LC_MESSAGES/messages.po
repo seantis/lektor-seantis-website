@@ -399,6 +399,20 @@ msgid "home.products.mycontrol"
 msgstr "Pilot Logbook in the Cloud"
 
 #: templates/frontpage.html
+msgid "home.security.certification"
+msgstr "Zertifiziert nach ISO/IEC 27001:2022"
+
+#: templates/frontpage.html
+msgid "home.security.scope"
+msgstr ""
+"Unabhängige Fachleute prüfen jedes Jahr, wie wir Daten bei der Entwicklung und im Betrieb "
+"unserer Plattformen schützen."
+
+#: templates/frontpage.html
+msgid "home.security.title"
+msgstr "Informationssicherheit"
+
+#: templates/frontpage.html
 msgid "home.startup.alt"
 msgstr "Blick über die Luzerner Altstadt und den Vierwaldstättersee auf die Berge"
 

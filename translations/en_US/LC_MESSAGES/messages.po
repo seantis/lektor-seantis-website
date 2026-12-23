@@ -398,6 +398,20 @@ msgid "home.products.mycontrol"
 msgstr "Pilot Logbook in the Cloud"
 
 #: templates/frontpage.html
+msgid "home.security.certification"
+msgstr "ISO/IEC 27001:2022 certified"
+
+#: templates/frontpage.html
+msgid "home.security.scope"
+msgstr ""
+"Every year, independent auditors review how we protect data when we develop and operate "
+"our platforms."
+
+#: templates/frontpage.html
+msgid "home.security.title"
+msgstr "Information security"
+
+#: templates/frontpage.html
 msgid "home.startup.alt"
 msgstr "Lucerne’s old town and Lake Lucerne with the mountains beyond"
 
