@@ -4,7 +4,7 @@
   <desc id="description">Bei Ausfällen alarmiert das Monitoring den Support nach Eskalationsplan. Seantis wartet die Server, installiert Updates, überträgt Backups verschlüsselt an einen anderen Standort und testet die Wiederherstellung. Das SLA regelt Reaktionszeit und Verfügbarkeit.
     Monitoring alerts the support team to outages according to an escalation plan. Seantis maintains and updates servers, transfers backups off-site over an encrypted connection and tests recovery. The SLA sets response times and uptime targets.</desc>
   <style>
-    svg { color: #eff6ff; --paper: #172a40; --arrow: #85d8ff; --ink: #102946; }
+    svg { color: #eff6ff; --paper: #172a40; --arrow: #85d8ff; --ink: #102946; --teal: #8bd5c8; }
     text {
       fill: currentColor;
       /* Compensate for the viewBox scaling the type down on small screens. */
@@ -44,17 +44,17 @@
     <path id="copy" d="M0 6Q0 0 6 0H66L92 26V108Q92 114 86 114H6Q0 114 0 108Z"/>
     <path id="connection" d="M-21 0H21M13-8l8 8-8 8"
           fill="none" stroke="var(--arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle id="badge" r="21" fill="#ffce34" stroke="var(--paper)" stroke-width="3"/>
+    <circle id="badge" r="21" stroke="var(--paper)" stroke-width="3"/>
     <g id="alarm" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <use href="#badge"/>
+      <use href="#badge" fill="#ffce34"/>
       <path d="M-9 5C-5 1-9-8 0-8S5 1 9 5ZM0-10v2M-2 9q2 2 4 0"/>
     </g>
     <g id="maintenance">
-      <use href="#badge"/>
+      <use href="#badge" fill="var(--teal)"/>
       <path d="M10-7a7 7 0 0 1-8 9L-6 10a3 3 0 0 1-4-4l8-8a7 7 0 0 1 9-8L2-5l3 3Z" fill="var(--ink)"/>
     </g>
     <g id="restore" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-      <use href="#badge"/>
+      <use href="#badge" fill="var(--teal)"/>
       <path d="M-9 0l6 6L9-6"/>
     </g>
     <g id="headset">
@@ -62,7 +62,7 @@
       <rect x="-23" y="-4" width="10" height="18" rx="4" fill="#eff6ff"/>
       <rect x="13" y="-4" width="10" height="18" rx="4" fill="#eff6ff"/>
       <path d="M18 12q0 8-9 8H3" fill="none" stroke="#eff6ff" stroke-width="3"/>
-      <rect x="-5" y="16" width="12" height="8" rx="4" fill="#ffce34"/>
+      <rect x="-5" y="16" width="12" height="8" rx="4" fill="var(--teal)"/>
     </g>
   </defs>
   <rect width="600" height="360" fill="var(--paper)"/>
