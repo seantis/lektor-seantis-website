@@ -405,7 +405,7 @@ msgstr "Zertifiziert nach ISO/IEC 27001:2022"
 #: templates/frontpage.html
 msgid "home.security.scope"
 msgstr ""
-"Unabhängige Fachleute prüfen jedes Jahr, wie wir Daten bei der Entwicklung und im Betrieb "
+"Unabhängige Auditoren prüfen jedes Jahr, wie wir Daten bei der Entwicklung und im Betrieb "
 "unserer Plattformen schützen."
 
 #: templates/frontpage.html
