@@ -1105,7 +1105,7 @@ msgstr "Während der Entwicklung wünscht sich der Kunde eine zusätzliche Funkt
 
 #: templates/software-development.html
 msgid "triangle.request.label"
-msgstr "+ Report"
+msgstr "Zusätzliche Funktion"
 
 #: templates/software-development.html
 msgid "triangle.request.left"

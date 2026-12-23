@@ -32,20 +32,25 @@
             </div>
         </div>
         <figcaption hidden>
-            <div class="triangle-heading">
-                <p class="triangle-title" id="triangle-title">{{ _('triangle.title') }}</p>
+            <div class="triangle-controls">
+                <div class="triangle-scenarios" role="group" aria-label="{{ _('triangle.title') }}">
+                    <button type="button" data-scenario="plan"
+                        aria-controls="triangle-example" aria-pressed="true">
+                        <i class="far fa-file-alt" aria-hidden="true"></i>
+                        {{ _('triangle.plan.label') }}
+                    </button>
+                    <button type="button" data-scenario="request"
+                        aria-controls="triangle-example" aria-pressed="false">
+                        <i class="far fa-plus-square" aria-hidden="true"></i>
+                        {{ _('triangle.request.label') }}
+                    </button>
+                </div>
                 <p class="triangle-prompt">
                     <i class="far fa-hand-pointer" aria-hidden="true"></i>
                     {{ _('triangle.prompt') }}
                 </p>
             </div>
             <span id="triangle-keyboard" class="show-for-sr">{{ _('triangle.keyboard') }}</span>
-            <div class="triangle-scenarios" role="group" aria-labelledby="triangle-title">
-                <button type="button" data-scenario="plan" aria-controls="triangle-example"
-                    aria-pressed="true">{{ _('triangle.plan.label') }}</button>
-                <button type="button" data-scenario="request" aria-controls="triangle-example"
-                    aria-pressed="false">{{ _('triangle.request.label') }}</button>
-            </div>
             <div id="triangle-example" role="status" aria-atomic="true">
                 <div class="triangle-answer" data-scenario="plan">
                     <p class="triangle-event">{{ _('triangle.plan.event') }}</p>

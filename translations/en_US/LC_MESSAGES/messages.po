@@ -1094,7 +1094,7 @@ msgstr "During development, the client asks for an extra feature. The software s
 
 #: templates/software-development.html
 msgid "triangle.request.label"
-msgstr "+ Report"
+msgstr "Additional feature"
 
 #: templates/software-development.html
 msgid "triangle.request.left"
