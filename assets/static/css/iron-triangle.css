@@ -1,4 +1,9 @@
 .triangle-chart {
+    /* Keep the handles on the same dark palette as the embedded SVG. */
+    color-scheme: dark;
+    --blue: #6ecaff;
+    --mist: #172a40;
+    background-color: var(--mist);
     position: relative;
     width: 100%;
 }

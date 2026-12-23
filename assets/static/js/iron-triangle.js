@@ -10,12 +10,7 @@
         const svg = drawing.contentDocument;
         if (!svg?.getElementById('traditional-shape') || !controls.hidden) return;
 
-        // An embedded SVG document only sees the system theme by default.
-        const root = document.documentElement;
         const graphic = svg.querySelector('svg');
-        const syncTheme = () => { graphic.dataset.theme = root.dataset.theme; };
-        syncTheme();
-        new MutationObserver(syncTheme).observe(root, { attributeFilter: ['data-theme'] });
 
         // One change to the brief. The traditional triangle grows, while
         // moving the agile tip sideways preserves its base and area.
@@ -110,7 +105,7 @@
         }
 
         function reveal() {
-            const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+            const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
             const fits = figure.offsetHeight <= window.innerHeight - padding;
             const target = fits ? figure : caption;
             target.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });

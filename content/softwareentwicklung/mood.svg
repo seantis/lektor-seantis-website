@@ -4,13 +4,7 @@
   <desc id="description">Klassisch ist der Umfang fix, agil sind Zeit und Kosten fix.
     Traditional planning fixes scope. Agile planning fixes time and cost.</desc>
   <style>
-    svg { color: #102946; --paper: #f3f7fb; --rule: #cfdeeb; --arrow: #006eb4; --lock: white; }
-    @media screen {
-      svg[data-theme="dark"] { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
-    }
-    @media screen and (prefers-color-scheme: dark) {
-      svg:not([data-theme]) { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
-    }
+    svg { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
     text {
       fill: currentColor;
       font: 500 19px 'Fira Sans', system-ui, sans-serif;
