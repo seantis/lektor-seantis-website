@@ -34,9 +34,11 @@
 {% macro render_post(post) %}
     {% set related = related_posts(post) %}
     <main class="grid-container main-content{% if related %} sidebar-layout{% endif %}">
-        {% set image = post.attachments.images.first() %}
+        {% set images = post.attachments.images %}
+        {% set image = images.get(post.lead_image) if post.lead_image else images.first() %}
         {% if image %}
-            {{ render_figure(image, alt=post.image_alt or bag('image_descriptions').get(post.path, '')) }}
+            {% set size = (image.width|int, image.height|int) if image.url_path.endswith('.svg') and image.width and image.height else none %}
+            {{ render_figure(image, alt=post.image_alt or bag('image_descriptions').get(post.path, ''), size=size) }}
         {% endif %}
         <div class="page-text">
             {{ post.body }}

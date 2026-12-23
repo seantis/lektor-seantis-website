@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"
+     lang="de" role="img" aria-labelledby="title description">
+  <title id="title">Infrastructure as Code</title>
+  <desc id="description">Das DevOps-Team beschreibt die Serverkonfiguration als Code und verwaltet die Versionen in Git. Die Server rufen die freigegebene Konfiguration automatisch ab.</desc>
+  <style>
+    svg { color: #eff6ff; --paper: #172a40; --ink: #102946; }
+    text {
+      fill: currentColor;
+      font: 500 16px 'Fira Sans', system-ui, sans-serif;
+      letter-spacing: .02em;
+      font-kerning: normal;
+      text-rendering: geometricPrecision;
+      text-anchor: middle;
+    }
+    .key { font-size: 15px; text-anchor: start; }
+    .compact { display: none; }
+    @media (max-width: 450px) {
+      text { font-size: 24px; }
+      .key { font-size: 23px; }
+      .wide { display: none; }
+      .compact { display: inline; }
+      .version { transform: translateX(-10px); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="steel" x2=".25" y2="1">
+      <stop stop-color="#506f8d"/>
+      <stop offset="1" stop-color="#203e5d"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".3" y2="1">
+      <stop stop-color="#008bcc"/>
+      <stop offset="1" stop-color="#004b87"/>
+    </linearGradient>
+    <g id="rack">
+      <path d="M-60 0l13-16H47L60 0v32H-60Z" fill="#a7c1d8"/>
+      <path d="M-60 0H60v32H-60Z" fill="url(#steel)"/>
+      <path d="M-60 0H60" stroke="#7797b6" stroke-width="3"/>
+      <circle cx="-44" cy="16" r="4" fill="#88d9f4"/>
+      <circle cx="-30" cy="16" r="4" fill="#a7c1d8"/>
+      <path d="M14 11v10m9-10v10m9-10v10m9-10v10" stroke="#a7c1d8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path id="arrow" d="M-21 0H21M13-8l8 8-8 8"
+          fill="none" stroke="#85d8ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="badge" r="21" fill="#ffce34" stroke="var(--paper)" stroke-width="3"/>
+    <g id="edit" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round">
+      <use href="#badge"/>
+      <path d="M-10 10l1-6L5-10q1-1 2 0l3 3q1 1 0 2L-4 9ZM2-7l5 5"/>
+    </g>
+    <g id="git" fill="none" stroke="var(--ink)" stroke-width="2.2">
+      <use href="#badge"/>
+      <path d="M-6-5V5m0 0C-6-2 6 5 6-6"/>
+      <circle cx="-6" cy="-8" r="3"/>
+      <circle cx="-6" cy="8" r="3"/>
+      <circle cx="6" cy="-8" r="3"/>
+    </g>
+    <g id="sync" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#badge"/>
+      <path d="M-10-2A10 10 0 0 1 7-7L10-3M10-10v7H3"/>
+      <path d="M10 2A10 10 0 0 1-7 7L-10 3M-10 10V3h7"/>
+    </g>
+  </defs>
+  <rect width="600" height="360" fill="var(--paper)"/>
+  <text x="98" y="53">DevOps-Team</text>
+  <text x="300" y="53">Infrastrukturcode</text>
+  <text x="502" y="53">Server</text>
+
+  <!-- Two developers behind a laptop -->
+  <g transform="translate(98 0)">
+    <circle cx="28" cy="103" r="21" fill="#7797b6"/>
+    <path d="M-8 185v-29a36 28 0 0 1 72 0v29Z" fill="url(#steel)"/>
+    <circle cx="-24" cy="112" r="23" fill="#a7c1d8"/>
+    <path d="M-66 189v-22a42 28 0 0 1 84 0v22Z" fill="#7797b6" stroke="var(--paper)" stroke-width="4"/>
+    <path d="M-49 151H49Q56 151 56 158L51 219H-51L-56 158Q-56 151-49 151Z"
+          fill="url(#steel)" stroke="var(--paper)" stroke-width="4"/>
+    <path d="M-64 216H64q0 10-10 10H-54q-10 0-10-10" fill="#a7c1d8"/>
+    <path d="M-11 175l-11 10 11 10m22-20 11 10-11 10M5 170l-10 30"
+          fill="none" stroke="#eff6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Versioned configuration file -->
+  <g transform="translate(245 82)">
+    <path d="M0 7Q0 0 7 0H78L110 32V135Q110 142 103 142H7Q0 142 0 135Z" fill="url(#blue)"/>
+    <path d="M79 30l31 31V32H85Z" fill="#004b87" opacity=".55"/>
+    <path d="M78 0v25q0 7 7 7h25Z" fill="#88d9f4"/>
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+      <path d="M18 25H51M18 81H57" stroke="currentColor"/>
+      <path d="M31 42H56M31 58H47M31 98H60M31 114H50" stroke="#88d9f4"/>
+      <path d="M68 42H79M59 58H90M72 98H85M62 114H78" stroke="#39b6e6"/>
+    </g>
+  </g>
+
+  <use href="#rack" x="502" y="192"/>
+  <use href="#rack" x="502" y="145"/>
+  <use href="#rack" x="502" y="98"/>
+  <use href="#arrow" x="204" y="161"/>
+  <use href="#arrow" transform="translate(398 161) scale(-1 1)"/>
+  <use href="#edit" x="150" y="217"/>
+  <use href="#git" x="348" y="217"/>
+  <use href="#sync" x="554" y="217"/>
+
+  <path d="M28 269H572" stroke="#36516c"/>
+  <g>
+    <use href="#edit" transform="translate(38 312) scale(.85)"/>
+    <text class="key wide" x="63" y="318">Als Code definieren</text>
+    <text class="key compact" x="63" y="307">Als Code <tspan x="63" y="332">definieren</tspan></text>
+  </g>
+  <g class="version">
+    <use href="#git" transform="translate(235 312) scale(.85)"/>
+    <text class="key wide" x="260" y="318">In Git verwalten</text>
+    <text class="key compact" x="260" y="307">In Git <tspan x="260" y="332">verwalten</tspan></text>
+  </g>
+  <g>
+    <use href="#sync" transform="translate(406 312) scale(.85)"/>
+    <text class="key wide" x="431" y="318">Automatisch abrufen</text>
+    <text class="key compact" x="431" y="307">Automatisch <tspan x="431" y="332">abrufen</tspan></text>
+  </g>
+</svg>

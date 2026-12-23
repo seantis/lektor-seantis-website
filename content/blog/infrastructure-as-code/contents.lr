@@ -7,7 +7,8 @@ author: seantis
 ---
 description: Gemäss dem «Infrastructure as Code» Paradigma verwalten wir unsere Cloud-Infrastruktur durch Code und weitestgehend frei von manuellen Eingriffen. Veränderungen werden so zur Routine, ohne Drama und Stress für alle Beteiligten und die Qualität steigt.
 ---
-
+lead_image: infrastructure-as-code.svg
+---
 body:
 
 Unser Ziel ist die Auslieferung von qualitativ hochwertiger Software in kurzen Zyklen. Dafür wird die Software iterativ und inkrementell in enger Zusammenarbeit mit den Usern entwickelt. Für die Planung, die Tests und Umsetzung von Änderungen an der produktiven IT-Umgebung verwenden wir standardisierte Verfahren. So können wir das Risiko von negativen Auswirkungen auf Systeme, welche in produktivem Betrieb stehen, minimieren. 
