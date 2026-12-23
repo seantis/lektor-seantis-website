@@ -1055,3 +1055,83 @@ msgstr "Hell"
 msgid "theme.scheme"
 msgstr "Farbschema"
 
+#: templates/software-development.html
+msgid "triangle.agile"
+msgstr "Agil"
+
+#: templates/software-development.html
+msgid "triangle.cost"
+msgstr "Kosten"
+
+#: templates/software-development.html
+msgid "triangle.keyboard"
+msgstr "Mit den Pfeiltasten verschieben. Eingabe fügt die Warteliste hinzu oder entfernt sie. Escape stellt den Ausgangsplan wieder her."
+
+#: templates/software-development.html
+msgid "triangle.plan.agile"
+msgstr "Wir vereinbaren zehn Tage und ein Kostendach. Für diesen Zyklus planen wir beide Funktionen ein."
+
+#: templates/software-development.html
+msgid "triangle.plan.event"
+msgstr "Vereine reservieren Räume bereits online. Neu sollen sie Termine stornieren und mit ihrem Kalender abgleichen können."
+
+#: templates/software-development.html
+msgid "triangle.plan.label"
+msgstr "Ausgangsplan"
+
+#: templates/software-development.html
+msgid "triangle.plan.left"
+msgstr "Fester Umfang"
+
+#: templates/software-development.html
+msgid "triangle.plan.right"
+msgstr "Termin und Kostendach"
+
+#: templates/software-development.html
+msgid "triangle.plan.traditional"
+msgstr "Beide Funktionen sind fest vereinbart. Für die Umsetzung rechnen wir mit zehn Tagen."
+
+#: templates/software-development.html
+msgid "triangle.prompt"
+msgstr "Ecke ziehen oder antippen"
+
+#: templates/software-development.html
+msgid "triangle.request.agile"
+msgstr "Die Gemeinde stellt den Kalenderabgleich zurück. Nach zehn Tagen können Vereine stornieren und nachrücken. Das Budget bleibt gleich."
+
+#: templates/software-development.html
+msgid "triangle.request.event"
+msgstr "Nach Absagen bleiben Räume oft leer. Die Gemeinde möchte zusätzlich eine Warteliste, damit andere Vereine nachrücken können."
+
+#: templates/software-development.html
+msgid "triangle.request.label"
+msgstr "+ Warteliste"
+
+#: templates/software-development.html
+msgid "triangle.request.left"
+msgstr "Der Umfang wächst"
+
+#: templates/software-development.html
+msgid "triangle.request.right"
+msgstr "Neue Prioritäten"
+
+#: templates/software-development.html
+msgid "triangle.request.traditional"
+msgstr "Zwei Funktionen waren fest vereinbart. Mit der Warteliste sind es drei. Die Umsetzung dauert länger und kostet mehr."
+
+#: templates/software-development.html
+msgid "triangle.scope"
+msgstr "Umfang"
+
+#: templates/software-development.html
+msgid "triangle.time"
+msgstr "Zeit"
+
+#: templates/software-development.html
+msgid "triangle.title"
+msgstr "Beispiel · Raumreservation"
+
+#: templates/software-development.html
+msgid "triangle.traditional"
+msgstr "Klassisch"
+

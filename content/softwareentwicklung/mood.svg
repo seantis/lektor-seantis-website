@@ -1,26 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="390" viewBox="0 -30 600 390"
      role="img" aria-labelledby="title description">
   <title id="title">Das Eiserne Dreieck · The iron triangle</title>
   <desc id="description">Klassisch ist der Umfang fix, agil sind Zeit und Kosten fix.
     Traditional planning fixes scope. Agile planning fixes time and cost.</desc>
   <style>
     svg { color: #102946; --paper: #f3f7fb; --rule: #cfdeeb; --arrow: #006eb4; --lock: white; }
-    @media (prefers-color-scheme: dark) {
-      svg { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
+    @media screen {
+      svg[data-theme="dark"] { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      svg:not([data-theme]) { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
     }
     text {
       fill: currentColor;
       font: 500 19px 'Fira Sans', system-ui, sans-serif;
-      letter-spacing: -.015em;
+      letter-spacing: .02em;
+      font-kerning: normal;
+      text-rendering: geometricPrecision;
       text-anchor: middle;
     }
-    .method { fill: white; font-size: 23px; font-weight: 600; letter-spacing: -.03em; }
+    text.method { fill: white; font-size: 22px; }
+    .addition { display: none; }
+    .expanded .addition { display: inline; }
+    #flexible path { transform: rotate(var(--direction, 0deg)); }
     .key { font-size: 18px; text-anchor: start; }
     #en, #en:target ~ #de { display: none; }
     #en:target { display: inline; }
     @media (max-width: 450px) {
-      text { font-size: 25px; }
-      .method { font-size: 24px; }
+      text { font-size: 24px; }
+      text.method { font-size: 23px; }
+      #en .traditional { font-size: 21px; }
       .key { font-size: 23px; }
     }
   </style>
@@ -38,58 +47,76 @@
       <rect x="-7" y="-2" width="14" height="11" rx="2" fill="none"/>
       <path d="M-4.5-2v-3a4.5 4.5 0 0 1 9 0v3M0 2v3" fill="none" stroke-linecap="round"/>
     </g>
+    <g id="unlocked" stroke="#102946" stroke-width="2.2">
+      <circle r="20" fill="#ffce34" stroke="var(--paper)" stroke-width="3"/>
+      <rect x="-7" y="-2" width="14" height="11" rx="2" fill="none"/>
+      <path d="M-4.5-2v-5a4.5 4.5 0 0 1 9 0M0 2v3" fill="none" stroke-linecap="round"/>
+    </g>
     <g id="flexible">
       <circle r="20" fill="#ffce34" stroke="var(--paper)" stroke-width="3"/>
       <path d="M-10 0h20m-5-5 5 5-5 5M-5-5l-5 5 5 5"
             fill="none" stroke="#102946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
+    <!-- A single clear area behind each word keeps the plan out of the lettering. -->
+    <g id="handle">
+      <rect x="-54" y="-60" width="108" height="31" fill="var(--paper)"/>
+      <use href="#flexible"/>
+    </g>
+    <mask id="plan-gaps">
+      <rect width="600" height="360" fill="white"/>
+      <rect x="-66" y="-15" width="132" height="31" transform="translate(158 123)" class="method traditional"/>
+      <rect x="-36" y="-15" width="72" height="31" transform="translate(442 196)" class="method agile"/>
+    </mask>
   </defs>
 
-  <rect width="600" height="360" fill="var(--paper)"/>
-  <!-- The nested outlines keep the fixed vertices in place. -->
-  <g transform="translate(158 234)">
-    <path d="M-102-162H102L0 0Z" fill="#a7c1d8"/>
-    <path d="M-93-148H93L0 0Z" fill="#7797b6"/>
-    <path d="M-84-134H84L0 0Z" fill="url(#classic)"/>
-    <use href="#flexible" x="-102" y="-162"/>
-    <use href="#flexible" x="102" y="-162"/>
-    <use href="#fixed"/>
+  <rect y="-30" width="600" height="390" fill="var(--paper)"/>
+  <g id="traditional-shape">
+    <polygon points="56,72 260,72 158,234" fill="#a7c1d8"/>
+    <polygon points="65,86 251,86 158,234" fill="#7797b6"/>
+    <polygon points="74,100 242,100 158,234" fill="url(#classic)"/>
   </g>
-  <g transform="translate(442 234)">
-    <path d="M-102 0 0-162 102 0Z" fill="#88d9f4"/>
-    <path d="M-102 0 0-137 102 0Z" fill="#39b6e6"/>
-    <path d="M-102 0 0-112 102 0Z" fill="url(#agile)"/>
-    <use href="#flexible" y="-162"/>
-    <use href="#fixed" x="-102"/>
-    <use href="#fixed" x="102"/>
+  <g id="agile-shape">
+    <polygon points="340,234 442,72 544,234" fill="#88d9f4"/>
+    <polygon points="340,234 442,97 544,234" fill="#39b6e6"/>
+    <polygon points="340,234 442,122 544,234" fill="url(#agile)"/>
   </g>
+  <g fill="none" stroke="currentColor" opacity=".6" stroke-width="1.6" stroke-dasharray="5 5" mask="url(#plan-gaps)">
+    <path id="traditional-plan" d="M56 72H260L158 234Z" visibility="hidden"/>
+    <path id="agile-plan" d="M340 234 442 72 544 234Z" visibility="hidden"/>
+  </g>
+  <use href="#handle" id="time" x="56" y="72"/>
+  <use href="#handle" id="cost" x="260" y="72"/>
+  <use href="#fixed" id="agreed" x="158" y="234"/>
+  <use href="#handle" id="scope" x="442" y="72"/>
+  <use href="#fixed" x="340" y="234"/>
+  <use href="#fixed" x="544" y="234"/>
   <path d="M273 165c5-31 47-31 54 0m7-16-7 16-15-9"
         fill="none" stroke="var(--arrow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M28 298H572" stroke="var(--rule)"/>
+  <path d="M28 303H572" stroke="var(--rule)"/>
   <use href="#fixed" transform="translate(208 328) scale(.8)"/>
   <use href="#flexible" transform="translate(315 328) scale(.8)"/>
   <g id="en" lang="en">
-    <text x="56" y="39">Time</text>
-    <text x="260" y="39">Cost</text>
-    <text x="158" y="278">Scope</text>
-    <text x="158" y="131" class="method">Traditional</text>
-    <text x="442" y="39">Scope</text>
-    <text x="340" y="278">Time</text>
-    <text x="544" y="278">Cost</text>
-    <text x="442" y="204" class="method">Agile</text>
+    <text class="time" x="56" y="35">Time</text>
+    <text class="cost" x="260" y="35">Cost</text>
+    <text class="agreed" x="158" y="283">Scope<tspan class="addition"> +1</tspan></text>
+    <text y="8" transform="translate(158 123)" class="method traditional">Traditional</text>
+    <text class="scope" x="442" y="35">Scope</text>
+    <text x="340" y="283">Time</text>
+    <text x="544" y="283">Cost</text>
+    <text y="8" transform="translate(442 196)" class="method agile">Agile</text>
     <text x="232" y="335" class="key">Fixed</text>
     <text x="339" y="335" class="key">Flexible</text>
   </g>
   <g id="de" lang="de">
-    <text x="56" y="39">Zeit</text>
-    <text x="260" y="39">Kosten</text>
-    <text x="158" y="278">Umfang</text>
-    <text x="158" y="131" class="method">Klassisch</text>
-    <text x="442" y="39">Umfang</text>
-    <text x="340" y="278">Zeit</text>
-    <text x="544" y="278">Kosten</text>
-    <text x="442" y="204" class="method">Agil</text>
+    <text class="time" x="56" y="35">Zeit</text>
+    <text class="cost" x="260" y="35">Kosten</text>
+    <text class="agreed" x="158" y="283">Umfang<tspan class="addition"> +1</tspan></text>
+    <text y="8" transform="translate(158 123)" class="method traditional">Klassisch</text>
+    <text class="scope" x="442" y="35">Umfang</text>
+    <text x="340" y="283">Zeit</text>
+    <text x="544" y="283">Kosten</text>
+    <text y="8" transform="translate(442 196)" class="method agile">Agil</text>
     <text x="232" y="335" class="key">Fix</text>
     <text x="339" y="335" class="key">Flexibel</text>
   </g>

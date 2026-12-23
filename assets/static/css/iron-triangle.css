@@ -1,0 +1,194 @@
+.triangle-chart {
+    position: relative;
+    width: 100%;
+}
+
+/* Keep the image and its controls together over the offset dot pattern. */
+@media screen and (min-width: 40em) {
+    .triangle-chart {
+        margin-left: -40px;
+    }
+}
+
+.triangle-drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 390;
+    pointer-events: none;
+}
+
+/* Anchor the hit areas to the icons in the SVG viewBox (0 -30 600 390).
+   The upper labels sit above their icons, the lower ones below. */
+.triangle-point {
+    position: absolute;
+    left: calc(var(--x) * 100% / 600);
+    top: calc((var(--y) + 30) * 100% / 390);
+    --anchor: 65%;
+    transform: translate(-50%, calc(-1 * var(--anchor)));
+    width: 18%;
+    height: 25%;
+    border-radius: .5rem;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.triangle-point[data-factor="agreed"] {
+    --anchor: 30%;
+}
+
+.triangle-point:active {
+    cursor: grabbing;
+}
+
+.triangle-point::before {
+    content: "";
+    position: absolute;
+    top: var(--anchor);
+    left: 50%;
+    width: 43%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed var(--blue);
+    border-radius: 50%;
+}
+
+.triangle-point:focus-visible {
+    outline-offset: -2px;
+}
+
+.triangle-point[aria-pressed="true"]::before,
+.triangle-point:active::before {
+    border: clamp(2px, .4vw, 3px) solid var(--blue);
+    box-shadow: 0 0 0 1px var(--mist);
+}
+
+@media (hover: hover) {
+    .triangle-point:hover::before {
+        border-style: solid;
+        border-width: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .triangle-point::before {
+        transition: box-shadow .18s, border-width .18s;
+    }
+}
+
+.iron-triangle figcaption {
+    margin-top: .75rem;
+}
+
+.iron-triangle figcaption p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.triangle-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin-bottom: .85rem;
+}
+
+.iron-triangle figcaption .triangle-prompt {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.triangle-prompt i {
+    color: var(--blue);
+    font-size: 1.25rem;
+}
+
+.iron-triangle figcaption .triangle-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.triangle-scenarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .375rem;
+}
+
+.triangle-scenarios button {
+    min-height: 2.75rem;
+    padding: .5rem .35rem;
+    color: var(--blue);
+    border: 1px solid var(--field-border);
+    border-radius: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.25;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.triangle-scenarios button:hover {
+    background: var(--mist);
+    border-color: var(--blue);
+}
+
+.triangle-scenarios button[aria-pressed="true"] {
+    color: var(--on-blue);
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.triangle-answer:not([hidden]) {
+    margin-top: 1rem;
+    display: grid;
+    gap: .85rem 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.triangle-event {
+    grid-column: 1 / -1;
+}
+
+.triangle-answer strong {
+    display: block;
+    font-weight: 500;
+    color: var(--blue);
+}
+
+.triangle-answer p {
+    text-wrap: pretty;
+}
+
+@media screen and (max-width: 39.9375em) {
+    .iron-triangle figcaption p {
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+
+    .triangle-point:focus-visible {
+        outline-offset: -1px;
+        outline-width: 2px;
+    }
+
+    .triangle-answer:not([hidden]) {
+        grid-template-columns: 1fr;
+        gap: .65rem;
+    }
+}
+
+@media print {
+    .triangle-points,
+    .iron-triangle figcaption {
+        display: none;
+    }
+}

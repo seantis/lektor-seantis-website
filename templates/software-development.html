@@ -1,0 +1,63 @@
+{% extends "page.html" %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ '/static/css/iron-triangle.css'|asseturl }}">
+    <script defer src="{{ '/static/js/iron-triangle.js'|asseturl }}"></script>
+{% endblock %}
+
+{% block svg_figure %}
+    {% set traditional = _('triangle.traditional') %}
+    {% set agile = _('triangle.agile') %}
+    {% set scope = _('triangle.scope') %}
+    <figure class="page-figure page-text iron-triangle" data-aos="fade-up">
+        <div class="dotted">
+            <div class="triangle-chart">
+                <object class="triangle-drawing" type="image/svg+xml" data="{{ this.lead_image|url }}"
+                    width="{{ size[0] }}" height="{{ size[1] }}" role="img" aria-label="{{ alt }}" tabindex="-1">
+                    {{ alt }}
+                </object>
+                <div class="triangle-points" role="group" aria-label="{{ _('triangle.prompt') }}" hidden>
+                    {% for factor, method, label in [
+                        ('time', traditional, _('triangle.time')),
+                        ('cost', traditional, _('triangle.cost')),
+                        ('agreed', traditional, scope),
+                        ('scope', agile, scope)
+                    ] %}
+                        <button type="button" class="triangle-point" data-factor="{{ factor }}"
+                            aria-label="{{ method }}, {{ label }}" aria-pressed="false"
+                            aria-describedby="triangle-keyboard" aria-controls="triangle-example"></button>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <figcaption hidden>
+            <div class="triangle-heading">
+                <p class="triangle-title" id="triangle-title">{{ _('triangle.title') }}</p>
+                <p class="triangle-prompt">
+                    <i class="far fa-hand-pointer" aria-hidden="true"></i>
+                    {{ _('triangle.prompt') }}
+                </p>
+            </div>
+            <span id="triangle-keyboard" class="show-for-sr">{{ _('triangle.keyboard') }}</span>
+            <div class="triangle-scenarios" role="group" aria-labelledby="triangle-title">
+                <button type="button" data-scenario="plan" aria-controls="triangle-example"
+                    aria-pressed="true">{{ _('triangle.plan.label') }}</button>
+                <button type="button" data-scenario="request" aria-controls="triangle-example"
+                    aria-pressed="false">{{ _('triangle.request.label') }}</button>
+            </div>
+            <div id="triangle-example" role="status" aria-atomic="true">
+                <div class="triangle-answer" data-scenario="plan">
+                    <p class="triangle-event">{{ _('triangle.plan.event') }}</p>
+                    <p><strong>{{ traditional }} · {{ _('triangle.plan.left') }}</strong> {{ _('triangle.plan.traditional') }}</p>
+                    <p><strong>{{ agile }} · {{ _('triangle.plan.right') }}</strong> {{ _('triangle.plan.agile') }}</p>
+                </div>
+                <div class="triangle-answer" data-scenario="request" hidden>
+                    <p class="triangle-event">{{ _('triangle.request.event') }}</p>
+                    <p><strong>{{ traditional }} · {{ _('triangle.request.left') }}</strong> {{ _('triangle.request.traditional') }}</p>
+                    <p><strong>{{ agile }} · {{ _('triangle.request.right') }}</strong> {{ _('triangle.request.agile') }}</p>
+                </div>
+            </div>
+        </figcaption>
+    </figure>
+{% endblock %}

@@ -1044,3 +1044,83 @@ msgstr "Light"
 msgid "theme.scheme"
 msgstr "Color scheme"
 
+#: templates/software-development.html
+msgid "triangle.agile"
+msgstr "Agile"
+
+#: templates/software-development.html
+msgid "triangle.cost"
+msgstr "Cost"
+
+#: templates/software-development.html
+msgid "triangle.keyboard"
+msgstr "Move a corner with the arrow keys. Press Enter to add or remove the waiting list. Escape restores the original plan."
+
+#: templates/software-development.html
+msgid "triangle.plan.agile"
+msgstr "We agree on a ten-day cycle and a spending cap. We plan to deliver both features in that cycle."
+
+#: templates/software-development.html
+msgid "triangle.plan.event"
+msgstr "Clubs already book rooms online. They’d like to cancel bookings and sync them with their calendars."
+
+#: templates/software-development.html
+msgid "triangle.plan.label"
+msgstr "Original plan"
+
+#: templates/software-development.html
+msgid "triangle.plan.left"
+msgstr "Fixed scope"
+
+#: templates/software-development.html
+msgid "triangle.plan.right"
+msgstr "Deadline and spending cap"
+
+#: templates/software-development.html
+msgid "triangle.plan.traditional"
+msgstr "We agree with the municipality on a fixed scope of two features. We estimate ten days of work."
+
+#: templates/software-development.html
+msgid "triangle.prompt"
+msgstr "Drag or tap a corner"
+
+#: templates/software-development.html
+msgid "triangle.request.agile"
+msgstr "The municipality defers calendar sync. By day ten, clubs can cancel and others can take their place, all within budget."
+
+#: templates/software-development.html
+msgid "triangle.request.event"
+msgstr "Rooms often sit empty after cancellations. The municipality wants to add a waiting list so another club can take the slot."
+
+#: templates/software-development.html
+msgid "triangle.request.label"
+msgstr "+ Waiting list"
+
+#: templates/software-development.html
+msgid "triangle.request.left"
+msgstr "Scope grows"
+
+#: templates/software-development.html
+msgid "triangle.request.right"
+msgstr "New priorities"
+
+#: templates/software-development.html
+msgid "triangle.request.traditional"
+msgstr "The scope was fixed at two features. The waiting list makes three. Delivering all three takes more time and costs more."
+
+#: templates/software-development.html
+msgid "triangle.scope"
+msgstr "Scope"
+
+#: templates/software-development.html
+msgid "triangle.time"
+msgstr "Time"
+
+#: templates/software-development.html
+msgid "triangle.title"
+msgstr "Example · Room bookings"
+
+#: templates/software-development.html
+msgid "triangle.traditional"
+msgstr "Traditional"
+

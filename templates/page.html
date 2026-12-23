@@ -12,7 +12,9 @@
                 {% set alt = this.image_alt or ('' if en else bag('image_descriptions').get(this.path, '')) %}
                 {% if filename.endswith('.svg') %}
                     {% set size = (image.width|int, image.height|int) if image.width and image.height else none %}
-                    {{ render_figure(this.lead_image, alt=alt, size=size) }}
+                    {% block svg_figure scoped %}
+                        {{ render_figure(this.lead_image, alt=alt, size=size) }}
+                    {% endblock %}
                 {% else %}
                     {{ render_figure(image, alt=alt) }}
                 {% endif %}
