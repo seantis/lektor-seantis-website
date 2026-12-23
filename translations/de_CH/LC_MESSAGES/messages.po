@@ -104,7 +104,7 @@ msgstr ""
 
 #: templates/frontpage.html
 msgid "home.about.title"
-msgstr "Data Driven <span>Web Applications</span>"
+msgstr "Softwareentwicklung <span>für komplexe Daten.</span>"
 
 #: templates/frontpage.html
 msgid "home.admin.alt"
