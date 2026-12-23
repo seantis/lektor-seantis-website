@@ -6,17 +6,13 @@
     svg { color: #eff6ff; --paper: #172a40; --ink: #102946; }
     text {
       fill: currentColor;
-      font: 500 16px 'Fira Sans', system-ui, sans-serif;
-      letter-spacing: .02em;
+      /* Compensate for the viewBox scaling the type down on small screens. */
+      font: 400 clamp(14px, 37px - 4vw, 24px) 'Fira Sans', system-ui, sans-serif;
       font-kerning: normal;
       text-rendering: geometricPrecision;
       text-anchor: middle;
     }
-    .caption { font-size: 15px; fill: #cadced; }
-    @media (max-width: 450px) {
-      text { font-size: 24px; }
-      .caption { font-size: 22px; }
-    }
+    .caption { font-size: clamp(13px, 34px - 3.6vw, 22px); fill: #cadced; }
   </style>
   <defs>
     <linearGradient id="steel" x2=".25" y2="1">
@@ -104,7 +100,7 @@
   <use href="#sync" x="554" y="217"/>
 
   <path d="M28 261H572" stroke="#36516c"/>
-  <text class="caption" x="98" y="298">Als Code in Git<tspan x="98" dy="26">versionieren</tspan></text>
-  <text class="caption" x="300" y="298">Jeden Commit<tspan x="300" dy="26">automatisch prüfen</tspan></text>
-  <text class="caption" x="502" y="298">Nur bei Erfolg<tspan x="502" dy="26">ausrollen</tspan></text>
+  <text class="caption" x="98" y="300">Als Code in Git<tspan x="98" dy="1.5em">versionieren</tspan></text>
+  <text class="caption" x="300" y="300">Jeden Commit<tspan x="300" dy="1.5em">automatisch prüfen</tspan></text>
+  <text class="caption" x="502" y="300">Nur bei Erfolg<tspan x="502" dy="1.5em">ausrollen</tspan></text>
 </svg>

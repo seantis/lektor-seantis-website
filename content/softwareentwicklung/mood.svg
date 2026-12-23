@@ -7,28 +7,20 @@
     svg { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
     text {
       fill: currentColor;
-      font: 500 16px 'Fira Sans', system-ui, sans-serif;
-      letter-spacing: .02em;
+      /* Compensate for the viewBox scaling the type down on small screens. */
+      font: 400 clamp(14px, 37px - 4vw, 24px) 'Fira Sans', system-ui, sans-serif;
       font-kerning: normal;
       text-rendering: geometricPrecision;
       text-anchor: middle;
     }
-    text.method { fill: white; font-size: 19px; }
+    text.method { fill: white; font-size: clamp(15px, 37px - 4vw, 23px); }
+    #en .traditional { font-size: clamp(15px, 37px - 4vw, 21px); }
     .addition { display: none; }
     .expanded .addition { display: inline; }
     #flexible path { transform: rotate(var(--direction, 0deg)); }
-    .key { font-size: 15px; text-anchor: start; }
+    .key { font-size: clamp(13px, 34px - 3.6vw, 22px); text-anchor: start; }
     #en, #en:target ~ #de { display: none; }
     #en:target { display: inline; }
-    @media (min-width: 451px) {
-      .key { transform: translateY(-1.5px); }
-    }
-    @media (max-width: 450px) {
-      text { font-size: 24px; }
-      text.method { font-size: 23px; }
-      #en .traditional { font-size: 21px; }
-      .key { font-size: 23px; }
-    }
   </style>
   <defs>
     <linearGradient id="classic" x2=".25" y2="1">
@@ -97,24 +89,24 @@
     <text class="time" x="56" y="35">Time</text>
     <text class="cost" x="260" y="35">Cost</text>
     <text class="agreed" x="158" y="283">Scope<tspan class="addition"> +1</tspan></text>
-    <text y="8" transform="translate(158 123)" class="method traditional">Traditional</text>
+    <text y=".36em" transform="translate(158 123)" class="method traditional">Traditional</text>
     <text class="scope" x="442" y="35">Scope</text>
     <text x="340" y="283">Time</text>
     <text x="544" y="283">Cost</text>
-    <text y="8" transform="translate(442 196)" class="method agile">Agile</text>
-    <text x="232" y="335" class="key">Fixed</text>
-    <text x="339" y="335" class="key">Flexible</text>
+    <text y=".36em" transform="translate(442 196)" class="method agile">Agile</text>
+    <text x="232" y="328" dy=".35em" class="key">Fixed</text>
+    <text x="339" y="328" dy=".35em" class="key">Flexible</text>
   </g>
   <g id="de" lang="de">
     <text class="time" x="56" y="35">Zeit</text>
     <text class="cost" x="260" y="35">Kosten</text>
     <text class="agreed" x="158" y="283">Umfang<tspan class="addition"> +1</tspan></text>
-    <text y="8" transform="translate(158 123)" class="method traditional">Klassisch</text>
+    <text y=".36em" transform="translate(158 123)" class="method traditional">Klassisch</text>
     <text class="scope" x="442" y="35">Umfang</text>
     <text x="340" y="283">Zeit</text>
     <text x="544" y="283">Kosten</text>
-    <text y="8" transform="translate(442 196)" class="method agile">Agil</text>
-    <text x="232" y="335" class="key">Fix</text>
-    <text x="339" y="335" class="key">Flexibel</text>
+    <text y=".36em" transform="translate(442 196)" class="method agile">Agil</text>
+    <text x="232" y="328" dy=".35em" class="key">Fix</text>
+    <text x="339" y="328" dy=".35em" class="key">Flexibel</text>
   </g>
 </svg>

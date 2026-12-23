@@ -7,26 +7,21 @@
     svg { color: #eff6ff; --paper: #172a40; --arrow: #85d8ff; --ink: #102946; }
     text {
       fill: currentColor;
-      font: 500 16px 'Fira Sans', system-ui, sans-serif;
-      letter-spacing: .02em;
+      /* Compensate for the viewBox scaling the type down on small screens. */
+      font: 400 clamp(14px, 37px - 4vw, 24px) 'Fira Sans', system-ui, sans-serif;
       font-kerning: normal;
       text-rendering: geometricPrecision;
       text-anchor: middle;
     }
-    .caption { font-size: 15px; fill: #cadced; }
-    .support { transform: translate(96px, 325px); }
-    .support text { text-anchor: start; }
-    .terms { font-size: 15px; font-weight: 400; fill: #dbedff; }
+    .caption { font-size: clamp(13px, 34px - 3.6vw, 21px); fill: #cadced; }
+    .support { transform: translate(clamp(48px, 40vw - 90px, 140px), 325px); }
+    .support text { text-anchor: start; font-size: clamp(14px, 37px - 4vw, 22px); }
+    .support .terms { font-size: clamp(13px, 34px - 3.6vw, 20px); fill: #dbedff; }
     #en, #en:target ~ #de { display: none; }
     #en:target { display: inline; }
     @media (max-width: 450px) {
-      text { font-size: 24px; }
-      .caption { font-size: 21px; letter-spacing: normal; }
       #de .caption:first-of-type { transform: translateX(10px); }
       #de .caption:last-of-type { transform: translateX(-10px); }
-      .support { transform: translate(48px, 325px); }
-      .support text { font-size: 22px; }
-      .support .terms { font-size: 20px; letter-spacing: normal; }
     }
   </style>
   <defs>
@@ -126,23 +121,23 @@
   <text x="502" y="37">Backups</text>
   <rect y="290" width="600" height="70" fill="#12416a"/>
   <g id="en" lang="en">
-    <text class="caption" x="98" y="244">Alerts and<tspan x="98" dy="24">escalation</tspan></text>
-    <text class="caption" x="300" y="244">Maintenance<tspan x="300" dy="24">and updates</tspan></text>
-    <text class="caption" x="502" y="244">Off-site storage<tspan x="502" dy="24">and restore tests</tspan></text>
+    <text class="caption" x="98" y="244">Alerts and<tspan x="98" dy="1.45em">escalation</tspan></text>
+    <text class="caption" x="300" y="244">Maintenance<tspan x="300" dy="1.45em">and updates</tspan></text>
+    <text class="caption" x="502" y="244">Off-site storage<tspan x="502" dy="1.45em">and restore tests</tspan></text>
     <g class="support">
       <use href="#headset"/>
       <text x="42" y="-5">Our support team responds to incidents.</text>
-      <text class="terms" x="42" y="19">The SLA sets response times and uptime targets.</text>
+      <text class="terms" x="42" y="1.1em">The SLA sets response times and uptime targets.</text>
     </g>
   </g>
   <g id="de" lang="de">
-    <text class="caption" x="98" y="244">Alarmierung nach<tspan x="98" dy="24">Eskalationsplan</tspan></text>
-    <text class="caption" x="300" y="244">Wartung und<tspan x="300" dy="24">Updates</tspan></text>
-    <text class="caption" x="502" y="244">Externe Sicherung<tspan x="502" dy="24">und Restore-Tests</tspan></text>
+    <text class="caption" x="98" y="244">Alarmierung nach<tspan x="98" dy="1.45em">Eskalationsplan</tspan></text>
+    <text class="caption" x="300" y="244">Wartung und<tspan x="300" dy="1.45em">Updates</tspan></text>
+    <text class="caption" x="502" y="244">Externe Sicherung<tspan x="502" dy="1.45em">und Restore-Tests</tspan></text>
     <g class="support">
       <use href="#headset"/>
       <text x="42" y="-5">Bei Störungen übernimmt unser Support.</text>
-      <text class="terms" x="42" y="19">Das SLA regelt Reaktionszeit und Verfügbarkeit.</text>
+      <text class="terms" x="42" y="1.1em">Das SLA regelt Reaktionszeit und Verfügbarkeit.</text>
     </g>
   </g>
 </svg>
