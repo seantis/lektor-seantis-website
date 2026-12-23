@@ -6,7 +6,7 @@ description: Once your software goes live, we keep it running and support the pe
 ---
 lead_image: services.svg#en
 ---
-image_alt: Monitoring alerts the team to outages. Seantis maintains and updates the servers and tests recovery from backups.
+image_alt: Monitoring alerts the support team to outages according to an escalation plan. Seantis maintains and updates servers, transfers backups off-site over an encrypted connection and tests recovery. The SLA sets response times and uptime targets.
 ---
 body:
 
