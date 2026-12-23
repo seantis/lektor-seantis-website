@@ -111,9 +111,11 @@
       <rect x="-8" y="-4" width="16" height="13" rx="2" fill="var(--arrow)" stroke="none"/>
       <circle cy="2" r="2" fill="var(--paper)" stroke="none"/>
     </g>
-    <use href="#alarm" x="151" y="202"/>
-    <use href="#maintenance" x="352" y="219"/>
-    <use href="#restore" x="535" y="214"/>
+    <g transform="translate(0 214)">
+      <use href="#alarm" x="151"/>
+      <use href="#maintenance" x="352"/>
+      <use href="#restore" x="535"/>
+    </g>
   </g>
 
   <text x="98" y="37">Monitoring</text>

@@ -69,7 +69,6 @@
       <path d="M68 42H79M59 58H90M72 98H85M62 114H78" stroke="#39b6e6"/>
     </g>
   </g>
-  <use href="#git" x="146" y="217"/>
   <use href="#arrow" x="192" y="154"/>
 
   <!-- Automatic checks for each commit -->
@@ -90,14 +89,18 @@
       <path d="M-18 125H38M-18 148H19M-18 171H30" stroke="#88d9f4" stroke-width="5"/>
     </g>
   </g>
-  <use href="#automation" x="355" y="190"/>
   <use href="#arrow" x="405" y="154"/>
 
   <!-- Rollout after a successful build and test run -->
   <use href="#rack" x="502" y="192"/>
   <use href="#rack" x="502" y="145"/>
   <use href="#rack" x="502" y="98"/>
-  <use href="#sync" x="554" y="217"/>
+
+  <g transform="translate(0 217)">
+    <use href="#git" x="146"/>
+    <use href="#automation" x="355"/>
+    <use href="#sync" x="554"/>
+  </g>
 
   <path d="M28 261H572" stroke="#36516c"/>
   <text class="caption" x="98" y="300">Als Code in Git<tspan x="98" dy="1.5em">versionieren</tspan></text>
