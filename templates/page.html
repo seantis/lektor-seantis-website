@@ -5,9 +5,17 @@
     {% set panel = bag('page_sidebars_en' if en else 'page_sidebars').get(this.path) %}
     <main class="main-content">
         <div class="grid-container{% if panel %} sidebar-layout{% endif %}">
-            {% set image = this.attachments.images.get(this.lead_image) %}
+            {# SVGs can select translated labels with a URL fragment. #}
+            {% set filename = this.lead_image.partition('#')[0] %}
+            {% set image = this.attachments.images.get(filename) %}
             {% if image %}
-                {{ render_figure(image, alt=this.image_alt or ('' if en else bag('image_descriptions').get(this.path, ''))) }}
+                {% set alt = this.image_alt or ('' if en else bag('image_descriptions').get(this.path, '')) %}
+                {% if filename.endswith('.svg') %}
+                    {% set size = (image.width|int, image.height|int) if image.width and image.height else none %}
+                    {{ render_figure(this.lead_image, alt=alt, size=size) }}
+                {% else %}
+                    {{ render_figure(image, alt=alt) }}
+                {% endif %}
             {% endif %}
             {% if panel and panel.topics %}
                 {{ render_topics(panel, this.title) }}

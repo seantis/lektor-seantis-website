@@ -233,6 +233,9 @@
     "og_title": "Betrieb, Wartung und Support für Softwarelösungen",
     "og_description": "Seantis überwacht Server und Anwendungen, sichert Ihre Daten und kümmert sich bei Störungen um die Wiederherstellung."
   },
+  "/softwareentwicklung": {
+    "og_image": "/softwareentwicklung/mood.jpg"
+  },
   "/startup": {
     "og_title": "Von der Geschäftsidee zum Prototyp mit Seantis",
     "og_image": "/static/img/meeting.jpg",

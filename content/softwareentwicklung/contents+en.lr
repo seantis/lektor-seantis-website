@@ -6,7 +6,9 @@ headline: A predictable budget, even when requirements change
 ---
 description: At the start of a project, you rarely know every feature you’ll need. We work in short development cycles and decide together what to build next.
 ---
-image_alt: A Git diagram shows how developers work on separate branches and merge their changes.
+lead_image: mood.svg#en
+---
+image_alt: Traditional planning fixes the scope and allows time and cost to vary. Agile planning fixes time and cost and keeps the scope flexible.
 ---
 body:
 

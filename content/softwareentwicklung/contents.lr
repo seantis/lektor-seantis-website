@@ -4,6 +4,8 @@ headline: Planbare Kosten bei wechselnden Anforderungen.
 ---
 description: Zu Beginn eines Projekts ist der Umfang selten klar. In kurzen Entwicklungszyklen legen wir mit unseren Kunden fest, welche Funktionen als Nächstes entstehen.
 ---
+lead_image: mood.svg
+---
 body:
 
 <h2 id="eisernes-dreieck" tabindex="-1">Das Eiserne Dreieck</h2>

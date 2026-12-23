@@ -36,6 +36,9 @@
     "og_title": "Software operations, maintenance, and support",
     "og_description": "Seantis monitors servers and applications, backs up your data, and restores service after an outage."
   },
+  "/softwareentwicklung": {
+    "og_image": "/softwareentwicklung/mood-en.jpg"
+  },
   "/startup": {
     "og_title": "From business idea to prototype with Seantis",
     "og_image": "/static/img/meeting.jpg",

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"
+     role="img" aria-labelledby="title description">
+  <title id="title">Das Eiserne Dreieck · The iron triangle</title>
+  <desc id="description">Klassisch ist der Umfang fix, agil sind Zeit und Kosten fix.
+    Traditional planning fixes scope. Agile planning fixes time and cost.</desc>
+  <style>
+    svg { color: #102946; --paper: #f3f7fb; --rule: #cfdeeb; --arrow: #006eb4; --lock: white; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
+    }
+    text {
+      fill: currentColor;
+      font: 500 19px 'Fira Sans', system-ui, sans-serif;
+      letter-spacing: -.015em;
+      text-anchor: middle;
+    }
+    .method { fill: white; font-size: 23px; font-weight: 600; letter-spacing: -.03em; }
+    .key { font-size: 18px; text-anchor: start; }
+    #en, #en:target ~ #de { display: none; }
+    #en:target { display: inline; }
+    @media (max-width: 450px) {
+      text { font-size: 25px; }
+      .method { font-size: 24px; }
+      .key { font-size: 23px; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="classic" x2=".25" y2="1">
+      <stop stop-color="#506f8d"/>
+      <stop offset="1" stop-color="#203e5d"/>
+    </linearGradient>
+    <linearGradient id="agile" x2=".3" y2="1">
+      <stop stop-color="#008bcc"/>
+      <stop offset="1" stop-color="#004b87"/>
+    </linearGradient>
+    <g id="fixed" stroke="var(--lock)" stroke-width="2.2">
+      <circle r="20" fill="currentColor" stroke="var(--paper)" stroke-width="3"/>
+      <rect x="-7" y="-2" width="14" height="11" rx="2" fill="none"/>
+      <path d="M-4.5-2v-3a4.5 4.5 0 0 1 9 0v3M0 2v3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="flexible">
+      <circle r="20" fill="#ffce34" stroke="var(--paper)" stroke-width="3"/>
+      <path d="M-10 0h20m-5-5 5 5-5 5M-5-5l-5 5 5 5"
+            fill="none" stroke="#102946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="600" height="360" fill="var(--paper)"/>
+  <!-- The nested outlines keep the fixed vertices in place. -->
+  <g transform="translate(158 234)">
+    <path d="M-102-162H102L0 0Z" fill="#a7c1d8"/>
+    <path d="M-93-148H93L0 0Z" fill="#7797b6"/>
+    <path d="M-84-134H84L0 0Z" fill="url(#classic)"/>
+    <use href="#flexible" x="-102" y="-162"/>
+    <use href="#flexible" x="102" y="-162"/>
+    <use href="#fixed"/>
+  </g>
+  <g transform="translate(442 234)">
+    <path d="M-102 0 0-162 102 0Z" fill="#88d9f4"/>
+    <path d="M-102 0 0-137 102 0Z" fill="#39b6e6"/>
+    <path d="M-102 0 0-112 102 0Z" fill="url(#agile)"/>
+    <use href="#flexible" y="-162"/>
+    <use href="#fixed" x="-102"/>
+    <use href="#fixed" x="102"/>
+  </g>
+  <path d="M273 165c5-31 47-31 54 0m7-16-7 16-15-9"
+        fill="none" stroke="var(--arrow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M28 298H572" stroke="var(--rule)"/>
+  <use href="#fixed" transform="translate(208 328) scale(.8)"/>
+  <use href="#flexible" transform="translate(315 328) scale(.8)"/>
+  <g id="en" lang="en">
+    <text x="56" y="39">Time</text>
+    <text x="260" y="39">Cost</text>
+    <text x="158" y="278">Scope</text>
+    <text x="158" y="131" class="method">Traditional</text>
+    <text x="442" y="39">Scope</text>
+    <text x="340" y="278">Time</text>
+    <text x="544" y="278">Cost</text>
+    <text x="442" y="204" class="method">Agile</text>
+    <text x="232" y="335" class="key">Fixed</text>
+    <text x="339" y="335" class="key">Flexible</text>
+  </g>
+  <g id="de" lang="de">
+    <text x="56" y="39">Zeit</text>
+    <text x="260" y="39">Kosten</text>
+    <text x="158" y="278">Umfang</text>
+    <text x="158" y="131" class="method">Klassisch</text>
+    <text x="442" y="39">Umfang</text>
+    <text x="340" y="278">Zeit</text>
+    <text x="544" y="278">Kosten</text>
+    <text x="442" y="204" class="method">Agil</text>
+    <text x="232" y="335" class="key">Fix</text>
+    <text x="339" y="335" class="key">Flexibel</text>
+  </g>
+</svg>
