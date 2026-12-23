@@ -14,6 +14,17 @@ Auf unserer Cloud Infrastruktur bieten wir Monitoring, Wartung, Support und Appl
 
 seantis verwaltet alle Server mit **Konfigurationsmanagement Tools** (u.a. [OpenVox](https://openvoxproject.org) und [Ansible](http://www.ansible.com/)). Damit ist sichergestellt, dass die Konfiguration eines jeden Servers explizit gemacht und dokumentiert ist. Auch bieten uns die Konfigurationsmanagement Tools die Möglichkeit Konfigurationsänderungen und Updates kontrollierbar über alle Server sicher auszurollen.
 
+<aside class="article-callout">
+  <a href="/blog/infrastructure-as-code/">
+    <span class="section-label">Aus dem Blog</span>
+    <strong>Infrastructure as Code</strong>
+    <span>Wie wir Serverkonfigurationen in Git verwalten und Änderungen automatisch testen.</span>
+    <svg class="lucide" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <use href="/static/img/lucide/icons.svg#arrow-right"></use>
+    </svg>
+  </a>
+</aside>
+
 ### Server Health Monitoring
 
 Folgende Parameter der **Server werden proaktiv überwacht** und auf einem zentralen Events Service auf einem separaten Server gespeichert und visualisiert:

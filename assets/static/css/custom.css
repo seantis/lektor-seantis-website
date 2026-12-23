@@ -828,6 +828,54 @@ h4 small {
     margin: 0;
 }
 
+.article-callout a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .35rem 1.5rem;
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border-inline-start: 4px solid var(--blue);
+    background: var(--mist);
+    color: var(--text);
+    font-size: var(--body-size);
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.article-callout strong {
+    color: var(--blue);
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+
+.article-callout .lucide {
+    grid-area: 1 / 2 / 4 / 3;
+    color: var(--blue);
+}
+
+.page-text .article-callout a:is(:hover, :focus-visible) {
+    text-decoration: none;
+}
+
+.article-callout a:is(:hover, :focus-visible) strong {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+@media screen and (max-width: 39.9375em) {
+    .article-callout .lucide {
+        grid-row: 1;
+    }
+
+    .article-callout :is(strong, span:last-of-type) {
+        grid-column: 1 / -1;
+    }
+}
+
 .page-figure {
     margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
 }
