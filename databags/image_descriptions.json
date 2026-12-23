@@ -24,7 +24,7 @@
   "/blog/historisiertes-gemeindeverzeichnis-der-schweiz-als-json": "JSON-Auszug aus dem Gemeindeverzeichnis 2015 mit BFS-Nummern, Gemeindenamen und Bezirken.",
   "/blog/html5-web-app": "Die Financial Times erklärt, wie sich ihre Web-App zum Home-Bildschirm hinzufügen lässt.",
   "/blog/image-upload-panel": "Image upload panel with a row of thumbnails for reviewing and reordering photos.",
-  "/blog/infrastructure-as-code": "Das DevOps-Team beschreibt die Serverkonfiguration als Code und verwaltet die Versionen in Git. Die Server rufen die freigegebene Konfiguration automatisch ab.",
+  "/blog/infrastructure-as-code": "Das Team verwaltet die Serverkonfiguration als Code in Git. Jeder Commit startet automatisch Build und Tests. Erst wenn beides gelingt, erstellt das Team ein Release und rollt es auf den Servern aus.",
   "/blog/intelligente-volltextsuche-onegov-cloud": "Das Suchfeld der OneGov Cloud schlägt bereits während der Eingabe passende Begriffe vor.",
   "/blog/kartenansicht-mycontrol-aero": "Weltkarte mit bogenförmigen Flugrouten, die sich über Europa bündeln.",
   "/blog/knowing-doing-gap": "Gezeichnete Notizen zum «Knowing-Doing Gap» zeigen die Lücke zwischen Wissen und Handeln.",
