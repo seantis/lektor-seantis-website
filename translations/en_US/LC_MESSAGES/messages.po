@@ -1054,7 +1054,7 @@ msgstr "Cost"
 
 #: templates/software-development.html
 msgid "triangle.keyboard"
-msgstr "Move a corner with the arrow keys. Press Enter to add or remove the waiting list. Escape restores the original plan."
+msgstr "Move a corner with the arrow keys. Press Enter to add or remove the report. Escape restores the original plan."
 
 #: templates/software-development.html
 msgid "triangle.plan.agile"
@@ -1062,7 +1062,7 @@ msgstr "We agree on a ten-day cycle and a spending cap. We plan to deliver both 
 
 #: templates/software-development.html
 msgid "triangle.plan.event"
-msgstr "Clubs already book rooms online. They’d like to cancel bookings and sync them with their calendars."
+msgstr "We plan to add two features in the next release. Users will be able to search and export their data."
 
 #: templates/software-development.html
 msgid "triangle.plan.label"
@@ -1078,7 +1078,7 @@ msgstr "Deadline and spending cap"
 
 #: templates/software-development.html
 msgid "triangle.plan.traditional"
-msgstr "We agree with the municipality on a fixed scope of two features. We estimate ten days of work."
+msgstr "We commit to both features and estimate they’ll take ten days to build."
 
 #: templates/software-development.html
 msgid "triangle.prompt"
@@ -1086,15 +1086,15 @@ msgstr "Drag or tap a corner"
 
 #: templates/software-development.html
 msgid "triangle.request.agile"
-msgstr "The municipality defers calendar sync. By day ten, clubs can cancel and others can take their place, all within budget."
+msgstr "The client puts the export on hold. We deliver search and reporting in ten days, within the agreed budget."
 
 #: templates/software-development.html
 msgid "triangle.request.event"
-msgstr "Rooms often sit empty after cancellations. The municipality wants to add a waiting list so another club can take the slot."
+msgstr "During development, the client asks for an extra feature. The software should automatically generate a report every month."
 
 #: templates/software-development.html
 msgid "triangle.request.label"
-msgstr "+ Waiting list"
+msgstr "+ Report"
 
 #: templates/software-development.html
 msgid "triangle.request.left"
@@ -1106,7 +1106,7 @@ msgstr "New priorities"
 
 #: templates/software-development.html
 msgid "triangle.request.traditional"
-msgstr "The scope was fixed at two features. The waiting list makes three. Delivering all three takes more time and costs more."
+msgstr "We agreed on a fixed scope of two features. The report adds a third. Delivering all three takes more time and costs more."
 
 #: templates/software-development.html
 msgid "triangle.scope"
@@ -1118,7 +1118,7 @@ msgstr "Time"
 
 #: templates/software-development.html
 msgid "triangle.title"
-msgstr "Example · Room bookings"
+msgstr "Example · An extra feature"
 
 #: templates/software-development.html
 msgid "triangle.traditional"
