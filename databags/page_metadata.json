@@ -231,7 +231,8 @@
   },
   "/services": {
     "og_title": "Betrieb, Wartung und Support für Softwarelösungen",
-    "og_description": "Seantis überwacht Server und Anwendungen, sichert Ihre Daten und kümmert sich bei Störungen um die Wiederherstellung."
+    "og_description": "Seantis überwacht Server und Anwendungen, sichert Ihre Daten und kümmert sich bei Störungen um die Wiederherstellung.",
+    "og_image": "/services/services.jpg"
   },
   "/softwareentwicklung": {
     "og_image": "/softwareentwicklung/mood.jpg"

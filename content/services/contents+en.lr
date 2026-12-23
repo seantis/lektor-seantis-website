@@ -4,7 +4,9 @@ headline: Software operations, maintenance, and support
 ---
 description: Once your software goes live, we keep it running and support the people who use it.
 ---
-image_alt: Monitoring dashboard showing CPU usage, memory usage, and network traffic on a server over 24 hours.
+lead_image: services.svg#en
+---
+image_alt: Monitoring alerts the team to outages. Seantis maintains and updates the servers and tests recovery from backups.
 ---
 body:
 

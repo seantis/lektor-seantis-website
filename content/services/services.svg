@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"
+     role="img" aria-labelledby="title description">
+  <title id="title">Serverbetrieb · Server operations</title>
+  <desc id="description">Vom Server gehen Messwerte ans Monitoring und Daten an den Backup-Speicher.
+    Server metrics go to the monitoring system and server data goes to backup storage.</desc>
+  <style>
+    svg { color: #eff6ff; --paper: #172a40; --arrow: #85d8ff; --ink: #102946; }
+    text {
+      fill: currentColor;
+      font: 500 16px 'Fira Sans', system-ui, sans-serif;
+      letter-spacing: .02em;
+      font-kerning: normal;
+      text-rendering: geometricPrecision;
+      text-anchor: middle;
+    }
+    .key { font-size: 15px; text-anchor: start; }
+    .compact { display: none; }
+    #en, #en:target ~ #de { display: none; }
+    #en:target { display: inline; }
+    @media (min-width: 451px) {
+      #de { transform: translateX(9px); }
+      #en { transform: translateX(6px); }
+      .wide { transform: translateX(7px); }
+      .key { transform: translateY(-1.5px); }
+    }
+    @media (max-width: 450px) {
+      text { font-size: 24px; }
+      .key { font-size: 23px; }
+      .wide { display: none; }
+      .compact { display: inline; }
+      #de, #en { transform: translateX(-5px); }
+      .last { transform: translateX(-22px); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="steel" x2=".25" y2="1">
+      <stop stop-color="#506f8d"/>
+      <stop offset="1" stop-color="#203e5d"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".3" y2="1">
+      <stop stop-color="#008bcc"/>
+      <stop offset="1" stop-color="#004b87"/>
+    </linearGradient>
+    <g id="rack">
+      <path d="M-60 0l13-16H47L60 0v32H-60Z" fill="#a7c1d8"/>
+      <path d="M-60 0H60v32H-60Z" fill="url(#steel)"/>
+      <path d="M-60 0H60" stroke="#7797b6" stroke-width="3"/>
+      <circle cx="-44" cy="16" r="4" fill="#88d9f4"/>
+      <circle cx="-30" cy="16" r="4" fill="#a7c1d8"/>
+      <path d="M14 11v10m9-10v10m9-10v10m9-10v10" stroke="#a7c1d8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path id="copy" d="M0 6Q0 0 6 0H66L92 26V108Q92 114 86 114H6Q0 114 0 108Z"/>
+    <path id="connection" d="M-21 0H21M13-8l8 8-8 8"
+          fill="none" stroke="var(--arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="badge" r="21" fill="#ffce34" stroke="var(--paper)" stroke-width="3"/>
+    <g id="alarm" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#badge"/>
+      <path d="M-9 5C-5 1-9-8 0-8S5 1 9 5ZM0-10v2M-2 9q2 2 4 0"/>
+    </g>
+    <g id="maintenance">
+      <use href="#badge"/>
+      <path d="M10-7a7 7 0 0 1-8 9L-6 10a3 3 0 0 1-4-4l8-8a7 7 0 0 1 9-8L2-5l3 3Z" fill="var(--ink)"/>
+    </g>
+    <g id="restore" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#badge"/>
+      <path d="M-9 0l6 6L9-6"/>
+    </g>
+  </defs>
+  <rect width="600" height="360" fill="var(--paper)"/>
+
+  <!-- Monitoring -->
+  <g transform="translate(98 0)">
+    <path d="M-12 194H12l5 30h-34Z" fill="url(#steel)"/>
+    <rect x="-34" y="222" width="68" height="6" rx="3" fill="#a7c1d8"/>
+    <rect x="-69" y="94" width="138" height="108" rx="7" fill="#7797b6"/>
+    <rect x="-69" y="91" width="138" height="107" rx="7" fill="#a7c1d8"/>
+    <rect x="-63" y="97" width="126" height="95" rx="3" fill="#102946"/>
+    <path d="M-63 114H63M-63 140H63M-63 166H63M-31 114v78M0 114v78M31 114v78" stroke="#36516c"/>
+    <g fill="#88d9f4">
+      <circle cx="-54" cy="106" r="2.5"/>
+      <circle cx="-45" cy="106" r="2.5"/>
+      <circle cx="-36" cy="106" r="2.5"/>
+    </g>
+    <path d="M-63 168l17-9 10 4 14-22 14 12 15-26 17 37 13-18 12 7 14-9V189q0 3-3 3H-60q-3 0-3-3Z" fill="url(#blue)"/>
+    <path d="M-63 168l17-9 10 4 14-22 14 12 15-26 17 37 13-18 12 7 14-9" fill="none" stroke="#88d9f4" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Server -->
+  <use href="#rack" x="300" y="192"/>
+  <use href="#rack" x="300" y="145"/>
+  <use href="#rack" x="300" y="98"/>
+
+  <!-- Backups -->
+  <g transform="translate(443 82)">
+    <use href="#copy" x="26" fill="#88d9f4"/>
+    <use href="#copy" x="13" y="13" fill="#39b6e6"/>
+    <use href="#copy" y="26" fill="url(#blue)"/>
+    <path d="M66 26v20q0 6 6 6h20Z" fill="#88d9f4"/>
+    <path d="M67 50l25 25V52H72Z" fill="#004b87" opacity=".55"/>
+  </g>
+  <g transform="translate(489 172)" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-22-7A23 23 0 1 1-19 13M-23-21v15h15"/>
+    <path d="M1-12V1l9 5"/>
+  </g>
+
+  <use href="#connection" transform="translate(203.5 161) scale(-1 1)"/>
+  <use href="#connection" x="401.5" y="161"/>
+  <use href="#alarm" x="151" y="202"/>
+  <use href="#maintenance" x="352" y="219"/>
+  <use href="#restore" x="535" y="214"/>
+
+  <path d="M28 269H572" stroke="#36516c"/>
+  <text x="98" y="53">Monitoring</text>
+  <text x="300" y="53">Server</text>
+  <text x="502" y="53">Backups</text>
+  <g id="en" lang="en">
+    <use href="#alarm" transform="translate(48 312) scale(.85)"/>
+    <text class="key" x="73" y="319">Alerts</text>
+    <g class="wide">
+      <use href="#maintenance" transform="translate(160 312) scale(.85)"/>
+      <text class="key" x="185" y="319">Maintenance and updates</text>
+    </g>
+    <g class="compact">
+      <use href="#maintenance" transform="translate(182 312) scale(.85)"/>
+      <text class="key" x="207" y="307">Maintenance <tspan x="207" y="331">and updates</tspan></text>
+    </g>
+    <g class="last">
+      <use href="#restore" transform="translate(439 312) scale(.85)"/>
+      <text class="key" x="464" y="319">Restore tests</text>
+    </g>
+  </g>
+  <g id="de" lang="de">
+    <use href="#alarm" transform="translate(37 312) scale(.85)"/>
+    <text class="key" x="62" y="319">Alarmierung</text>
+    <g class="wide">
+      <use href="#maintenance" transform="translate(199 312) scale(.85)"/>
+      <text class="key" x="224" y="319">Wartung und Updates</text>
+    </g>
+    <g class="compact">
+      <use href="#maintenance" transform="translate(226 312) scale(.85)"/>
+      <text class="key" x="251" y="307">Wartung und <tspan x="251" y="331">Updates</tspan></text>
+    </g>
+    <g class="last">
+      <use href="#restore" transform="translate(439 312) scale(.85)"/>
+      <text class="key" x="464" y="319">Restore-Tests</text>
+    </g>
+  </g>
+</svg>

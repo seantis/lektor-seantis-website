@@ -109,7 +109,7 @@
   "/news/wahlen-abstimmungen-st-gallen": "Das St. Galler Portal listet die Wahl- und Abstimmungsvorlagen mit Links zu den Resultaten auf.",
   "/portrait/awards": "Das Team feiert auf dem roten Teppich der Preisverleihung.",
   "/portrait/informationssicherheit-iso-27001": "Eintrag zur Zertifizierung des Informationssicherheitsmanagements von Seantis.",
-  "/services": "Monitoring-Dashboard mit CPU-Auslastung, Speicherbelegung und Netzwerkverkehr eines Servers über 24 Stunden.",
+  "/services": "Das Monitoring meldet Ausfälle. Seantis wartet die Server, spielt Updates ein und testet die Wiederherstellung aus Backups.",
   "/softwareentwicklung": "Bei klassischer Planung ist der Umfang fix, Zeit und Kosten sind flexibel. Bei agiler Planung sind Zeit und Kosten fix, der Umfang bleibt flexibel.",
   "/success-stories/abrechnungssystem-kantonsrat-zug": "Sitzung des Kantonsrats im Zuger Ratssaal.",
   "/success-stories/aircraft-configurator-pilatus": "Der Pilatus-Konfigurator zeigt die Ausstattungsoptionen für die Fenster des PC-24.",

@@ -7,19 +7,22 @@
     svg { color: #eff6ff; --paper: #172a40; --rule: #36516c; --arrow: #85d8ff; --lock: #102946; }
     text {
       fill: currentColor;
-      font: 500 19px 'Fira Sans', system-ui, sans-serif;
+      font: 500 16px 'Fira Sans', system-ui, sans-serif;
       letter-spacing: .02em;
       font-kerning: normal;
       text-rendering: geometricPrecision;
       text-anchor: middle;
     }
-    text.method { fill: white; font-size: 22px; }
+    text.method { fill: white; font-size: 19px; }
     .addition { display: none; }
     .expanded .addition { display: inline; }
     #flexible path { transform: rotate(var(--direction, 0deg)); }
-    .key { font-size: 18px; text-anchor: start; }
+    .key { font-size: 15px; text-anchor: start; }
     #en, #en:target ~ #de { display: none; }
     #en:target { display: inline; }
+    @media (min-width: 451px) {
+      .key { transform: translateY(-1.5px); }
+    }
     @media (max-width: 450px) {
       text { font-size: 24px; }
       text.method { font-size: 23px; }
